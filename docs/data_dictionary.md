@@ -68,6 +68,18 @@ Every number used in the business case. One row for each setting of each input.
 
 Numbers quoted about the problem and the pilot. Columns: `name`, `label`, `value`, `unit` and `source_id`, with the same meanings as above.
 
+### time_saved_ranges
+
+The low and high end of two published estimates of extra time saved. They show how uncertain each estimate is.
+
+| Column | Meaning |
+| --- | --- |
+| `source_id` | Entry in [evidence.md](evidence.md) |
+| `estimate` | Which study it is |
+| `low_minutes`, `high_minutes` | Ends of the range, in extra minutes saved per week |
+| `is_approximate` | 1 if we read the numbers from a chart, 0 if not |
+| `note` | How the range is used |
+
 ### sources
 
 One row for each entry in [evidence.md](evidence.md). Columns: `source_id`, `organization`, `title`, `date` and `url`.

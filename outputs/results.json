@@ -336,6 +336,32 @@
    "break_even_minutes": 59.2474894766331
   }
  ],
+ "time_saved_ranges": [
+  {
+   "source_id": "I2",
+   "estimate": "UK Home Office",
+   "low_minutes": 7.6,
+   "high_minutes": 12.4,
+   "is_approximate": false,
+   "note": "95% range. Both ends are also tested settings",
+   "low_benefit": 220.42216666666664,
+   "high_benefit": 359.63616666666667,
+   "low_back_per_dollar": 0.1622719966626176,
+   "high_back_per_dollar": 0.2647595735021656
+  },
+  {
+   "source_id": "I17",
+   "estimate": "LSE and Protiviti survey, adjusted",
+   "low_minutes": 9.0,
+   "high_minutes": 81.0,
+   "is_approximate": true,
+   "note": "Read from a chart, not a tested setting",
+   "low_benefit": 261.02625,
+   "high_benefit": 2349.23625,
+   "low_back_per_dollar": 0.19216420657415245,
+   "high_back_per_dollar": 1.7294778591673718
+  }
+ ],
  "combinations": {
   "all_favourable": {
    "values": {
@@ -4489,6 +4515,18 @@
    "title": "The Green Book",
    "date": "2026",
    "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf"
+  },
+  "F11": {
+   "organization": "US Department of Health and Human Services",
+   "title": "Guidelines for Regulatory Impact Analysis, chapter 4",
+   "date": "2016",
+   "url": "https://aspe.hhs.gov/sites/default/files/private/pdf/242926/HHS_RIAGuidance.pdf"
+  },
+  "F12": {
+   "organization": "Forrester Consulting, commissioned by Microsoft",
+   "title": "The Total Economic Impact of Microsoft 365 Copilot",
+   "date": "March 2025",
+   "url": "https://tei.forrester.com/go/microsoft/M365Copilot/docs/TheTEIOfMicrosoft365Copilot.pdf"
   },
   "I1": {
    "organization": "UK Home Office",

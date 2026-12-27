@@ -1,0 +1,3 @@
+source_id,estimate,low_minutes,high_minutes,is_approximate,note
+I2,UK Home Office,7.6,12.4,0,95% range. Both ends are also tested settings
+I17,"LSE and Protiviti survey, adjusted",9,81,1,"Read from a chart, not a tested setting"

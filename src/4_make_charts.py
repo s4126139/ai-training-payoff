@@ -59,40 +59,53 @@ def draw_training_mentions(problem):
     save(fig, "training_mentions.png")
 
 
-def draw_minutes_scale(results):
-    """Question: do the published estimates reach the point where training pays for itself?"""
-    found = {s["source_id"]: s["value"] for s in results["inputs"]["minutes_saved_per_week"]["settings"]}
-    low, high = sorted(s["value"] for s in results["inputs"]["minutes_saved_per_week"]["settings"] if s["source_id"] == "I2")
-    need = results["base"]["break_even_minutes"]
-    rows = [("Teachers in Peru", "randomized trial", found["I3"]),
-            ("UK civil servants", f"adjusted, 95% range {low:g} to {high:g}", found["I1"]),
-            ("International survey", "adjusted, read from a chart", found["I17"]),
-            ("Same international survey", "raw difference", found["I16"])]
-    fig, ax = new_chart(11.9, 4.1, left=3.5, right=1.4, bottom=0.75, top=0.42)
-    for y, (who, kind, minutes) in enumerate(rows):
-        fig.add_artist(plt.Line2D([0, 1], [ax.get_position().y0 + ax.get_position().height * (1 - (y + 1) / len(rows))] * 2,
-                                  color=LINE, linewidth=1, zorder=0))
+def value_by_minutes(results):
+    """First-year value of the time saved, in dollars, for each published estimate and with other inputs at the base."""
+    values = {case["value"]: case["benefit"] for case in results["one_at_a_time"] if case["input"] == "minutes_saved_per_week"}
+    return {**values, results["base"]["values"]["minutes_saved_per_week"]: results["base"]["benefit"]}
+
+
+def draw_value_and_cost(results):
+    """Question: is the time saved worth more than the training costs? Everything is in dollars."""
+    settings = results["inputs"]["minutes_saved_per_week"]["settings"]
+    minutes = {s["source_id"]: s["value"] for s in settings}
+    worth, cost = value_by_minutes(results), results["base"]["cost"]
+    ranges = {row["source_id"]: (row["low_benefit"], row["high_benefit"]) for row in results["time_saved_ranges"]}
+    range_text = {name: f"${low:,.0f} to ${high:,.0f}" for name, (low, high) in ranges.items()}
+    rows = [("Teachers in Peru, randomized trial", "no extra minutes", "I3"),
+            ("UK civil servants, adjusted", f"{minutes['I1']:g} minutes a week, 95% range {range_text['I2']}", "I1"),
+            ("International survey, adjusted", f"about {minutes_text(minutes['I17'])} minutes, range about {range_text['I17']}", "I17"),
+            ("Same survey, raw difference", f"about {minutes_text(minutes['I16'])} minutes a week", "I16")]
+    fig, ax = new_chart(11.9, 4.1, left=4.8, right=1.5, bottom=0.75, top=0.42)
+    for y, (who, how_much, source_id) in enumerate(rows):
+        value = worth[minutes[source_id]]
+        place = ax.get_position()
+        fig.add_artist(plt.Line2D([0, 1], [place.y0 + place.height * (1 - (y + 1) / len(rows))] * 2, color=LINE,
+                                  linewidth=1, zorder=0))
         beside = {"xycoords": ("axes fraction", "data"), "textcoords": "offset points"}
-        ax.annotate(who, (0, y), xytext=(-3.45 * 72, 1), va="bottom", fontsize=17, fontweight="bold", **beside)
-        ax.annotate(kind, (0, y), xytext=(-3.45 * 72, -2), va="top", fontsize=16, color=MUTED, **beside)
-        ax.scatter(minutes, y, s=130, color=GREEN if minutes > need else INK, zorder=4, clip_on=False)
-        ax.annotate(f"About {minutes_text(minutes)}" if minutes else "None", (minutes, y), xytext=(11, 0),
-                    textcoords="offset points", va="center", fontsize=16, fontweight="bold", zorder=5,
-                    bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5})
-    # The range that survey chance alone could produce. The other studies print no comparable range in minutes.
-    ax.plot([low, high], [1, 1], color=INK, linewidth=3, zorder=3)
-    for end in (low, high):
-        ax.plot([end, end], [0.78, 1.22], color=INK, linewidth=2, zorder=5)
-    ax.axvline(need, color=INK, linewidth=2, linestyle=(0, (4, 3)), zorder=2)
-    ax.annotate(f"Break-even: about {need:.0f}", (need, 1), xycoords=("data", "axes fraction"), xytext=(0, 6),
+        ax.annotate(who, (0, y), xytext=(-4.75 * 72, 1), va="bottom", fontsize=17, fontweight="bold", **beside)
+        ax.annotate(how_much, (0, y), xytext=(-4.75 * 72, -2), va="top", fontsize=15, color=MUTED, **beside)
+        ax.scatter(value, y, s=130, color=GREEN if value > cost else INK, zorder=4, clip_on=False)
+        # This label sits above its range and to the left of its dot, clear of the cost line
+        before_line = 0.5 * cost < value < cost
+        about = "About " if source_id in ("I16", "I17") else ""
+        ax.annotate(f"{about}${value:,.0f}", (value, y), xytext=(-9, 5) if before_line else (11, 0),
+                    textcoords="offset points", ha="right" if before_line else "left", va="bottom" if before_line else "center", fontsize=16, fontweight="bold", zorder=5)
+    # Solid line: the range the study printed. Dotted line: an approximate range, read from a chart
+    for y, source_id, style in [(1, "I2", "-"), (2, "I17", (0, (1.2, 1)))]:
+        low, high = ranges[source_id]
+        ax.plot([low, high], [y, y], color=INK, linewidth=3, linestyle=style, zorder=3)
+        for end in (low, high):
+            ax.plot([end, end], [y - 0.16, y + 0.16], color=INK, linewidth=2, zorder=3)
+    ax.axvline(cost, color=INK, linewidth=2, linestyle=(0, (4, 3)), zorder=2)
+    ax.annotate(f"Cost: ${cost:,.0f}", (cost, 1), xycoords=("data", "axes fraction"), xytext=(0, 6),
                 textcoords="offset points", ha="center", va="bottom", fontsize=18, fontweight="bold")
-    ax.set_xlim(0, 200)
+    ax.set_xlim(0, 6000)
     ax.set_ylim(len(rows) - 0.5, -0.5)
     ax.set_yticks([])
-    ax.set_xticks([0, 50, 100, 150, 200])
-    ax.tick_params(axis="x", labelsize=15, labelcolor=MUTED, pad=4)
-    label_axis(ax, "Extra minutes saved per trained person per week", y=-0.13)
-    save(fig, "minutes_scale.png")
+    ax.set_xticks([0, 2000, 4000, 6000], ["$0", "$2,000", "$4,000", "$6,000"], fontsize=15, color=MUTED)
+    label_axis(ax, "First-year value of time saved, per trained person", y=-0.13)
+    save(fig, "value_and_cost.png")
 
 
 def draw_combinations(results):
@@ -187,7 +200,7 @@ def main():
         "text.parse_math": False,  # Treat $ as a dollar sign, not as a formula
     })
     draw_training_mentions(results["problem"])
-    draw_minutes_scale(results)
+    draw_value_and_cost(results)
     draw_combinations(results)
     draw_what_matters(results)
     print(f"Charts saved in {CHARTS.relative_to(ROOT)}")

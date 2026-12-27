@@ -65,14 +65,17 @@ MEMO = {
     ],
 
     "reasons_heading": "Reasons",
-    "main_reason": "Three studies give four estimates of the extra time saved. They fall on both sides of break-even.",
-    "chart_title": "One of four estimates passes break-even",
+    "main_reason": "Three studies give four estimates of the extra time saved, shown here in dollars.",
+    "chart_title": "One of four estimates covers the cost",
     "table_title": "Only the time saved can lift the return above $1 on its own",
-    "chart_note": "Sources: World Bank, 2026. UK Home Office, 2026. London School of Economics (LSE) and Protiviti, 2026; minutes "
-                  "are our arithmetic, and the adjusted figure is read from a chart because the report prints no number.",
+    "chart_note": "Sources: World Bank, 2026. UK Home Office, 2026. London School of Economics (LSE) and Protiviti, 2026; dollar "
+                  "values are our calculation, and the adjusted figure and its range are read from a chart because the report prints no number. "
+                  "Method: ROI Institute; US Department of Health and Human Services. {share}: Forrester convention, paid for by "
+                  "Microsoft.",
     "reasons": [
-        "Returns move with time saved. At about {seen} minutes, about {back} comes back per $1 in the first year; at "
-        "about {raw} minutes, about {raw_back}.",
+        "In our base case, {value} comes back on a cost of {cost}, or about {back} per $1. At about {raw_value}, the raw survey "
+        "difference, about {raw_back} comes back per $1.",
+        "The adjusted survey estimate has a wide range, about {adjusted_low} to {adjusted_high}, which crosses the cost.",
         "Training is scarce, yet that does not prove it pays. Only {mentions_high} of US job ads for the jobs most "
         "exposed to AI mention any training, versus {mentions_low} for the least exposed (Indeed and World Economic "
         "Forum, 2026).",
@@ -126,18 +129,18 @@ SLIDES = {
     "title": {
         "title": "The evidence is split on whether AI training pays off, so test it first",
         "question": "Does AI training pay off for a bank?",
-        "figures": [("About {need}", "minutes a week to break even"),
-                    ("0, {seen}, {adjusted}, {raw}", "minutes, published estimates"),
-                    ("{back}", "back per $1, base case")],
+        "figures": [("{cost}", "cost per trained person"),
+                    ("{no_value} to {raw_value}", "estimated first-year value"),
+                    ("1 of 4", "estimates covers the cost")],
         "byline": "[Your name]  |  December 2026  |  For the Chief HR Officer of a fictional bank",
         "source": "AI tools researched the topic, wrote the code and drafted the slides. The project owner chose the topic and "
                   "required a source for every number.",
         "notes": (
             "Hello, my project asks a simple question: does AI training pay off for a bank? By AI training, I mean "
             "teaching staff to use AI tools.\n\n"
-            "In short, it is not proven because the evidence is split. One study found no extra time saved. Another "
-            "found about {seen} minutes a week. A third shows about {raw} minutes, or about {adjusted} after "
-            "adjusting for other factors. In our base case, the bank needs about {need} to break even.\n\n"
+            "In short, it is not proven because the evidence is split. Training one person costs about {cost}. Published "
+            "studies give four estimates of the time saved. In dollars, they run from {no_value} to about {raw_value} in the "
+            "first year. Only one of the four covers the cost.\n\n"
             "Published studies cannot settle this, so I recommend a pilot. Chance decides who is trained first and "
             "who is trained later. That starts the training and tests it at once.\n\n"
             "The bank is fictional, but every input comes from a published source. AI tools helped research, code and "
@@ -147,65 +150,69 @@ SLIDES = {
     "problem": {
         "title": "Training costs {cost} a person, with no clear proof it pays back",
         "cost": ("{cost}", "to teach one employee to use AI"),
-        "findings": [("No time saved", "World Bank trial in Peru"),
-                     ("A large gain", "International survey: about {raw} minutes a week raw, about {adjusted} adjusted")],
+        "findings": [("{no_value} back", "World Bank trial in Peru: no time saved"),
+                     ("About {raw_value} back", "International survey, raw: about {raw} minutes a week. Adjusted: about {adjusted_value}")],
         "points": ["Train everyone now, or test first?"],
         "source": "Sources: project calculation from published inputs (backup slide {backup_inputs}). World Bank, 2026. LSE and "
-                  "Protiviti, 2026 (extra minutes a week per trained person, our arithmetic; adjusted figure read from a chart).",
+                  "Protiviti, 2026 (adjusted figure read from a chart). Value is for the first year, by our calculation.",
         "notes": (
             "Let's start with the problem. Teaching one employee to use AI costs a bank about {cost}. That includes the "
             "time people are paid while they learn.\n\n"
             "We found no clear proof that the bank earns this back in the first year. The studies point in different "
             "directions.\n\n"
-            "One study found no time saved. It was a randomized trial with teachers in Peru. Another found a large gain, "
-            "about {raw} minutes a week. That is a raw difference between trained and untrained people. After adjusting "
-            "for other factors, it is about {adjusted}.\n\n"
+            "One study found no time saved, so nothing comes back. It was a randomized trial with teachers in Peru. "
+            "Another found a large gain, worth about {raw_value} in the first year. That is a raw difference between trained "
+            "and untrained people. After adjusting for other factors, it is about {adjusted_value}.\n\n"
             "So should the bank train everyone now, or test first? The next slides show what each study found, how we "
             "calculated the cost, and what I recommend."
         ),
     },
     "result": {
-        "title": "One of four estimates passes break-even",
-        "points": ["At {seen} minutes (base case), {back} comes back per $1. At the raw {raw} minutes, about "
-                   "{raw_back}."],
-        "source": "Sources: World Bank, 2026. UK Home Office, 2026. LSE and Protiviti, 2026 (minutes are our arithmetic; the report "
-                  "prints no adjusted number). We price a {hours}-hour course. The UK report gives no length or cost for its training.",
-        "chart_description": "Scale of extra minutes saved per trained person per week. Teachers in Peru: none. UK civil servants: "
-                             "about {seen}. International survey: about {adjusted} adjusted and about {raw} raw. Break-even is about "
-                             "{need}.",
+        "title": "One of four estimates covers the cost",
+        "points": ["Our base case: {value} back on a cost of {cost}, or {back} per $1."],
+        "source": "Sources: World Bank, 2026. UK Home Office, 2026. LSE and Protiviti, 2026 (adjusted figure and range read from a "
+                  "chart). Dollar values are our calculation. We price a {hours}-hour course. The UK report gives no length or cost for its "
+                  "training.",
+        "chart_description": "Dot plot of the first-year value of time saved per trained person, against a cost of {cost}. Teachers "
+                             "in Peru: {no_value}. UK civil servants: {value}. International survey: about {adjusted_value} adjusted "
+                             "and about {raw_value} raw. The adjusted range, about {adjusted_low} to {adjusted_high}, crosses the cost.",
         "notes": (
-            "Here is the main result. In our base case, each trained person must save about {need} extra minutes a "
-            "week to break even. Only one of four estimates sits above that line.\n\n"
-            "A randomized trial with teachers in Peru found no time saved. A UK survey of civil servants found about "
-            "{seen} extra minutes, compared with peers who had the tool but did not put training into practice. An "
-            "international survey shows a raw difference of about {raw} minutes. Adjusted for other factors, it is "
-            "about {adjusted}, close to break-even. The report prints no number, so we read it from a chart.\n\n"
-            "One more limit: the UK report gives no length or cost for its training, so we price a {hours}-hour "
-            "course. At {seen} minutes, only a course of about {break_even_hours} hours would break even."
+            "Here is the main result, all in dollars for one trained person in the first year. The dashed line is the cost, "
+            "{cost}. Only one of four estimates is above it.\n\n"
+            "A randomized trial with teachers in Peru found no time saved, so the value is {no_value}. A UK survey of civil "
+            "servants found about {seen} extra minutes a week, worth {value}. They were compared with peers who had the tool "
+            "but did not put training into practice. An international survey shows a raw difference worth about {raw_value}. "
+            "Adjusted for other factors, it is about {adjusted_value}, just below the cost. We read that from a chart, and its "
+            "range is wide, about {adjusted_low} to {adjusted_high}. That range crosses the cost line, so this survey cannot "
+            "settle the question.\n\n"
+            "One more limit: the UK report gives no length or cost for its training, so we price a {hours}-hour course."
         ),
     },
     "method": {
-        "title": "At {seen} minutes a week, $1 returns {back}",
+        "title": "How {seen} minutes a week becomes {value}",
         "value_name": "Value",
-        "value_blocks": [("{seen} minutes", "extra time a week"), ("{weeks} weeks", "worked in a year"),
-                         ("{hourly}", "cost of an hour"), ("{share}", "put to work")],
+        "value_blocks": [("{seen} minutes", "extra time a week"), ("{hours_a_year} hours", "over {weeks} weeks"),
+                         ("{hours_used} hours", "put to work ({share})"), ("{hourly}", "cost of an hour")],
         "value_result": "{value}",
         "cost_name": "Cost",
         "cost_blocks": [("{hours} hours", "course length"), ("{hourly}", "cost of an hour"),
                         ("{learning}", "providing an hour of learning")],
         "cost_result": "{cost}",
         "points": ["{value} ÷ {cost} = about {back} back for each $1 in the first year"],
-        "source": "Method: ROI Institute, 2019 and 2024. First-year benefits only. The AI tool license is $0 in the base case. Sources "
-                  "for each input: backup slide {backup_inputs}.",
+        "source": "Method: ROI Institute; US Department of Health and Human Services. {share}: Forrester convention, paid for by "
+                  "Microsoft. First-year benefits only. The AI tool license is $0 in the base case. All inputs: backup slide "
+                  "{backup_inputs}.",
         "notes": (
-            "Here is the calculation behind that line for one trained person in the first year.\n\n"
-            "The top row shows value. We take the extra time saved and what an hour of work costs the bank. Then we "
-            "count only the share that goes back into work, {share}. That gives about {value}.\n\n"
+            "Here is the calculation for our base case, for one trained person in the first year.\n\n"
+            "The top row turns minutes into dollars. {seen} minutes a week adds up to {hours_a_year} hours over {weeks} weeks, and "
+            "we count {share} of that, {hours_used} hours, as put to work. Each of those hours is worth {hourly}, the cost of an hour "
+            "of work, so the value is {value}.\n\n"
             "The bottom row shows cost. Staff are paid while learning, so we count their time and add the cost of "
             "providing the learning. That gives about {cost}.\n\n"
-            "In total, about {back} comes back per dollar. This is only our base case. For time saved, it uses the UK "
-            "Home Office figure, the only printed number we found that adjusts for earlier AI use.\n\n"
-            "Every input has a source, though some are weaker than others. The backup slide lists them all."
+            "In total, about {back} comes back per dollar. The method is standard, but the {share} is a convention, so we also "
+            "tested {share_high}.\n\n"
+            "This is only our base case. For time saved, it uses the UK Home Office figure, the only printed number we found "
+            "that adjusts for earlier AI use. The backup slide lists every source."
         ),
     },
     "combinations": {

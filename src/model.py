@@ -1,6 +1,6 @@
 """The business case: what one trained person returns in the first year.
 
-Every formula has a source in docs/evidence.md (items F1 to F9 and T5).
+Every formula has a source in docs/evidence.md (items F1 to F12 and T5).
 Every number comes from data/clean/model_inputs.csv.
 """
 import math

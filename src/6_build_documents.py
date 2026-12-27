@@ -21,7 +21,8 @@ from pptx.opc.constants import RELATIONSHIP_TYPE
 from pptx.oxml.ns import qn as slide_name
 from pptx.util import Inches, Pt
 
-minutes_text = import_module("4_make_charts").minutes_text  # A normal import cannot start with a number
+charts = import_module("4_make_charts")  # A normal import cannot start with a number
+minutes_text, value_by_minutes = charts.minutes_text, charts.value_by_minutes
 
 from document_text import EXHIBITS, INPUT_NAMES, MEMO, SLIDES, SOURCE_NAMES
 
@@ -59,7 +60,7 @@ def check_source_names(results):
 def check_readme(facts):
     """README.md is written by hand, so say which results it does not show."""
     readme = (ROOT / "README.md").read_text()
-    names = ("back", "raw_back", "cost", "value", "need", "seen", "adjusted", "raw", "short_back", "low_tested", "pilot_cost")
+    names = ("back", "raw_back", "cost", "value", "adjusted_value", "adjusted_low", "adjusted_high", "raw_value", "need", "seen", "adjusted", "raw", "short_back", "low_tested", "pilot_cost")
     missing = [str(facts[name]) for name in names if str(facts[name]) not in readme]
     if missing:
         print(f"README.md is written by hand and does not show these new results yet: {', '.join(missing)}")
@@ -69,18 +70,22 @@ def check_story(results):
     """The wording depends on these results. Stop the build if the data no longer supports it."""
     base, problem = results["base"], results["problem"]
     minutes = {s["source_id"]: s["value"] for s in results["inputs"]["minutes_saved_per_week"]["settings"]}
-    need, returns, best_other = base["break_even_minutes"], back_by_minutes(results), best_other_change(results)
+    returns, best_other = back_by_minutes(results), best_other_change(results)
     groups = {group["source_id"]: group for group in results["combinations"]["by_time_saved"]}
+    worth = value_by_minutes(results)
+    [adjusted_range] = [row for row in results["time_saved_ranges"] if row["source_id"] == "I17"]
 
     checks = {
         "the base case uses the UK Home Office figure and loses money in the first year":
             base["values"]["minutes_saved_per_week"] == minutes["I1"] and base["back_per_dollar"] < 1,
         "the randomized trial found no time saved": minutes["I3"] == 0,
-        "one of the four estimates passes break-even":
-            [minutes[i] > need for i in ("I3", "I1", "I17", "I16")] == [False, False, False, True] and returns["I16"] > 1,
+        "one of the four estimates covers the cost":
+            [worth[minutes[i]] > base["cost"] for i in ("I3", "I1", "I17", "I16")] == [False, False, False, True] and returns["I16"] > 1,
         "the studies range from no time saved to the raw survey difference":
             (min(minutes.values()), max(minutes.values())) == (minutes["I3"], minutes["I16"]),
         "the adjusted survey figure is close to break-even": 0.9 < returns["I17"] < 1.1,
+        "the range of the adjusted survey figure crosses the cost":
+            adjusted_range["low_benefit"] < base["cost"] < adjusted_range["high_benefit"],
         "no change to another input pays back": best_other["back_per_dollar"] < 1,
         "the best other change is a shorter course": best_other["input"] == "course_hours",
         "few combinations pay back at low time savings, and all do at the raw survey difference":
@@ -110,7 +115,17 @@ def collect_facts(results):
     by_source = {group["source_id"]: group for group in groups}
     low_groups = [group for group in groups if group["source_id"] in ("I1", "I2", "I3")]
     dollars, cents = "${:,.0f}".format, "${:.2f}".format
+    worth = value_by_minutes(results)
+    [adjusted_range] = [row for row in results["time_saved_ranges"] if row["source_id"] == "I17"]
+    hours_a_year = values["minutes_saved_per_week"] / 60 * values["weeks_worked"]
     return {
+        "raw_value": dollars(worth[minutes["I16"]]),
+        "adjusted_value": dollars(worth[minutes["I17"]]),
+        "adjusted_low": dollars(adjusted_range["low_benefit"]),
+        "adjusted_high": dollars(adjusted_range["high_benefit"]),
+        "no_value": dollars(worth[minutes["I3"]]),
+        "hours_a_year": f"{hours_a_year:.1f}",
+        "hours_used": f"{hours_a_year * values['share_used']:.1f}",
         "back": cents(base["back_per_dollar"]),
         "raw_back": cents(back_by_minutes(results)["I16"]),
         "cost": dollars(base["cost"]),
@@ -130,6 +145,7 @@ def collect_facts(results):
         "hourly": cents(values["hourly_cost"]),
         "learning": dollars(values["learning_cost_per_hour"]),
         "backup_inputs": list(SLIDES).index("backup_inputs") + 1,
+        "share_high": f"{max(s['value'] for s in results['inputs']['share_used']['settings']):.0%}",
         "share": f"{values['share_used']:.0%}",
         "hours": f"{values['course_hours']:g}",
         "short_hours": f"{best_other['value']:g}",
@@ -305,7 +321,7 @@ def build_memo(results, facts, path):
     picture.paragraph_format.space_before = DocPt(3)
     picture.paragraph_format.space_after = DocPt(0)
     picture.paragraph_format.keep_with_next = True
-    image = picture.add_run().add_picture(str(CHARTS / "minutes_scale.png"), width=DocInches(6.9))
+    image = picture.add_run().add_picture(str(CHARTS / "value_and_cost.png"), width=DocInches(6.9))
     for side in ("distT", "distB", "distL", "distR"):  # Without these, LibreOffice adds a margin
         image._inline.set(side, "0")
     add_picture_description(image._inline.docPr, fill(SLIDES["result"]["chart_description"], facts))
@@ -461,7 +477,7 @@ def add_key_figures(slide, figures, left, top, width, color=INK, label_color=MUT
 
 def add_calculation(slide, text, results):
     """Two rows: the numbers that are multiplied, then a bar for the result. Both bars start at zero and share one scale."""
-    rows = [(text["value_name"], text["value_blocks"], ["×", "×", "×"], text["value_result"], results["base"]["benefit"], INK),
+    rows = [(text["value_name"], text["value_blocks"], ["→", "→", "×"], text["value_result"], results["base"]["benefit"], INK),
             (text["cost_name"], text["cost_blocks"], ["× (", "+", ")"], text["cost_result"], results["base"]["cost"], NEUTRAL)]
     zero, scale = 8.9, 2.35 / max(row[4] for row in rows)
     for number, (name, blocks, signs, result, amount, color) in enumerate(rows):
@@ -566,7 +582,7 @@ def build_slides(results, facts, path):
     add_text(slide, (0.7, 5.75, 11.9, 0.6), t["points"], size=24, bold=True)
 
     t, slide = next_slide("result")
-    add_chart(slide, "minutes_scale.png", t["chart_description"], 0.7, 1.65, 11.9)
+    add_chart(slide, "value_and_cost.png", t["chart_description"], 0.7, 1.65, 11.9)
     add_text(slide, (0.7, 5.95, 11.9, 0.7), t["points"], size=20)
 
     t, slide = next_slide("method")

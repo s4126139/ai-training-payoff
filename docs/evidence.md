@@ -56,9 +56,23 @@ Break-even in the base case is about 47 minutes a week. All of these figures are
 - **Caveat:** The book states the rule without giving a percentage. See I6 and I7 for the percentages used
 - **Type:** Standard method
 
-Together, F1 and F2 produce the benefit formula. Converting minutes per week into hours per year is our arithmetic:
+Together, F1 and F2 give the benefit formula:
 
 > benefit = minutes saved per week ÷ 60 x weeks worked x hourly cost x share used
+
+Two other sources support it. A US government guide values paid work time the same way (F11), and a published business case uses the same calculation (F12).
+
+**Where each step comes from**
+
+| Step | Basis |
+| --- | --- |
+| Hours saved x hourly cost, with benefits included | ROI Institute method (F1), supported by F11 |
+| Count only the time put to work | ROI Institute method (F2) |
+| Use 50% as that share | Forrester's convention, not a measurement (I6). We also test 72% (I7) |
+| Hourly cost of $74.05 | US Bureau of Labor Statistics average (I5). Using one average for every trained person is our choice |
+| Minutes ÷ 60 | Our arithmetic |
+| 47 weeks a year | Our arithmetic, from the Home Office's 5 weeks of leave (I4) |
+| The same weekly saving in all 47 weeks | Our assumption. The surveys ran for 16 weeks (I1) |
 
 ### F3. Cost = the program plus the time people spend learning
 
@@ -136,6 +150,23 @@ The same idea gives the longest course that the yearly benefit would pay for:
 - **Covers:** Guidance for UK public spending, not for companies
 - **Caveat:** The guide also says that proposals with relatively low ratios "should be subject to rigorous scrutiny". So a result below $1 is "not proven", and it needs a closer look
 - **Type:** Standard method
+
+### F11. Second source for F1: paid work time is worth what it costs the employer
+
+- **Quote:** "the value of activities conducted during paid work time can be best approximated by the cost of labor to the employer"
+- **Source:** US Department of Health and Human Services, [Guidelines for Regulatory Impact Analysis](https://aspe.hhs.gov/sites/default/files/private/pdf/242926/HHS_RIAGuidance.pdf), 2016, chapter 4, page 27
+- **Covers:** The effects of US health regulations on people's time
+- **Caveat:** Written for regulatory analysis, not training. The guide also adds overhead costs. We use wages and benefits only, so our value per hour is lower than its full approach would give. The same hourly cost also prices the time people spend learning (F3), so a higher value would raise both the benefit and the cost
+- **Type:** Standard method
+
+### F12. The same calculation in a published business case
+
+- **Formula in the study:** "B5*B6*12 months*B7*B8", which is users x hours saved per user per month x 12 months x hourly rate x share of time recaptured
+- **Working:** the study's first year is 2,010 x 9 x 12 x $38 x 50% = $4,124,520
+- **Source:** Forrester Consulting, [The Total Economic Impact of Microsoft 365 Copilot](https://tei.forrester.com/go/microsoft/M365Copilot/docs/TheTEIOfMicrosoft365Copilot.pdf), March 2025, page 28, rows B5 to B9
+- **Covers:** A hypothetical company built from customer interviews
+- **Caveat:** It shows that the calculation is used in practice. It does not prove that the 50% is right. Microsoft paid for the study
+- **Type:** Convention
 
 ---
 

@@ -33,7 +33,9 @@ def main():
         # Every number typed by hand must point to a source.
         unsourced = one("""
             SELECT COUNT(*) FROM (
-                SELECT source_id FROM model_inputs UNION ALL SELECT source_id FROM cited_facts
+                SELECT source_id FROM model_inputs
+                UNION ALL SELECT source_id FROM cited_facts
+                UNION ALL SELECT source_id FROM time_saved_ranges
             ) AS used
             LEFT JOIN sources ON sources.source_id = used.source_id
             WHERE sources.url IS NULL""")

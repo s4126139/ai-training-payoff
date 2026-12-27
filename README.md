@@ -8,9 +8,9 @@ Teaching one employee to use AI costs a bank about $1,358. We found no clear pro
 
 ## The answer
 
-Not proven. It depends on how much time training really saves, and published studies disagree.
+Not proven. Training one person costs about $1,358. Published estimates put the first-year value of the time saved anywhere from $0 to about $5,795.
 
-![Dashboard showing published estimates against the break-even line](outputs/dashboard.png)
+![Dashboard comparing the value of time saved with the cost of training](outputs/dashboard.png)
 
 **Recommendation:** Run a randomized pilot before training everyone. Choose by chance who is trained first and who is trained later. That starts training and tests it at the same time.
 
@@ -18,16 +18,20 @@ This project calculates what AI training costs a fictional US bank for one emplo
 
 ## The evidence
 
-To break even in our base case, each trained person must save about 47 extra minutes a week. Three studies give four estimates.
+Three studies give four estimates of the extra time saved. We turn each one into dollars for one trained person in the first year. One of the four covers the $1,358 cost.
 
-| Study | Extra time saved per week | Back for each $1, first year |
-| --- | --- | --- |
-| World Bank: randomized trial, teachers in Peru | None | $0.00 |
-| UK Home Office: survey of civil servants, adjusted for earlier AI use (base case) | About 10 minutes | $0.21 |
-| LSE and Protiviti: international survey, adjusted, read from a chart because the report prints no number | About 45 minutes | About $0.96 |
-| Same survey, raw difference between trained and untrained staff | About 200 minutes | About $4.27 |
+| Study | Extra minutes a week | Value of the time saved | Compared with the $1,358 cost |
+| --- | --- | ---: | --- |
+| World Bank: randomized trial, teachers in Peru | None | $0 | Below |
+| UK Home Office: survey of civil servants, adjusted for earlier AI use (base case) | About 10 | $290 | Below |
+| LSE and Protiviti: international survey, adjusted, read from a chart because the report prints no number | About 45 | About $1,305 | Just below |
+| Same survey, raw difference between trained and untrained staff | About 200 | About $5,795 | Above |
 
-In the base case, training one person costs $1,358, and the saved time is worth $290. We use the Home Office figure because it is the only estimate with a printed number that adjusts for earlier AI use.
+The adjusted survey estimate has a wide range, about $261 to $2,349 (approximate, read from a chart), which crosses the cost.
+
+**From minutes to dollars.** The method is standard: value saved hours at the full cost of labor to the employer, and count only the time put to work ([ROI Institute](https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf), [US Department of Health and Human Services](https://aspe.hhs.gov/sites/default/files/private/pdf/242926/HHS_RIAGuidance.pdf)). In the base case, 10 minutes a week adds up to 7.8 hours over 47 weeks. We count half of that, 3.9 hours, as put to work. At $74.05 an hour, the value is $290. The 50% is a convention from Forrester, in a study paid for by Microsoft, so we also tested 72%.
+
+So the base case returns about $0.21 for each $1 spent, and the raw survey difference returns about $4.27. To cover the cost, each trained person would have to save about 47 extra minutes a week. We use the Home Office figure because it is the only estimate with a printed number that adjusts for earlier AI use.
 
 **Time saved matters most.** Five of the seven inputs have other published values. Changing any other input on its own does not make training pay back. The best alternative, a 3-hour course, returns about $0.50 for each $1.
 

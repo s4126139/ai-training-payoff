@@ -79,7 +79,7 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .view > section + section, .results > section + section { border-top: 1px solid var(--line); }
 .picture { margin-top: 24px; }
 
-/* Dot plot: study estimates on one minutes axis */
+/* Dot plot: the value of each estimate and the cost, on one dollar axis */
 .dots { --names: 0px; }
 .dots .marks, .dots .ticks { position: relative; height: 28px; font-size: 14px; }
 .dots .marks b { position: absolute; bottom: 4px; left: calc(var(--mark) * 100%); white-space: nowrap; line-height: 1.3; }
@@ -95,14 +95,13 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .plot::after { content: ""; position: absolute; left: calc(var(--mark) * 100%); inset-block: 0; width: 2px; margin-left: -1px; background: var(--ink); }
 .plot .range { position: absolute; top: 50%; left: calc(var(--from) * 100%); width: calc((var(--to) - var(--from)) * 100%); height: 18px; margin-top: -9px; border: solid var(--bar); border-width: 0 2px; }
 .plot .range::after { content: ""; position: absolute; inset: 7px 0; background: var(--bar); }
-.plot .dot { position: absolute; z-index: 1; top: 50%; left: calc(var(--x) * 100%); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--muted); }
+.plot .dot { position: absolute; z-index: 1; top: 50%; left: calc(var(--x) * 100%); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--muted); }
 .plot .dot.pays { background: var(--accent); }
 .plot .ring { position: absolute; z-index: 2; top: 50%; left: calc(var(--x) * 100%); width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid var(--accent); }
 .dots li > .value { display: none; }
 .dots .value small { display: block; font-size: 14px; font-weight: 600; color: var(--accent); }
 .dots .ticks { font-size: 14px; color: var(--muted); }
 .dots .ticks span { position: absolute; top: 6px; left: calc(var(--x) * 100%); transform: translateX(-50%); white-space: nowrap; }
-.dots .ticks .extra { display: none; }
 .axis-label { font-size: 14px; color: var(--muted); }
 .tornado .axis-label { margin-top: 6px; }
 
@@ -111,6 +110,27 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .figures div { display: flex; flex-direction: column; padding-left: 16px; border-left: 1px solid var(--line); }
 .figures dt { font-size: 14px; color: var(--muted); }
 .figures dd { font-size: 24px; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
+
+/* Chain: from minutes saved to dollars */
+.chain { display: grid; grid-template-columns: minmax(0, 1fr); }
+.chain .link b { display: block; font-size: 24px; line-height: 1.25; letter-spacing: -0.015em; }
+.chain .link span { font-size: 14px; color: var(--muted); }
+.chain .step { position: relative; display: flex; align-items: center; min-height: 48px; margin-left: 8px; padding-left: 20px; border-left: 2px solid var(--bar); font-size: 14px; font-weight: 600; }
+.chain .step::after { content: ""; position: absolute; left: -7px; bottom: 0; border: solid transparent; border-width: 9px 6px 0; border-top-color: var(--bar); }
+.chain + .equation { margin-top: 32px; }
+#chain .link b { font-size: 16px; }
+.chain-space { container-type: inline-size; }
+@container (min-width: 680px) {
+  .chain { grid-template-columns: auto minmax(max-content, 1fr) auto minmax(max-content, 1fr) auto minmax(max-content, 1fr) auto; column-gap: 12px; align-items: start; padding-top: 12px; }
+  .chain .step { justify-content: center; min-height: 0; height: 28px; margin: 0; padding: 0 12px 8px 0; border: 0; border-bottom: 2px solid var(--bar); white-space: nowrap; transform: translateY(-14px); }
+  .chain .step::after { left: auto; right: 0; bottom: -7px; border-width: 6px 0 6px 9px; border-color: transparent; border-left-color: var(--bar); }
+}
+@container (min-width: 680px) and (max-width: 799px) {
+  .chain .link b { font-size: 16px; }
+}
+@container (min-width: 800px) {
+  .chain .step { transform: translateY(-11px); }
+}
 
 /* Money: cost and value as two bars on one scale */
 .money > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -296,7 +316,6 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
 }
 @media (min-width: 600px) {
   h2 { font-size: 24px; }
-  .dots .ticks .extra { display: block; }
   .units { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; }
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -396,8 +415,8 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
     <div class="wrap">
       <h2 id="q1"><span class="number">Exhibit 1.</span> <span id="q1-title"></span></h2>
       <div class="picture dots" id="quick-dots"></div>
-      <p class="note">Note: time is self-reported. The 45 is read from a chart.</p>
-      <p class="source">Sources: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a></p>
+      <p class="note">Note: time is self-reported. The 45 minutes are read from a chart.</p>
+      <p class="source">Sources: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a>. Cost: <a data-source="I8" data-short></a>; <a data-source="I12" data-short></a>; <a data-source="I5" data-short></a></p>
     </div>
   </section>
   <section aria-label="Key figures for one trained person, first year">
@@ -406,8 +425,8 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
   <section aria-labelledby="q2">
     <div class="wrap">
       <h2 id="q2"><span class="number">Exhibit 2.</span> <span id="q2-title"></span></h2>
-      <div class="picture money" id="quick-money"></div>
-      <p class="source">Sources: <a data-source="I1" data-short></a>; <a data-source="I5" data-short></a>; <a data-source="I6" data-short></a>; <a data-source="I8" data-short></a>; <a data-source="I12" data-short></a></p>
+      <div class="picture chain-space"><div class="chain" id="quick-chain"></div></div>
+      <p class="source">Method: <a data-source="F1">ROI Institute</a>; <a data-source="F11">US Department of Health and Human Services</a>. 50%: <a data-source="I6">Forrester convention</a>, paid for by Microsoft.</p>
     </div>
   </section>
   <section aria-labelledby="q3">
@@ -450,18 +469,18 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
       <section aria-labelledby="a1">
         <h2 id="a1"><span class="number">Exhibit 1.</span> <span id="a1-title"></span></h2>
         <div class="picture dots" id="dots"></div>
-        <p class="note">Note: time is self-reported. Only the randomized trial can show cause. The 45 is read from a chart.</p>
-        <p class="source">Sources: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a></p>
+        <p class="note">Note: time is self-reported. Only the randomized trial can show cause. The 45 minutes are read from a chart.</p>
+        <p class="source">Sources: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a>. Cost: <a data-source="I8" data-short></a>; <a data-source="I12" data-short></a>; <a data-source="I5" data-short></a></p>
       </section>
       <section aria-labelledby="a2">
         <h2 id="a2"><span class="number">Exhibit 2.</span> <span id="a2-title"></span></h2>
-        <div class="picture">
-          <div class="equation" id="value-equation"></div>
+        <div class="picture chain-space">
+          <div class="chain" id="chain"></div>
           <div class="equation" id="cost-equation"></div>
           <div class="money" id="money"></div>
         </div>
         <p class="note">Note: the UK report does not state training length or cost.</p>
-        <p class="source">Formula: <a data-source="F1" data-short></a>; <a data-source="F3" data-short></a>. Inputs: see Choices.</p>
+        <p class="source">Method: <a data-source="F1">ROI Institute</a>; <a data-source="F11">US Department of Health and Human Services</a>. 50%: <a data-source="I6">Forrester convention</a>, paid for by Microsoft. Cost method: <a data-source="F3" data-short></a>. Each step’s source: see “How it is calculated” below.</p>
       </section>
       <section aria-labelledby="a3">
         <h2 id="a3"><span class="number">Exhibit 3.</span> Time saved matters most</h2>
@@ -549,6 +568,13 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
         </div></details>
         <details><summary>How it is calculated</summary><div class="inside-details">
           <p>AI training means teaching staff to use AI tools. All figures are for one trained person in the first year.</p>
+          <h3>From minutes to dollars</h3>
+          <dl class="formulas">
+            <div><dt>Minutes saved a week</dt><dd>From the studies. The base case uses the UK Home Office estimate.</dd><dd class="source">Source: <a data-source="I1"></a></dd></div>
+            <div><dt>Weeks worked a year</dt><dd>Our arithmetic: 52 weeks minus the 5 weeks of leave in the report. That the saving is the same every week is our assumption.</dd><dd class="source">Source: <a data-source="I4"></a></dd></div>
+            <div><dt>Share put to work</dt><dd>50% is a Forrester convention, not a measurement. Microsoft paid for the study. We also test 72%, from a survey.</dd><dd class="source">Sources: <a data-source="F12"></a>, and <a data-source="I7"></a></dd></div>
+            <div><dt>Full cost of an hour</dt><dd>Wages plus benefits in US finance and insurance. The US Department of Health and Human Services also values paid work time at “the cost of labor to the employer”.</dd><dd class="source">Sources: <a data-source="I5"></a>, and <a data-source="F11"></a></dd></div>
+          </dl>
           <h3>Formulas</h3>
       <dl class="formulas">
         <div><dt>Benefit</dt><dd>Minutes saved per week ÷ 60 × weeks worked × full cost of an hour × share of saved time put to work.</dd><dd class="source">Source: <a data-source="F1"></a></dd></div>
@@ -601,35 +627,36 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
 // ---------------------------------------------------------------------------
 const COPY = {
   // Exhibit 1. Studies always appear in this order
-  estimatesTitle: (t) => `${numberWord(t.reaching)} of four estimates ${t.reaching === 1 ? "passes" : "pass"} break-even`,
+  estimatesTitle: (t) => `${numberWord(t.reaching)} of four estimates ${t.reaching > 1 ? "cover" : "covers"} the cost`,
   studies: [
-    { id: "I3", name: "Teachers in Peru", kind: () => "Randomized trial" },
-    { id: "I1", name: "UK civil servants", kind: (r) => `Adjusted survey, 95% range ${r[0]} to ${r[1]}` },
-    { id: "I17", name: "Employees in many countries", kind: (r) => `Adjusted survey, approximate range ${r[0]} to ${r[1]}` },
-    { id: "I16", name: "Same employees", kind: () => "Raw survey difference" },
+    { id: "I3", name: "Teachers in Peru", kind: "randomized trial" },
+    { id: "I1", name: "UK civil servants", kind: "adjusted survey", range: (r) => `95% range ${r[0]} to ${r[1]}` },
+    { id: "I17", name: "Employees in many countries", kind: "adjusted survey", range: (r) => `Approximate range ${r[0]} to ${r[1]}` },
+    { id: "I16", name: "Same employees", kind: "raw survey difference" },
   ],
-  line: (t) => `Break-even: ${t.needed}`,
-  minutesAxis: "Extra minutes saved a week",
+  estimateLabel: (t) => `${t.minutes} a week, ${t.kind}`,
+  estimateValue: (t) => `${t.isApproximate ? "About " : ""}${t.value}`,
+  line: (t) => `Cost: ${t.cost}`,
+  valueAxis: "Value of time saved, one trained person, first year",
   time: (v) => `${v >= 20 ? "About " : ""}${minutes(v)}`,
   yourChoice: "Your choice",
 
   // Key figures and Exhibit 2
-  figures: { needed: "Weekly break-even", cost: "Cost, one person", value: "Value, first year", back: "Back for each $1" },
-  returnTitle: (t) => `At ${t.minutes} a week, $1 returns ${t.back}`,
-  returnTitleApproximate: (t) => `At ${t.minutes} a week, $1 returns roughly ${t.back}`,
+  figures: { cost: "Cost, one person", value: "Value, first year", back: "Back for each $1", needed: "Weekly break-even" },
+  chainTitle: (t) => `How ${t.minutes} a week becomes ${t.value}`,
+  chainTitleApproximate: (t) => `How ${t.minutes} a week becomes about ${t.value}`,
+  chainTitleZero: "No time saved means no value",
+  chain: { minutes: "saved a week", year: "saved a year", used: "put to work", value: "value, first year" },
+  chainSteps: { weeks: (v) => `× ${v} weeks`, share: (v) => `× ${v}`, hourly: (v) => `× ${v} an hour` },
   cost: (t) => `Cost ${t.cost}`,
   value: (t) => `Value ${t.value}`,
   short: (t) => `${t.gap} short`,
   more: (t) => `${t.gap} more than cost`,
   blocks: {
-    minutes_saved_per_week: "minutes a week",
-    weeks_worked: "weeks",
     hourly_cost: "per hour of work",
-    share_used: "put to work",
     course_hours: "course hours",
     learning_cost_per_hour: "per learning hour",
     license_per_year: "license",
-    value: "value",
     cost: "cost",
   },
 
@@ -728,10 +755,10 @@ const COPY = {
   inputNames: { weeks_worked: "Weeks worked a year", hourly_cost: "Full cost per work hour" },
   isBase: "Base case.",
   sourceLabel: "Source:",
-  tableEstimates: "Exhibit 1: time saved in each study",
+  tableEstimates: "Exhibit 1: value of time saved, base case",
   tableChanges: "Exhibit 3: one change at a time",
   tableCombos: "Exhibit 4: all combinations",
-  tableHead: { study: "Study", minutes: "Minutes a week", change: "Change", back: "Back for each $1", mix: "Combination", pays: "Pays back" },
+  tableHead: { study: "Study", minutes: "Minutes a week", value: "Value, first year", change: "Change", back: "Back for each $1", mix: "Combination", pays: "Pays back" },
   baseCase: "Base case",
   yes: "Yes",
   no: "No",
@@ -784,9 +811,7 @@ const minutes = (x) => `${roundMinutes(x)}\u00a0minutes`;
 // Data and state
 // ---------------------------------------------------------------------------
 const data = JSON.parse($("data").textContent);
-const MINUTES_MAX = 210; // Exhibit 1 runs from 0 to 210 minutes
 const DOLLARS_MAX = 1.35; // Exhibit 3 runs from $0 to $1.35. The one larger result gets its own label at the edge
-const CHART_RANGE = [9, 81]; // Read from a chart. See I17 in docs/evidence.md
 const GROUPS_SHOWN = 8;
 const ROLES_SHOWN = 10;
 const EXPOSURE = ["Very high", "High", "Moderate", "Low"];
@@ -794,7 +819,8 @@ const EXPOSURE = ["Very high", "High", "Moderate", "Low"];
 const TIME = "minutes_saved_per_week";
 const settingsOf = (name) => data.inputs[name].settings;
 const timeSetting = (id) => settingsOf(TIME).find((s) => s.source_id === id);
-const UK_RANGE = settingsOf(TIME).filter((s) => s.source_id === "I2").map((s) => s.value).sort((p, q) => p - q);
+// Published ranges, in minutes. The UK range belongs to the row of the UK estimate, I1
+const RANGES = Object.fromEntries(data.time_saved_ranges.map((r) => [r.source_id === "I2" ? "I1" : r.source_id, [r.low_minutes, r.high_minutes]]));
 
 // Exhibit 3 is sorted by the width of its bars. The choices use the same order.
 const TESTS = Object.keys(COPY.inputs).map((name) => {
@@ -831,34 +857,63 @@ function choose(values) {
 // ---------------------------------------------------------------------------
 // Exhibits 1 and 2, used in both views
 // ---------------------------------------------------------------------------
-function estimates(needed) {
+// Every estimate is turned into dollars with the same formula, so it can be compared with the cost
+const valueOf = (minutesSaved, values) => businessCase({ ...values, [TIME]: minutesSaved }).benefit;
+
+function estimates(values) {
+  const { cost } = businessCase(values);
   return COPY.studies.map((study) => {
-    const { value } = timeSetting(study.id);
-    const range = { I1: UK_RANGE, I17: CHART_RANGE }[study.id];
-    return { ...study, value, range, kind: study.kind(range), pays: value >= needed };
+    const saved = timeSetting(study.id).value;
+    const range = RANGES[study.id]?.map((v) => valueOf(v, values));
+    const value = valueOf(saved, values);
+    return {
+      ...study, saved, value, range, pays: value >= cost,
+      about: COPY.estimateLabel({ minutes: COPY.time(saved), kind: study.kind }),
+      rangeText: range ? study.range(range.map(dollars)) : "",
+      label: COPY.estimateValue({ value: dollars(value), isApproximate: study.id === "I17" || study.id === "I16" }),
+    };
   });
 }
 
-function drawDots(box, needed, choice) {
-  const at = (v) => (v + 5) / (MINUTES_MAX + 5); // A little room left of 0, so its dot fits
-  const mark = at(needed);
-  const rows = estimates(needed).map((e) => {
+// The axis ends just past the largest value it will ever show, so dots move and the scale does not
+function drawDots(box, values, largest, choice) {
+  const { cost } = businessCase(values);
+  const end = largest * 1.05;
+  const at = (v) => (v / end + 0.03) / 1.03; // A little room left of $0, so its dot fits
+  const rows = estimates(values).map((e) => {
     const isChoice = choice && (choice.source_id === e.id || (choice.source_id === "I2" && e.id === "I1"));
-    const label = `<span class="value">${COPY.time(e.value)}${isChoice ? `<small>${COPY.yourChoice}${choice.value === e.value ? "" : ` ${roundMinutes(choice.value)}`}</small>` : ""}</span>`;
-    return `<li><div class="who"><span><b>${e.name}</b><span>${e.kind}</span></span>${label}</div>
+    const mine = isChoice && valueOf(choice.value, values);
+    const label = `<span class="value">${e.label}${isChoice ? `<small>${COPY.yourChoice}${choice.value === e.saved ? "" : ` ${dollars(mine)}`}</small>` : ""}</span>`;
+    return `<li><div class="who"><span><b>${e.name}</b><span>${e.about}</span>${e.rangeText ? `<span>${e.rangeText}</span>` : ""}</span>${label}</div>
       <div class="plot" aria-hidden="true">${e.range ? `<i class="range" style="--from:${at(e.range[0])};--to:${at(e.range[1])}"></i>` : ""}
-        <i class="dot ${e.pays ? "pays" : ""}" style="--x:${at(e.value)}"></i>${isChoice ? `<i class="ring" style="--x:${at(choice.value)}"></i>` : ""}</div>${label}</li>`;
+        <i class="dot ${e.pays ? "pays" : ""}" style="--x:${at(e.value)}"></i>${isChoice ? `<i class="ring" style="--x:${at(mine)}"></i>` : ""}</div>${label}</li>`;
   }).join("");
-  const ticks = [0, 50, 100, 150, 200].map((v) => `<span class="${v % 100 ? "extra" : ""}" style="--x:${at(v)}">${v}</span>`).join("");
-  box.style.setProperty("--mark", mark);
-  box.innerHTML = `<div class="marks"><b class="${mark > 0.5 ? "flip" : ""}">${COPY.line({ needed: minutes(needed) })}</b></div>
-    <ul>${rows}</ul><div class="ticks" aria-hidden="true">${ticks}</div><p class="axis-label">${COPY.minutesAxis}</p>`;
+  const ticks = [];
+  const step = end > 7000 ? 4000 : 2000;
+  for (let v = 0; at(v) < 0.95; v += step) ticks.push(`<span style="--x:${at(v)}">${dollars(v)}</span>`);
+  box.style.setProperty("--mark", at(cost));
+  box.innerHTML = `<div class="marks"><b class="${at(cost) > 0.5 ? "flip" : ""}">${COPY.line({ cost: dollars(cost) })}</b></div>
+    <ul>${rows}</ul><div class="ticks" aria-hidden="true">${ticks.join("")}</div><p class="axis-label">${COPY.valueAxis}</p>`;
 }
 
-const estimatesTitle = (needed) => COPY.estimatesTitle({ reaching: estimates(needed).filter((e) => e.pays).length });
+const estimatesTitle = (values) => COPY.estimatesTitle({ reaching: estimates(values).filter((e) => e.pays).length });
 
-const returnTitle = (result, setting) => (setting.source_id === "I17" ? COPY.returnTitleApproximate : COPY.returnTitle)(
-  { minutes: COPY.time(setting.value).replace("About", "about"), back: back(result.back_per_dollar) });
+function chainTitle(values, setting) {
+  if (setting.value === 0) return COPY.chainTitleZero;
+  const isApproximate = setting.source_id === "I17" || setting.source_id === "I16";
+  return (isApproximate ? COPY.chainTitleApproximate : COPY.chainTitle)({ minutes: minutes(setting.value), value: dollars(businessCase(values).benefit) });
+}
+
+function drawChain(box, values) {
+  const inYear = (values[TIME] / 60) * values.weeks_worked;
+  const link = (value, label) => `<div class="link"><b>${value}</b><span>${label}</span></div>`;
+  const step = (text) => `<div class="step">${text}</div>`;
+  const oneDecimal = (x) => `${Number(x.toFixed(1))}\u00a0hours`;
+  box.innerHTML = link(`${values[TIME]}\u00a0minutes`, COPY.chain.minutes) + step(COPY.chainSteps.weeks(values.weeks_worked))
+    + link(oneDecimal(inYear), COPY.chain.year) + step(COPY.chainSteps.share(wholePercent(values.share_used)))
+    + link(oneDecimal(inYear * values.share_used), COPY.chain.used) + step(COPY.chainSteps.hourly(dollars(values.hourly_cost)))
+    + link(dollars(businessCase(values).benefit), COPY.chain.value);
+}
 
 function drawMoney(box, result) {
   const { benefit, cost, net } = result;
@@ -870,13 +925,15 @@ function drawMoney(box, result) {
     <div><span></span><p class="gap ${pays ? "more-text" : "short-text"}" style="--w:1">${pays ? COPY.more({ gap }) : COPY.short({ gap })}</p></div>`;
 }
 
+const largestValue = (share_used) => valueOf(Math.max(...settingsOf(TIME).map((s) => s.value)), { ...data.base.values, share_used });
+
 function drawQuickView() {
   const { base } = data;
-  $("q1-title").textContent = estimatesTitle(base.break_even_minutes);
-  drawDots($("quick-dots"), base.break_even_minutes);
-  $("q2-title").textContent = returnTitle(base, timeSetting("I1"));
-  drawMoney($("quick-money"), base);
-  const figures = { needed: minutes(base.break_even_minutes), cost: dollars(base.cost), value: dollars(base.benefit), back: back(base.back_per_dollar) };
+  $("q1-title").textContent = estimatesTitle(base.values);
+  drawDots($("quick-dots"), base.values, largestValue(base.values.share_used));
+  $("q2-title").textContent = chainTitle(base.values, timeSetting("I1"));
+  drawChain($("quick-chain"), base.values);
+  const figures = { cost: dollars(base.cost), value: dollars(base.benefit), back: back(base.back_per_dollar), needed: minutes(base.break_even_minutes) };
   $("figures").innerHTML = Object.entries(figures).map(([key, value]) => `<div><dt>${COPY.figures[key]}</dt><dd>${value}</dd></div>`).join("");
 }
 
@@ -894,14 +951,10 @@ function drawChoices() {
   }).join("");
 }
 
-function drawEquations(values, result) {
+function drawCostEquation(values, result) {
   const block = (value, label, kind = "") => `<span class="block ${kind}"><b>${value}</b><span>${label}</span></span>`;
   const op = (sign) => `<span class="op">${sign}</span>`;
   const b = COPY.blocks;
-  $("value-equation").innerHTML = [
-    block(`${values[TIME]} ÷ 60`, b[TIME]), op("×"), block(values.weeks_worked, b.weeks_worked), op("×"),
-    block(dollars(values.hourly_cost), b.hourly_cost), op("×"), block(wholePercent(values.share_used), b.share_used), op("="),
-    block(dollars(result.benefit), b.value, "total")].join("");
   $("cost-equation").innerHTML = [
     block(values.course_hours, b.course_hours), op("× ("), block(dollars(values.hourly_cost), b.hourly_cost), op("+"),
     block(dollars(values.learning_cost_per_hour), b.learning_cost_per_hour), op(") +"), block(dollars(values.license_per_year), b.license_per_year), op("="),
@@ -926,10 +979,11 @@ function update() {
     $(`source-${name}`).innerHTML = `${COPY.brief[id]} ${sourceLink(id, true)}`;
   }
 
-  $("a1-title").textContent = estimatesTitle(needed);
-  drawDots($("dots"), needed, time);
-  $("a2-title").textContent = returnTitle(result, time);
-  drawEquations(values, result);
+  $("a1-title").textContent = estimatesTitle(values);
+  drawDots($("dots"), values, largestValue(Math.max(...settingsOf("share_used").map((s) => s.value))), time);
+  $("a2-title").textContent = chainTitle(values, time);
+  drawChain($("chain"), values);
+  drawCostEquation(values, result);
   drawMoney($("money"), result);
   markChoices();
 }
@@ -1140,7 +1194,7 @@ function drawTables() {
     <thead><tr>${head.map(([label, kind]) => `<th scope="col" class="${kind ?? ""}">${label}</th>`).join("")}</tr></thead>
     <tbody>${rows.map((row) => `<tr>${row.map((value, i) => i ? `<td class="${head[i][1] ?? ""}">${value}</td>` : `<th scope="row">${value}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
   const setting = (s) => `${COPY.choices[s.input]}: ${s.input === "share_used" ? wholePercent(s.value) : s.input === TIME ? COPY.time(s.value) : s.input === "course_hours" ? s.value : dollars(s.value)}`;
-  $("data-tables").innerHTML = table(COPY.tableEstimates, [[h.study], [h.minutes, "number"]], estimates(data.base.break_even_minutes).map((e) => [`${e.name}. ${e.kind}`, roundMinutes(e.value)]))
+  $("data-tables").innerHTML = table(COPY.tableEstimates, [[h.study], [h.minutes, "number"], [h.value, "number"]], estimates(data.base.values).map((e) => [`${e.name}, ${e.kind}`, roundMinutes(e.saved), dollars(e.value)]))
     + table(COPY.tableChanges, [[h.change], [h.back, "number"]], [[COPY.baseCase, back(data.base.back_per_dollar)],
       ...[...data.one_at_a_time].sort((p, q) => q.back_per_dollar - p.back_per_dollar).map((s) => [setting(s), back(s.back_per_dollar)])])
     + table(COPY.tableCombos, [[h.mix], [h.back, "number"], [h.pays]], MIXES.map((m) => [COPY.mix(m.values), back(m.back_per_dollar), m.back_per_dollar >= 1 ? COPY.yes : COPY.no]));

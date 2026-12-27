@@ -76,6 +76,18 @@ def by_time_saved(inputs, combinations):
     return sorted(rows, key=lambda row: row["value"])
 
 
+def value_ranges(ranges, base):
+    """What the low and high end of a published range are worth, with the other inputs at the base."""
+    rows = []
+    for row in ranges:
+        low = business_case(**{**base, "minutes_saved_per_week": row["low_minutes"]})
+        high = business_case(**{**base, "minutes_saved_per_week": row["high_minutes"]})
+        rows.append({**row, "is_approximate": bool(row["is_approximate"]),
+                     "low_benefit": low["benefit"], "high_benefit": high["benefit"],
+                     "low_back_per_dollar": low["back_per_dollar"], "high_back_per_dollar": high["back_per_dollar"]})
+    return rows
+
+
 def main():
     TABLES.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(ROOT / "data" / "reskilling.db")) as db:
@@ -84,6 +96,7 @@ def main():
         roles = pd.read_sql("SELECT * FROM role_details ORDER BY workers DESC, role_code", db).convert_dtypes()
         industry = pd.read_sql("SELECT * FROM industry_total", db)
         facts = {row["name"]: row for row in records(pd.read_sql("SELECT * FROM cited_facts", db))}
+        ranges = records(pd.read_sql("SELECT * FROM time_saved_ranges", db))
         sources = records(pd.read_sql("SELECT * FROM sources", db))
 
     base = base_values(inputs)
@@ -99,6 +112,7 @@ def main():
                 base_case["benefit"], base["hourly_cost"], base["learning_cost_per_hour"], base["license_per_year"]),
         },
         "one_at_a_time": one_at_a_time(inputs, base),
+        "time_saved_ranges": value_ranges(ranges, base),
         "combinations": {
             "all_favourable": combinations[0],
             "all_unfavourable": combinations[-1],
@@ -133,10 +147,11 @@ def main():
     }
     (ROOT / "outputs" / "results.json").write_text(json.dumps(results, indent=1, ensure_ascii=False))
 
-    for name, case in [("Base case", results["base"]), ("Every setting at its best", combinations[0]),
-                       ("Every setting at its worst", combinations[-1])]:
-        print(f"{name}: ${case['back_per_dollar']:.2f} back per $1, "
-              f"break-even at {case['break_even_minutes']:.1f} minutes a week")
+    print(f"Break-even in the base case: {base_case['break_even_minutes']:.1f} extra minutes a week")
+    print("Back per $1 for each estimate of extra time saved, with the other inputs at the base:")
+    for row in results["combinations"]["by_time_saved"]:
+        case = business_case(**{**base, "minutes_saved_per_week": row["value"]})
+        print(f"  {row['value']:5.1f} minutes: ${case['back_per_dollar']:.2f}  ({row['setting']})")
 
 
 if __name__ == "__main__":
