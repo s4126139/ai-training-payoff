@@ -290,12 +290,12 @@ def build_memo(results, facts, path):
         run.font.size, run.font.color.rgb = DocPt(8.5), DocColor.from_string(MUTED)
         return p
 
-    def exhibit_title(name, words):
+    def exhibit_title(exhibit, words):
         p = doc.add_paragraph()
         p.paragraph_format.keep_with_next = True
         p.paragraph_format.space_before, p.paragraph_format.space_after = DocPt(6), DocPt(3)
-        if name:
-            number = p.add_run(f"{EXHIBITS[name]}. ")
+        if exhibit:
+            number = p.add_run(f"{exhibit}. ")
             number.bold, number.font.color.rgb = True, DocColor.from_string(MUTED)
         p.add_run(words).bold = True
 
@@ -316,7 +316,7 @@ def build_memo(results, facts, path):
         doc.add_paragraph().add_run(sentence).bold = i == 0
     doc.add_heading(text["reasons_heading"], 1)
     doc.add_paragraph(text["main_reason"])
-    exhibit_title("result", text["chart_title"])
+    exhibit_title(text["chart_number"], text["chart_title"])
     picture = doc.add_paragraph()
     picture.paragraph_format.space_before = DocPt(3)
     picture.paragraph_format.space_after = DocPt(0)
@@ -581,13 +581,13 @@ def build_slides(results, facts, path):
         add_text(slide, (6.2, 2.75 + i * 1.75, 6.4, 0.75), [study], size=18, color=MUTED)
     add_text(slide, (0.7, 5.75, 11.9, 0.6), t["points"], size=24, bold=True)
 
-    t, slide = next_slide("result")
-    add_chart(slide, "value_and_cost.png", t["chart_description"], 0.7, 1.65, 11.9)
-    add_text(slide, (0.7, 5.95, 11.9, 0.7), t["points"], size=20)
-
     t, slide = next_slide("method")
     add_calculation(slide, t, results)
     add_text(slide, (0.7, 5.75, 11.9, 0.6), t["points"], size=22, bold=True)
+
+    t, slide = next_slide("result")
+    add_chart(slide, "value_and_cost.png", t["chart_description"], 0.7, 1.65, 11.9)
+    add_text(slide, (0.7, 5.95, 11.9, 0.7), t["points"], size=20)
 
     t, slide = next_slide("combinations")
     add_chart(slide, "combinations.png", t["chart_description"], 0.7, 1.55, 11.9)

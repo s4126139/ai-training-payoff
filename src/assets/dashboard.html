@@ -32,15 +32,17 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-padding: 64px 0 24px; -webkit-text-size-adjust: 100%; }
+html { scroll-padding: 72px 0 24px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.5 "Public Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset, legend { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { min-width: 0; border: 0; }
-h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
-h2 { font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -0.015em; }
-h2:focus { outline: none; }
-h3 { font-size: 16px; font-weight: 700; line-height: 1.3; }
+h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; }
+/* Every exhibit repeats one order: title, chart, note, sources */
+.title { font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -0.015em; }
+.title .number { color: var(--muted); font-weight: 600; }
+.part-title { font-size: clamp(28px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em; }
+h3, h4 { font-size: 16px; font-weight: 700; line-height: 1.3; }
 p, li, dd { text-wrap: pretty; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -48,9 +50,11 @@ button, input, select { font: inherit; color: inherit; }
 button, summary, select { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .source, .note { font-size: 14px; color: var(--muted); }
-.source, .note { margin-top: 16px; }
-.note { color: var(--ink); }
-.note + .source { margin-top: 4px; }
+.note { margin-top: 16px; color: var(--ink); max-width: 100ch; }
+.origin { font-size: 14px; color: var(--muted); }
+.origin summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; }
+.origin p { max-width: 100ch; }
+.origin p + p { margin-top: 4px; }
 .hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; background: #fff; border: 1px solid var(--muted); border-radius: 2px;
@@ -68,15 +72,31 @@ button, summary, select { cursor: pointer; }
 h1 { font-size: clamp(30px, 3.3vw, 42px); font-weight: 700; letter-spacing: -0.022em; line-height: 1.08; }
 #problem { margin-top: 12px; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.4; color: var(--on-deep); }
 #answer { margin-top: 4px; font-size: clamp(20px, 2vw, 24px); font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
-.switch { padding-top: 24px; }
-.switch ul { display: inline-flex; }
-.switch a { display: flex; align-items: center; min-height: 44px; padding: 8px 20px; border: 1px solid var(--muted); color: var(--ink); font-weight: 600; text-decoration: none; transition: background .12s; }
-.switch li + li a { border-left: 0; }
-.switch a:hover { background: var(--soft); }
-.switch a[aria-current=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
-h2 .number { color: var(--muted); font-weight: 600; }
-.view > section, .results > section { padding-block: 40px; }
-.view > section + section, .results > section + section { border-top: 1px solid var(--line); }
+
+/* One bar under the header. It holds the view switch, the sections of the view and how far down the page is */
+.bar { position: sticky; top: 0; z-index: 6; height: 48px; background: #fff; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.bar::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--accent); transform: scaleX(var(--read, 0)); transform-origin: 0 0; }
+.bar .wrap { display: flex; align-items: stretch; justify-content: space-between; gap: 12px; height: 100%; }
+.bar a, .bar button { display: flex; align-items: center; color: var(--muted); text-decoration: none; }
+.bar a:hover, .bar button:hover { color: var(--ink); }
+.bar :focus-visible { outline-offset: -3px; }
+.switch { display: flex; }
+.switch a { padding-inline: 10px; background: var(--soft); white-space: nowrap; }
+.switch a[aria-current] { background: var(--deep); color: #fff; }
+.switch a[aria-current]:focus-visible { outline-color: #fff; }
+#sections { display: flex; }
+.bar button { gap: 6px; margin-right: -6px; padding: 0 6px; background: none; border: 0; font-weight: 600; white-space: nowrap; }
+.bar button b { color: var(--ink); }
+.bar button::after { content: ""; width: 8px; height: 8px; margin: 0 3px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.bar button[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
+.bar ul { display: none; position: absolute; inset: 100% 0 auto; background: #fff; border-block: 1px solid var(--ink); }
+.bar .open ul:not([hidden]) { display: block; }
+.bar ul a { min-height: 48px; padding-inline: clamp(16px, 4vw, 40px); }
+.bar li + li { border-top: 1px solid var(--line); }
+.bar ul a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--accent); }
+
+#quick-view > section { padding-block: 40px; }
+#quick-view > section + section, .exhibit + .exhibit { border-top: 1px solid var(--line); }
 .picture { margin-top: 24px; }
 
 /* Dot plot: the value of each estimate and the cost, on one dollar axis */
@@ -86,10 +106,9 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .dots .marks b.flip { transform: translateX(-100%); }
 .dots li { padding-top: 10px; border-top: 1px solid var(--line); }
 .dots li:last-child { border-bottom: 1px solid var(--line); }
-.dots .who { display: flex; justify-content: space-between; gap: 4px 16px; line-height: 1.35; }
-.dots .who b { display: block; }
-.dots .who span span { display: block; font-size: 14px; color: var(--muted); }
-.dots .who .value { text-align: right; font-size: 16px; font-weight: 700; white-space: nowrap; }
+.dots .who { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; line-height: 1.35; }
+.dots .who span { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+.dots .value { text-align: right; font-weight: 700; white-space: nowrap; }
 .plot { position: relative; height: 44px; margin-top: 6px; }
 .plot::before { content: ""; position: absolute; inset: 0 0 0 calc(var(--mark) * 100%); background: var(--tint); }
 .plot::after { content: ""; position: absolute; left: calc(var(--mark) * 100%); inset-block: 0; width: 2px; margin-left: -1px; background: var(--ink); }
@@ -100,16 +119,16 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .plot .ring { position: absolute; z-index: 2; top: 50%; left: calc(var(--x) * 100%); width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid var(--accent); }
 .dots li > .value { display: none; }
 .dots .value small { display: block; font-size: 14px; font-weight: 600; color: var(--accent); }
+.dots .value .above { color: var(--muted); }
+.plot .dot.same { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: var(--ink); }
+/* The numbers of a range appear on hover, focus or tap */
+.plot button { position: absolute; z-index: 3; inset-block: 0; left: calc((var(--from) + var(--to)) * 50%); width: max(44px, calc((var(--to) - var(--from)) * 100% + 12px)); transform: translateX(-50%); padding: 0; background: none; border: 0; }
+.plot .tip { position: absolute; z-index: 4; top: 50%; left: min(calc(var(--to) * 100% + 12px), calc(100% - 178px)); transform: translateY(-50%); padding: 4px 8px; background: var(--deep); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; border-radius: 2px; visibility: hidden; pointer-events: none; }
+.plot button:hover + .tip, .plot button:focus + .tip { visibility: visible; }
 .dots .ticks { font-size: 14px; color: var(--muted); }
 .dots .ticks span { position: absolute; top: 6px; left: calc(var(--x) * 100%); transform: translateX(-50%); white-space: nowrap; }
 .axis-label { font-size: 14px; color: var(--muted); }
 .tornado .axis-label { margin-top: 6px; }
-
-/* Key figures */
-.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 0; }
-.figures div { display: flex; flex-direction: column; padding-left: 16px; border-left: 1px solid var(--line); }
-.figures dt { font-size: 14px; color: var(--muted); }
-.figures dd { font-size: 24px; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
 
 /* Chain: from minutes saved to dollars */
 .chain { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -117,28 +136,33 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .chain .link span { font-size: 14px; color: var(--muted); }
 .chain .step { position: relative; display: flex; align-items: center; min-height: 48px; margin-left: 8px; padding-left: 20px; border-left: 2px solid var(--bar); font-size: 14px; font-weight: 600; }
 .chain .step::after { content: ""; position: absolute; left: -7px; bottom: 0; border: solid transparent; border-width: 9px 6px 0; border-top-color: var(--bar); }
-.chain + .equation { margin-top: 32px; }
+.chain + .money { margin-top: 36px; }
+#chain .link b, .chain .link:last-child b { font-weight: 700; }
 #chain .link b { font-size: 16px; }
+.picture > h4 { margin: 28px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.picture > h4:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .chain-space { container-type: inline-size; }
-@container (min-width: 680px) {
+@container (min-width: 740px) {
+  .chain .link span { display: block; max-width: 124px; line-height: 1.35; }
   .chain { grid-template-columns: auto minmax(max-content, 1fr) auto minmax(max-content, 1fr) auto minmax(max-content, 1fr) auto; column-gap: 12px; align-items: start; padding-top: 12px; }
   .chain .step { justify-content: center; min-height: 0; height: 28px; margin: 0; padding: 0 12px 8px 0; border: 0; border-bottom: 2px solid var(--bar); white-space: nowrap; transform: translateY(-14px); }
   .chain .step::after { left: auto; right: 0; bottom: -7px; border-width: 6px 0 6px 9px; border-color: transparent; border-left-color: var(--bar); }
 }
-@container (min-width: 680px) and (max-width: 799px) {
+@container (min-width: 740px) and (max-width: 839px) {
   .chain .link b { font-size: 16px; }
 }
-@container (min-width: 800px) {
+@container (min-width: 840px) {
   .chain .step { transform: translateY(-11px); }
 }
 
 /* Money: cost and value as two bars on one scale */
 .money > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .money > div + div { margin-top: 12px; }
-.money .label { font-size: 16px; font-weight: 700; }
+.money .label { font-size: 16px; font-weight: 700; line-height: 1.35; }
+.money .label small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
 .money .track { position: relative; height: 40px; }
 .money .track i { position: absolute; inset-block: 0; left: calc(var(--from, 0) * 100%); width: calc(var(--w) * 100%); background: var(--bar); }
-.money .track .value-bar { background: var(--muted); }
+.money .track .value-bar { background: var(--ink); }
 .money .track .value-bar.pays { background: var(--accent); }
 .money .track .short { border: 2px dashed var(--loss); }
 .money .gap { font-size: 16px; font-weight: 700; text-align: right; width: calc(var(--w) * 100%); min-width: max-content; }
@@ -159,7 +183,7 @@ h2 .number { color: var(--muted); font-weight: 600; }
 
 /* Full analysis: choices */
 .analysis { display: grid; grid-template-columns: minmax(0, 1fr); }
-.panel { padding-block: 28px 8px; }
+.panel { padding-block: 20px 8px; }
 .live { padding: 16px; background: var(--deep); color: #fff; border-radius: 2px; }
 .live .main-number { font-size: 16px; font-weight: 600; line-height: 1.2; }
 .live .main-number b { font-size: 24px; letter-spacing: -0.02em; }
@@ -167,7 +191,8 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .live dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #3F5B51; }
 .live dt { font-size: 14px; color: var(--on-deep); line-height: 1.3; }
 .live dd { font-size: 16px; font-weight: 700; line-height: 1.3; }
-.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block: 8px; font-size: 14px; }
+.panel .button { min-height: 44px; }
 .choice { padding-block: 10px; border-top: 1px solid var(--line); }
 .choice legend { float: left; width: 100%; font-weight: 600; line-height: 1.35; }
 .choice legend span { float: right; font-size: 14px; font-weight: 400; color: var(--muted); }
@@ -178,11 +203,13 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .segments input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .segments label:has(:checked) { background: var(--accent); border-color: var(--accent); color: #fff; }
 .segments label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; z-index: 1; }
-.choice .source { margin-top: 6px; line-height: 1.4; }
+.choice .source { margin-top: 4px; line-height: 1.4; }
 
-.summary { position: fixed; inset: 0 0 auto; z-index: 5; background: var(--deep); color: #fff; font-size: 14px; font-weight: 600; transform: translateY(-101%); visibility: hidden; transition: transform .18s ease-out, visibility 0s .18s; }
-.summary.on { transform: none; visibility: visible; transition: transform .18s ease-out; }
-.summary .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.part { padding-block: 44px; }
+.part + .part { border-top: 1px solid var(--line); }
+.exhibit { padding-block: 36px; }
+.part-title + .exhibit { padding-top: 24px; }
+#analysis-changes { margin-top: 20px; padding-top: 44px; border-top: 1px solid var(--line); }
 
 /* Equation blocks */
 .equation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -192,7 +219,6 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .equation .block span { display: block; font-size: 14px; line-height: 1.3; color: var(--muted); }
 .equation .block.total { background: #fff; border: 2px solid var(--ink); padding: 6px 10px; }
 .equation .op { font-size: 16px; font-weight: 700; color: var(--muted); }
-.equation + .money { margin-top: 28px; }
 
 /* Tornado: one row per input */
 .tornado .marks { position: relative; height: 24px; font-size: 14px; }
@@ -216,8 +242,8 @@ h2 .number { color: var(--muted); font-weight: 600; }
 
 /* Unit grid: one square per combination */
 .units { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.units h3 { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; }
-.units h3 span { font-weight: 400; }
+.units h4 { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; }
+.units h4 span { font-weight: 400; }
 .cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
 .cells button { position: relative; height: 26px; padding: 0; background: #fff; border: 1.5px solid var(--bar); border-radius: 2px; }
 .cells button.pays { background: var(--accent); border-color: var(--accent); }
@@ -247,8 +273,7 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .compare svg { display: block; width: 18px; height: 18px; margin-bottom: 4px; }
 
 /* Jobs */
-.warning { padding: 14px 18px; border: 2px solid var(--ink); border-radius: 2px; }
-.warning .source { margin-top: 6px; }
+.warning { max-width: 78ch; padding: 14px 18px; border: 2px solid var(--ink); border-radius: 2px; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; margin-top: 32px; }
 .heat { width: 100%; margin-top: 16px; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: 14px; }
 .heat th { padding: 4px 2px; font-weight: 400; line-height: 1.3; text-align: left; }
@@ -284,17 +309,17 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .more { margin-top: 16px; }
 
 /* Collapsed sections */
-details { border-top: 1px solid var(--line); }
-details:last-of-type { border-bottom: 1px solid var(--line); }
-summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; font-size: 16px; font-weight: 600; list-style: none; }
+.fold { border-top: 1px solid var(--line); }
+.fold:last-of-type { border-bottom: 1px solid var(--line); }
+.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; font-size: 16px; font-weight: 600; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
 summary:hover { color: var(--accent); }
 [open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .inside-details { padding: 4px 0 28px; max-width: 78ch; }
-.inside-details h3 { margin: 22px 0 6px; font-size: 16px; }
-.inside-details h3:first-child { margin-top: 0; }
-.inside-details .source { font-size: 14px; margin: 0; }
+.inside-details.full { max-width: none; }
+.inside-details h3:not(.title) { margin: 22px 0 6px; font-size: 16px; }
+.inside-details h3:not(.title):first-child { margin-top: 0; }
 .limits li { padding-left: 20px; position: relative; }
 .limits li + li { margin-top: 10px; }
 .limits li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; background: var(--muted); }
@@ -309,33 +334,48 @@ summary:hover { color: var(--accent); }
 .data-table tbody > tr > * { padding-left: 8px; }
 .data-table .number { text-align: right; padding-right: 12px; }
 footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 14px; }
+.files { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 4px; }
+.files a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-deep); }
+.files a:hover { color: #fff; }
+footer :focus-visible { outline-color: #fff; }
 
+@media (max-width: 440px) { .bar .many { display: none; } }
 @media (max-width: 380px) {
+  .data-table thead th, .data-table tbody > tr > * { padding-inline: 4px; }
   .heat th { font-size: 12px; }
   .heat col:first-child { width: 27%; }
 }
 @media (min-width: 600px) {
-  h2 { font-size: 24px; }
+  .title { font-size: 24px; }
   .units { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; }
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 760px) {
+  .bar .wrap { justify-content: flex-start; gap: 36px; }
+  .switch a { padding-inline: 16px; }
+  .bar button { display: none; }
+  .bar ul:not([hidden]), .bar .open ul:not([hidden]) { display: flex; gap: 32px; position: static; height: 100%; border: 0; }
+  .bar ul a { min-height: 100%; padding: 0; white-space: nowrap; }
+  .bar li + li { border: 0; }
   /* Names on the left, picture on the right, in every chart */
-  .dots .marks, .dots .ticks, .tornado .marks, .axis-label { margin-left: calc(100% / 3 + 16px); }
+  .picture { --left: calc(100% / 3); }
+  .results .picture { --left: 38%; }
+  .dots .marks, .dots .ticks, .tornado .marks, .axis-label { margin-left: calc(var(--left) + 16px); }
   .dots .marks, .dots .ticks { margin-right: 174px; }
   .dots li, .tornado li { display: grid; column-gap: 16px; align-items: center; padding: 0; }
-  .dots li { grid-template-columns: calc(100% / 3) minmax(0, 1fr) 158px; }
-  .tornado li { grid-template-columns: calc(100% / 3) minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 0; }
+  .dots li { grid-template-columns: var(--left) minmax(0, 1fr) 158px; }
+  .tornado li { grid-template-columns: var(--left) minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 0; }
   .dots .who { padding-block: 9px; }
+  .dots .who { display: block; }
+  .dots .who b, .dots .who span { display: block; }
   .dots .who .value { display: none; }
   .dots li > .value { display: block; text-align: right; font-weight: 700; line-height: 1.35; white-space: nowrap; }
   .plot { height: auto; min-height: 60px; align-self: stretch; margin: 0; }
-  .money > div { grid-template-columns: calc(100% / 3) minmax(0, 1fr); gap: 16px; align-items: center; }
+  .money > div { grid-template-columns: var(--left) minmax(0, 1fr); gap: 16px; align-items: center; }
   .swing { height: 52px; }
   .swing i { top: 14px; }
   .swing span { top: 15px; }
   .tornado .name { padding-block: 8px; }
-  .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .timeline li { padding: 48px 20px 0 0; }
   .timeline li::before, .timeline li:last-child::before { left: 0; right: 0; top: 15px; bottom: auto; width: auto; height: 2px; }
@@ -363,35 +403,33 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
   .roles .number { text-align: right; }
 }
 @media (min-width: 960px) {
-  .summary { display: none; }
-  .analysis { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 clamp(32px, 4.5vw, 64px); }
-  .panel { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 24px 6px 24px 0; }
-  .results > section { padding-block: 40px 64px; }
-  .view > section { padding-block: 40px; }
-  #analysis-view > section { padding-block: 64px; }
+  #choices-box > summary { display: none; }
+  .analysis { margin-top: 8px; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 clamp(32px, 4.5vw, 64px); }
+  .panel { position: sticky; top: 48px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; padding: 16px 6px 16px 0; }
+  .part { padding-block: 56px; }
+  .results > .exhibit:first-child { padding-top: 16px; }
   .units { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 28px; }
   .cells button { height: 23px; }
   .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 56px; }
 }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 @media print {
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   body { font-size: 14px; }
-  .switch, .summary, .button, .tools { display: none !important; }
+  .bar, .button, .tools, #choices-box > summary { display: none !important; }
   .panel { position: static; max-height: none; overflow: visible; }
   .analysis { display: block; }
-  .view > section, .results > section { padding-block: 20px; }
-  li, tr, .live, .warning, .results > section, #quick-view > section, .dots, .compare, .pair > div { break-inside: avoid; }
-  h2, h3 { break-after: avoid; }
+  #quick-view > section, .part, .exhibit { padding-block: 20px; }
+  li, tr, .live, .warning, .exhibit, .choice, footer, #quick-view > section, .dots, .compare, .pair > div { break-inside: avoid; }
+  h2, h3, h4, summary { break-after: avoid; }
 }
 </style>
 </head>
 <body>
 <noscript><p style="padding:16px">This page needs JavaScript to run its calculations. Please turn it on and reload.</p></noscript>
 
-<div class="summary" id="summary" aria-hidden="true"><div class="wrap" id="summary-text"></div></div>
-
-<header class="answer">
+<header class="answer" id="question">
   <div class="wrap">
     <h1>Does training staff to use AI pay off for a bank?</h1>
     <p id="problem">Training one person costs about <span data-fact="cost_per_person"></span> in our base case. We found no clear proof it pays back in year one.</p>
@@ -399,46 +437,69 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
   </div>
 </header>
 
-<nav class="switch" aria-label="Choose a view">
+<nav class="bar" id="bar" aria-label="This page">
   <div class="wrap">
-    <ul>
-      <li><a href="#quick" data-view="quick">Quick view</a></li>
-      <li><a href="#analysis" data-view="analysis">Full analysis</a></li>
-    </ul>
+    <div class="switch">
+      <a href="#quick" data-view="quick" aria-label="Quick view">Quick<span class="many">&nbsp;view</span></a>
+      <a href="#analysis" data-view="analysis" aria-label="Full analysis">Full<span class="many">&nbsp;analysis</span></a>
+    </div>
+    <div id="sections">
+      <button type="button" id="where" aria-expanded="false" aria-controls="sections"></button>
+      <ul data-sections="quick">
+        <li><a href="#question">Question</a></li>
+        <li><a href="#one-person">One person</a></li>
+        <li><a href="#studies">Studies</a></li>
+        <li><a href="#next-step">Next step</a></li>
+      </ul>
+      <ul data-sections="analysis" hidden>
+        <li><a href="#analysis-result">Result</a></li>
+        <li><a href="#analysis-changes">What changes it</a></li>
+        <li><a href="#analysis-evidence">Evidence</a></li>
+        <li><a href="#analysis-background">Background</a></li>
+      </ul>
+    </div>
   </div>
 </nav>
 
 <main>
 <!-- Quick view: the base case only -->
 <div class="view" id="quick-view">
-  <section aria-labelledby="q1">
+  <section id="one-person" aria-labelledby="q1">
     <div class="wrap">
-      <h2 id="q1"><span class="number">Exhibit 1.</span> <span id="q1-title"></span></h2>
+      <h2 class="title" id="q1"><span class="number">Exhibit 1.</span> <span id="q1-title"></span></h2>
+      <div class="picture chain-space">
+        <div class="chain" id="quick-chain"></div>
+        <div class="money" id="quick-money"></div>
+      </div>
+      <p class="note">Base case: the UK civil servant estimate and the ROI Institute method. The 50% is a convention.</p>
+      <details class="origin"><summary>Sources and method</summary>
+        <p>Method: <a data-source="F1">ROI Institute</a>; <a data-source="F11">US Department of Health and Human Services</a>. 50%: <a data-source="I6">Forrester convention</a>, paid for by Microsoft. Hours are rounded.</p>
+        <p>Minutes and weeks: <a data-source="I1" data-short></a>. Cost of an hour of work: <a data-source="I5" data-short></a>. Course length: <a data-source="I8" data-short></a>. Cost of an hour of learning: <a data-source="I12" data-short></a>.</p>
+      </details>
+    </div>
+  </section>
+  <section id="studies" aria-labelledby="q2">
+    <div class="wrap">
+      <h2 class="title" id="q2"><span class="number">Exhibit 2.</span> Other studies give very different answers</h2>
       <div class="picture dots" id="quick-dots"></div>
-      <p class="note">Note: time is self-reported. The 45 minutes are read from a chart.</p>
-      <p class="source">Sources: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a>. Cost: <a data-source="I8" data-short></a>; <a data-source="I12" data-short></a>; <a data-source="I5" data-short></a></p>
+      <p class="note">Time is self-reported. “Adjusted” allows for other differences between people. The 45 minutes are read from a chart.</p>
+      <details class="origin"><summary>Sources and method</summary>
+        <p>Studies: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a>. Minutes become dollars as in Exhibit 1.</p>
+      </details>
     </div>
   </section>
-  <section aria-label="Key figures for one trained person, first year">
-    <div class="wrap"><dl class="figures" id="figures"></dl></div>
-  </section>
-  <section aria-labelledby="q2">
+  <section id="next-step" aria-labelledby="q3">
     <div class="wrap">
-      <h2 id="q2"><span class="number">Exhibit 2.</span> <span id="q2-title"></span></h2>
-      <div class="picture chain-space"><div class="chain" id="quick-chain"></div></div>
-      <p class="source">Method: <a data-source="F1">ROI Institute</a>; <a data-source="F11">US Department of Health and Human Services</a>. 50%: <a data-source="I6">Forrester convention</a>, paid for by Microsoft.</p>
-    </div>
-  </section>
-  <section aria-labelledby="q3">
-    <div class="wrap">
-      <h2 id="q3">Recommendation: run a randomized pilot</h2>
+      <h2 class="title" id="q3">Recommendation: run a randomized pilot</h2>
       <div class="picture"><ol class="timeline">
           <li><i aria-hidden="true">1</i><span class="when">Before</span><b>Split staff at random</b></li>
           <li><i aria-hidden="true">2</i><span class="when">Before</span><b>Size it with the bank’s own data</b></li>
           <li><i aria-hidden="true">3</i><span class="when">Within 3 months</span><b>Check use</b></li>
           <li><i aria-hidden="true">4</i><span class="when">From 3 months on</span><b>Compare results</b></li>
         </ol></div>
-      <p class="source">Sources: <a data-source="T1" data-short></a>; <a data-source="T4" data-short></a></p>
+      <details class="origin"><summary>Sources and method</summary>
+        <p>Random groups and timing: <a data-source="T1" data-short></a>. Size: <a data-source="T4" data-short></a>.</p>
+      </details>
     </div>
   </section>
   <section>
@@ -449,110 +510,141 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
   </section>
 </div>
 
-<!-- Full analysis: every chart follows the reader's choices, except where noted -->
+<!-- Full analysis: four parts. The choices sit beside the first two, where they change something -->
 <div class="view" id="analysis-view" hidden>
-  <div class="wrap analysis">
+  <section class="part" id="analysis-result" aria-labelledby="result-title"><div class="wrap">
+    <h2 class="part-title" id="result-title">The result</h2>
+    <div class="analysis">
     <form class="panel" id="choices" aria-label="Choices">
       <div class="live" id="live" aria-live="polite" aria-atomic="true">
         <p class="main-number"><b id="n-back"></b> back for each $1</p>
         <p class="status" id="status"></p>
         <dl>
-          <div><dt>Weekly break-even</dt><dd id="n-minutes"></dd></div>
+          <div><dt>Needed to break even</dt><dd id="n-minutes"></dd></div>
           <div><dt>Longest course that pays back</dt><dd id="n-course"></dd></div>
         </dl>
       </div>
-      <div class="panel-head"><h2 id="choices-title" tabindex="-1">Choices</h2><button class="button" type="reset">Reset</button></div>
-      <div id="groups-of-choices"></div>
+      <details class="fold" id="choices-box"><summary>Change the choices</summary>
+        <div class="panel-head"><p>Exhibits 1, 2 and 4 follow your choices.</p><button class="button" type="reset">Reset</button></div>
+        <div id="groups-of-choices"></div>
+      </details>
     </form>
 
     <div class="results">
-      <section aria-labelledby="a1">
-        <h2 id="a1"><span class="number">Exhibit 1.</span> <span id="a1-title"></span></h2>
-        <div class="picture dots" id="dots"></div>
-        <p class="note">Note: time is self-reported. Only the randomized trial can show cause. The 45 minutes are read from a chart.</p>
-        <p class="source">Sources: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a>. Cost: <a data-source="I8" data-short></a>; <a data-source="I12" data-short></a>; <a data-source="I5" data-short></a></p>
-      </section>
-      <section aria-labelledby="a2">
-        <h2 id="a2"><span class="number">Exhibit 2.</span> <span id="a2-title"></span></h2>
+      <section class="exhibit" aria-labelledby="a1">
+        <h3 class="title" id="a1"><span class="number">Exhibit 1.</span> <span id="a1-title"></span></h3>
         <div class="picture chain-space">
+          <h4>Value</h4>
           <div class="chain" id="chain"></div>
+          <h4>Cost</h4>
           <div class="equation" id="cost-equation"></div>
+          <h4>Comparison</h4>
           <div class="money" id="money"></div>
         </div>
-        <p class="note">Note: the UK report does not state training length or cost.</p>
-        <p class="source">Method: <a data-source="F1">ROI Institute</a>; <a data-source="F11">US Department of Health and Human Services</a>. 50%: <a data-source="I6">Forrester convention</a>, paid for by Microsoft. Cost method: <a data-source="F3" data-short></a>. Each step’s source: see “How it is calculated” below.</p>
+        <p class="note">The base case uses the UK civil servant survey, which does not state training length or cost. The method is the ROI Institute’s. The 50% is a convention, not a measurement.</p>
+        <details class="origin"><summary>Sources and method</summary>
+          <p>Method: <a data-source="F1">ROI Institute</a>; <a data-source="F11">US Department of Health and Human Services</a>. 50%: <a data-source="I6">Forrester convention</a>, paid for by Microsoft. Cost method: <a data-source="F3" data-short></a>. Hours are rounded.</p>
+          <p>Each step’s source is in “How it is calculated”, under Background and method.</p>
+        </details>
       </section>
-      <section aria-labelledby="a3">
-        <h2 id="a3"><span class="number">Exhibit 3.</span> Time saved matters most</h2>
-        <div class="picture tornado" id="tornado"></div>
-        <p class="note">Note: one input changes at a time from the base case. Your choices do not affect this chart.</p>
-        <p class="source">Method: <a data-source="F7" data-short></a>. Inputs: see “Settings and their sources” below.</p>
+      <section class="exhibit" aria-labelledby="a2">
+        <h3 class="title" id="a2"><span class="number">Exhibit 2.</span> <span id="a2-title"></span></h3>
+        <div class="picture dots" id="dots"></div>
+        <p class="note">Time is self-reported. “Adjusted” allows for other differences between people. The 45 minutes are read from a chart.</p>
+        <details class="origin"><summary>Sources and method</summary>
+          <p>Studies: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a>. Minutes become dollars as in Exhibit 1.</p>
+        </details>
       </section>
-      <section aria-labelledby="a4">
-        <h2 id="a4"><span class="number">Exhibit 4.</span> Time saved decides which combinations pay back</h2>
-        <div class="picture">
-          <div class="key" aria-hidden="true"><span><i class="pays"></i>Pays back</span><span><i></i>Does not</span><span><i class="mine"></i>Your choices</span></div>
-          <div class="units" id="units" role="group" aria-label="All combinations, grouped by minutes saved a week. Use the arrow keys to move between squares."></div>
-          <div class="readout"><p id="readout"></p><button class="button" type="button" id="use-mix">Use these choices</button></div>
-        </div>
-        <p class="note">Note: a count, not a probability. No study tested these mixes.</p>
-        <p class="source">Method: <a data-source="F8" data-short></a></p>
+
+      <section id="analysis-changes" aria-labelledby="changes-title">
+        <h2 class="part-title" id="changes-title">What changes it</h2>
+        <section class="exhibit" aria-labelledby="a3">
+          <h3 class="title" id="a3"><span class="number">Exhibit 3.</span> Time saved matters most</h3>
+          <div class="picture tornado" id="tornado"></div>
+          <p class="note">One input changes at a time from the base case. Your choices do not affect this chart.</p>
+          <details class="origin"><summary>Sources and method</summary>
+            <p>Method: <a data-source="F7" data-short></a>. Each input’s source is in “Settings and their sources”, under Background and method.</p>
+          </details>
+        </section>
+        <section class="exhibit" aria-labelledby="a4">
+          <h3 class="title" id="a4"><span class="number">Exhibit 4.</span> Time saved decides which combinations pay back</h3>
+          <div class="picture">
+            <div class="key" aria-hidden="true"><span><i class="pays"></i>Pays back</span><span><i></i>Does not</span><span><i class="mine"></i>Your choices</span></div>
+            <div class="units" id="units" role="group" aria-label="All combinations, grouped by minutes saved a week. Use the arrow keys to move between squares."></div>
+            <div class="readout"><p id="readout"></p><button class="button" type="button" id="use-mix">Use these choices</button></div>
+          </div>
+          <p class="note">Each square is one mix of the five choices. This is a count, not a probability. No study tested these mixes.</p>
+          <details class="origin"><summary>Sources and method</summary>
+            <p>Method: <a data-source="F8" data-short></a>. Each input’s source is in “Settings and their sources”, under Background and method.</p>
+          </details>
+        </section>
       </section>
     </div>
-  </div>
-
-  <section aria-labelledby="a5">
-    <div class="wrap">
-      <h2 id="a5"><span class="number">Exhibit 5.</span> Only one study used random groups</h2>
-      <div class="picture"><table class="compare" id="compare" role="table"></table></div>
-      <p class="note">Note: in a later survey, training “barely shifted the amount of time saved” (<a data-source="C5" data-short></a>).</p>
-      <p class="source">Sources: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a></p>
     </div>
-  </section>
+  </div></section>
 
-  <section aria-label="Jobs in US finance and insurance">
+  <section class="part" id="analysis-evidence" aria-labelledby="evidence-title">
     <div class="wrap">
-      <div class="warning">
-        <p><b>Background only. No source shows which roles gain most from AI training.</b></p>
-        <p>“Exposure does not imply job loss, productivity gains, automation probability, or wage effects.”</p>
-        <p class="source">Source: <a data-source="D3" data-short></a></p>
-      </div>
-      <div class="pair">
-        <div>
-          <h2><span class="number">Exhibit 6.</span> Most workers are in highly exposed roles</h2>
-          <table class="heat" id="heat"></table>
-          <p class="source">Sources: US Bureau of Labor Statistics, <a data-source="D1">workers and pay</a> and <a data-source="D2">exposure and growth</a>. Growth is a US-wide projection, 2025 to 2035.</p>
-        </div>
-        <div>
-          <h2><span class="number">Exhibit 7.</span> Three groups hold most workers</h2>
-          <div class="key" style="margin:16px 0 0" aria-hidden="true"><span><i style="background:var(--muted);border-color:var(--muted)"></i>In roles rated “Very high” for AI exposure</span></div>
-          <ul class="groups" id="job-groups"></ul>
-          <button class="button more" type="button" id="more-groups" aria-controls="job-groups"></button>
-          <p class="source">Sources: US Bureau of Labor Statistics, <a data-source="D1">workers and pay</a> and <a data-source="D2">exposure and growth</a>. Workers in roles with published counts.</p>
-        </div>
-      </div>
-      <div class="lookup">
-        <h2 id="a8"><span class="number">Exhibit 8.</span> <span id="a8-title"></span></h2>
-        <div class="tools">
-          <div><label for="role-search">Search by role or job group</label><input type="search" id="role-search" autocomplete="off" aria-controls="role-rows"></div>
-          <div class="sort"><label for="role-sort">Sort by</label><select id="role-sort"></select></div>
-        </div>
-        <p class="note" id="role-count" role="status"></p>
-        <table class="roles" role="table" aria-labelledby="a8">
-          <thead role="rowgroup"><tr role="row" id="role-head"></tr></thead>
-          <tbody role="rowgroup" id="role-rows"></tbody>
-        </table>
-        <button class="button more" type="button" id="more-roles" aria-controls="role-rows"></button>
-        <p class="source">Sources: US Bureau of Labor Statistics, <a data-source="D1">workers and pay</a>, <a data-source="D2">exposure and growth</a> and <a data-source="D4">growth wording</a></p>
-      </div>
+      <h2 class="part-title" id="evidence-title">How strong is the evidence</h2>
+      <section class="exhibit" aria-labelledby="a5">
+        <h3 class="title" id="a5"><span class="number">Exhibit 5.</span> Only one study used random groups</h3>
+        <div class="picture"><table class="compare" id="compare" role="table"></table></div>
+        <p class="note">Only random groups can show cause. In a later survey, training “barely shifted the amount of time saved”.</p>
+        <details class="origin"><summary>Sources and method</summary>
+          <p>Studies: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a>. Later survey: <a data-source="C5" data-short></a>.</p>
+        </details>
+      </section>
     </div>
   </section>
 
-  <section>
+  <section class="part" id="analysis-background" aria-labelledby="background-title">
     <div class="wrap">
-      <h2>Method and sources</h2>
+      <h2 class="part-title" id="background-title">Background and method</h2>
       <div class="picture">
-        <details><summary>Limits</summary><div class="inside-details">
+        <details class="fold"><summary>Jobs and AI exposure in US finance and insurance</summary><div class="inside-details full">
+          <div class="warning">
+            <p><b>Background only. No source shows which roles gain most from AI training.</b></p>
+            <p>“Exposure does not imply job loss, productivity gains, automation probability, or wage effects.”</p>
+            <p class="source">Source: <a data-source="D3" data-short></a></p>
+          </div>
+          <div class="pair">
+            <div>
+              <h3 class="title"><span class="number">Exhibit 6.</span> Most workers are in highly exposed roles</h3>
+              <table class="heat" id="heat"></table>
+              <p class="note">Growth is a US-wide projection, 2025 to 2035.</p>
+              <details class="origin"><summary>Sources and method</summary>
+                <p>US Bureau of Labor Statistics, <a data-source="D1">workers and pay</a> and <a data-source="D2">exposure and growth</a>.</p>
+              </details>
+            </div>
+            <div>
+              <h3 class="title"><span class="number">Exhibit 7.</span> Three groups hold most workers</h3>
+              <div class="key" style="margin:16px 0 0" aria-hidden="true"><span><i style="background:var(--muted);border-color:var(--muted)"></i>In roles rated “Very high” for AI exposure</span></div>
+              <ul class="groups" id="job-groups"></ul>
+              <button class="button more" type="button" id="more-groups" aria-controls="job-groups"></button>
+              <p class="note">Workers in roles with published counts.</p>
+              <details class="origin"><summary>Sources and method</summary>
+                <p>US Bureau of Labor Statistics, <a data-source="D1">workers and pay</a> and <a data-source="D2">exposure and growth</a>.</p>
+              </details>
+            </div>
+          </div>
+          <div class="lookup">
+            <h3 class="title" id="a8"><span class="number">Exhibit 8.</span> <span id="a8-title"></span></h3>
+            <div class="tools">
+              <div><label for="role-search">Search by role or job group</label><input type="search" id="role-search" autocomplete="off" aria-controls="role-rows"></div>
+              <div class="sort"><label for="role-sort">Sort by</label><select id="role-sort"></select></div>
+            </div>
+            <p class="note" id="role-count" role="status"></p>
+            <table class="roles" role="table" aria-labelledby="a8">
+              <thead role="rowgroup"><tr role="row" id="role-head"></tr></thead>
+              <tbody role="rowgroup" id="role-rows"></tbody>
+            </table>
+            <button class="button more" type="button" id="more-roles" aria-controls="role-rows"></button>
+            <details class="origin"><summary>Sources and method</summary>
+              <p>US Bureau of Labor Statistics, <a data-source="D1">workers and pay</a>, <a data-source="D2">exposure and growth</a> and <a data-source="D4">growth wording</a>.</p>
+            </details>
+          </div>
+        </div></details>
+        <details class="fold"><summary>Limits</summary><div class="inside-details">
       <ul class="limits">
         <li>“Not proven” does not mean “does not work”. UK Treasury guidance for public spending says: “A proposal with a BCR of less than one may still represent value for money.” BCR means benefit-cost ratio, which is our back for each $1. The guide adds that proposals with relatively low ratios “should be subject to rigorous scrutiny”. <span class="source">Source: <a data-source="F10"></a></span></li>
         <li>The Home Office itself recommends more training. It looked at confidence, use and other goals. We ask only whether training pays back in the first year. <span class="source">Source: <a data-source="C2"></a></span></li>
@@ -563,10 +655,10 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
         <li>Only first-year benefits count. Training that loses money in year one may still pay back later.</li>
         <li>We found no reliable price for an AI course, so we use an average cost per hour for all training.</li>
         <li>The cost of measuring the program is not included.</li>
-        <li>The base case assumes staff already have the AI tool. If the bank must buy it, choose the license price above.</li>
+        <li>The base case assumes staff already have the AI tool. If the bank must buy it, change the license price in the choices.</li>
       </ul>
         </div></details>
-        <details><summary>How it is calculated</summary><div class="inside-details">
+        <details class="fold"><summary>How it is calculated</summary><div class="inside-details">
           <p>AI training means teaching staff to use AI tools. All figures are for one trained person in the first year.</p>
           <h3>From minutes to dollars</h3>
           <dl class="formulas">
@@ -585,8 +677,8 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
         <div><dt>First year only</dt><dd>A cautious rule for judging short programs.</dd><dd class="source">Source: <a data-source="F9"></a></dd></div>
       </dl>
         </div></details>
-        <details><summary>Settings and their sources</summary><div class="inside-details" id="settings"></div></details>
-        <details><summary>More on each study</summary><div class="inside-details">
+        <details class="fold"><summary>Settings and their sources</summary><div class="inside-details" id="settings"></div></details>
+        <details class="fold"><summary>More on each study</summary><div class="inside-details">
           <h3>World Bank randomized trial</h3>
           <p>1,269 sixth-grade teachers in 390 public schools in Lima, Peru. Chance decided who got one day of training, a Copilot license and eight months of light follow-up. The 607 teachers who answered the final survey reported their own time. Teachers did write better prompts and were better at judging when an AI answer was not good enough.</p>
           <h3>UK Home Office survey</h3>
@@ -594,7 +686,7 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
           <h3>International employee survey</h3>
           <p>3,001 professional employees reported the share of working hours they save, at one point in time. We turned shares into minutes with a 37-hour week. The report calls the adjusted gain “only a modest level of time savings” and says “we cannot conclude that these relationships are causal”. It prints no number, so we read the 45, and its range of about 9 to 81, from a chart. The adjustment includes confidence with AI, which training may raise, so 45 may be too low. A later survey covered 859 workers.</p>
         </div></details>
-        <details><summary>How to run the pilot</summary><div class="inside-details">
+        <details class="fold"><summary>How to run the pilot</summary><div class="inside-details">
           <h3>Split staff at random</h3>
           <p>Train one group now and the other later. This is both a start and a test. Keep the groups apart, or the untrained group will learn too. <span class="source">Source: <a data-source="T1"></a></span></p>
           <h3>Size it with a power calculation</h3>
@@ -604,15 +696,21 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
           <h3>Scale example</h3>
           <p>BBVA has registered a trial with about 350 people in each group. At our base cost of <span data-fact="cost_per_person"></span> each, training one group of that size would cost about <span data-fact="total_cost"></span>. That is an example, not a target or a budget.</p>
         </div></details>
-        <details id="tables"><summary>Exhibits 1, 3 and 4 as tables</summary><div class="inside-details" id="data-tables"></div></details>
-        <details><summary>All sources</summary><div class="inside-details"><ul class="sources" id="sources"></ul></div></details>
+        <details class="fold" id="tables"><summary>Exhibits 2, 3 and 4 as tables</summary><div class="inside-details" id="data-tables"></div></details>
+        <details class="fold"><summary>All sources</summary><div class="inside-details"><ul class="sources" id="sources"></ul></div></details>
       </div>
     </div>
   </section>
 </div>
 </main>
 
-<footer><div class="wrap">AI tools researched the topic, wrote the code and drafted the documents. The project owner chose the topic and required a source for every number.</div></footer>
+<footer><div class="wrap">
+  <p>AI tools researched the topic, wrote the code and drafted the documents. The project owner chose the topic and required a source for every number.</p>
+  <p class="files"><a href="https://s4126139.github.io/ai-training-payoff/outputs/executive_memo.pdf">Memo (PDF)</a>
+    <a href="https://s4126139.github.io/ai-training-payoff/outputs/slides.pptx">Slides (PowerPoint)</a>
+    <a href="https://github.com/s4126139/ai-training-payoff/blob/main/docs/evidence.md">Evidence register</a>
+    <a href="https://github.com/s4126139/ai-training-payoff">Code on GitHub</a></p>
+</div></footer>
 
 <script type="application/json" id="data">{{DATA}}</script>
 <script>
@@ -626,29 +724,30 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
 // Text in ${...} is filled in by the page.
 // ---------------------------------------------------------------------------
 const COPY = {
-  // Exhibit 1. Studies always appear in this order
+  whereOnPage: (t) => `${t.number} of ${t.total} <b>${t.name}</b>`,
+
+  // The studies, always in this order. who completes "saved a week by ..."
   estimatesTitle: (t) => `${numberWord(t.reaching)} of four estimates ${t.reaching > 1 ? "cover" : "covers"} the cost`,
   studies: [
-    { id: "I3", name: "Teachers in Peru", kind: "randomized trial" },
-    { id: "I1", name: "UK civil servants", kind: "adjusted survey", range: (r) => `95% range ${r[0]} to ${r[1]}` },
-    { id: "I17", name: "Employees in many countries", kind: "adjusted survey", range: (r) => `Approximate range ${r[0]} to ${r[1]}` },
-    { id: "I16", name: "Same employees", kind: "raw survey difference" },
+    { id: "I3", name: "Teachers in Peru", who: "teachers in Peru", kind: "randomized trial" },
+    { id: "I1", name: "UK civil servants", who: "UK civil servants", kind: "adjusted survey", range: (r) => `95% range: ${r[0]} to ${r[1]}` },
+    { id: "I17", name: "Employees in many countries", who: "employees in many countries", kind: "adjusted survey", range: (r) => `About ${r[0]} to ${r[1]}` },
+    { id: "I16", name: "Same employees", who: "employees in many countries", kind: "not adjusted" },
   ],
   estimateLabel: (t) => `${t.minutes} a week, ${t.kind}`,
   estimateValue: (t) => `${t.isApproximate ? "About " : ""}${t.value}`,
   line: (t) => `Cost: ${t.cost}`,
-  valueAxis: "Value of time saved, one trained person, first year",
+  valueAxis: "Value of time saved, one trained person, first year. Gray bars show ranges.",
+  shownAbove: "Shown above",
   time: (v) => `${v >= 20 ? "About " : ""}${minutes(v)}`,
   yourChoice: "Your choice",
 
-  // Key figures and Exhibit 2
-  figures: { cost: "Cost, one person", value: "Value, first year", back: "Back for each $1", needed: "Weekly break-even" },
-  chainTitle: (t) => `How ${t.minutes} a week becomes ${t.value}`,
-  chainTitleApproximate: (t) => `How ${t.minutes} a week becomes about ${t.value}`,
-  chainTitleZero: "No time saved means no value",
-  chain: { minutes: "saved a week", year: "saved a year", used: "put to work", value: "value, first year" },
+  // Value against cost
+  moneyTitle: (t) => `One person: ${t.cost} in, ${t.isApproximate ? "about " : ""}${t.value} back`,
+  chain: { minutes: (t) => `saved a week by ${t.who}`, year: "saved a year", used: "put to work", value: "value, first year" },
   chainSteps: { weeks: (v) => `× ${v} weeks`, share: (v) => `× ${v}`, hourly: (v) => `× ${v} an hour` },
   cost: (t) => `Cost ${t.cost}`,
+  costDetail: (t) => `${t.hours}-hour course, staff time included`,
   value: (t) => `Value ${t.value}`,
   short: (t) => `${t.gap} short`,
   more: (t) => `${t.gap} more than cost`,
@@ -666,7 +765,6 @@ const COPY = {
   untested: "No study tested this mix.",
   noCourse: "None",
   base: (v) => `Base ${v}`,
-  summary: (t) => [`${t.back} back for each $1`, `Break-even ${t.needed}`],
   choices: {
     minutes_saved_per_week: "Minutes saved a week",
     course_hours: "Course hours",
@@ -693,7 +791,7 @@ const COPY = {
     I15: "Our calculation from the monthly price.",
   },
 
-  // Exhibit 3. low and high are the settings behind the two ends of each bar
+  // Tornado. low and high are the settings behind the two ends of each bar
   inputs: {
     minutes_saved_per_week: { name: "Minutes saved", ends: (t) => `${t.low} to about ${t.high}; about ${t.off} returns ${t.offBack}` },
     course_hours: { name: "Course length", ends: (t) => `${t.low} to ${t.high} hours` },
@@ -705,7 +803,7 @@ const COPY = {
   oneLine: "$1 breaks even",
   dollarsAxis: "Dollars back for each $1",
 
-  // Exhibit 4
+  // Combinations
   comboGroup: (t) => `${t.paying} of ${t.tested}`,
   mix: (v) => [
     `${COPY.time(v.minutes_saved_per_week)} saved`,
@@ -716,10 +814,10 @@ const COPY = {
   ].join(", "),
   mixResult: (t) => `${t.back} back for each $1. ${t.pays ? "Pays back." : "Does not pay back."}`,
 
-  // Exhibit 5. The marks are yes, no and partly
+  // Study comparison. The marks are yes, no and partly
   compareHead: ["World Bank trial", "UK Home Office survey", "LSE and Protiviti survey"],
   compare: [
-    { question: "Extra time saved a week", kind: "result", cells: ["None", "About 10 minutes", "About 45 adjusted, 200 raw"] },
+    { question: "Extra time saved a week", kind: "result", cells: ["None", "About 10 minutes", "About 45 adjusted, about 200 not"] },
     { question: "Random groups?", cells: [["yes", "Yes"], ["no", "No"], ["no", "No"]] },
     { question: "Measured time?", cells: [["no", "Self-reported"], ["no", "Self-reported"], ["no", "Self-reported"]] },
     { question: "Adjusts for differences?", cells: [["yes", "Chance set the groups"], ["yes", "For prior AI use"], ["partly", "Only the 45"]] },
@@ -728,7 +826,7 @@ const COPY = {
     { question: "Who is behind it", cells: ["World Bank. Part of the funding came from the Microsoft AI Economy Institute", "UK Home Office", "London School of Economics and Protiviti, a consulting firm"] },
   ],
 
-  // Exhibits 6 to 8
+  // Jobs
   heatCorner: "Thousands of workers, by expected US job growth",
   heatExposure: "AI exposure",
   growth: {
@@ -755,10 +853,11 @@ const COPY = {
   inputNames: { weeks_worked: "Weeks worked a year", hourly_cost: "Full cost per work hour" },
   isBase: "Base case.",
   sourceLabel: "Source:",
-  tableEstimates: "Exhibit 1: value of time saved, base case",
+  sourceShort: "Source",
+  tableEstimates: "Exhibit 2: value of time saved, base case",
   tableChanges: "Exhibit 3: one change at a time",
   tableCombos: "Exhibit 4: all combinations",
-  tableHead: { study: "Study", minutes: "Minutes a week", value: "Value, first year", change: "Change", back: "Back for each $1", mix: "Combination", pays: "Pays back" },
+  tableHead: { study: "Study", minutes: "Minutes a week", value: "Value, first year", range: "Range", change: "Change", back: "Back for each $1", mix: "Combination", pays: "Pays back" },
   baseCase: "Base case",
   yes: "Yes",
   no: "No",
@@ -855,7 +954,7 @@ function choose(values) {
 }
 
 // ---------------------------------------------------------------------------
-// Exhibits 1 and 2, used in both views
+// Value against cost, and the studies. Used in both views
 // ---------------------------------------------------------------------------
 // Every estimate is turned into dollars with the same formula, so it can be compared with the cost
 const valueOf = (minutesSaved, values) => businessCase({ ...values, [TIME]: minutesSaved }).benefit;
@@ -876,17 +975,21 @@ function estimates(values) {
 }
 
 // The axis ends just past the largest value it will ever show, so dots move and the scale does not
-function drawDots(box, values, largest, choice) {
+// choice marks the reader's pick. sameId marks the estimate that Exhibit 1 of the quick view has just explained
+function drawDots(box, values, largest, { choice, sameId } = {}) {
   const { cost } = businessCase(values);
   const end = largest * 1.05;
   const at = (v) => (v / end + 0.03) / 1.03; // A little room left of $0, so its dot fits
   const rows = estimates(values).map((e) => {
     const isChoice = choice && (choice.source_id === e.id || (choice.source_id === "I2" && e.id === "I1"));
     const mine = isChoice && valueOf(choice.value, values);
-    const label = `<span class="value">${e.label}${isChoice ? `<small>${COPY.yourChoice}${choice.value === e.saved ? "" : ` ${dollars(mine)}`}</small>` : ""}</span>`;
-    return `<li><div class="who"><span><b>${e.name}</b><span>${e.about}</span>${e.rangeText ? `<span>${e.rangeText}</span>` : ""}</span>${label}</div>
-      <div class="plot" aria-hidden="true">${e.range ? `<i class="range" style="--from:${at(e.range[0])};--to:${at(e.range[1])}"></i>` : ""}
-        <i class="dot ${e.pays ? "pays" : ""}" style="--x:${at(e.value)}"></i>${isChoice ? `<i class="ring" style="--x:${at(mine)}"></i>` : ""}</div>${label}</li>`;
+    const mark = isChoice ? `<small>${COPY.yourChoice}${choice.value === e.saved ? "" : ` ${dollars(mine)}`}</small>` : e.id === sameId ? `<small class="above">${COPY.shownAbove}</small>` : "";
+    const range = e.range && `--from:${at(e.range[0])};--to:${at(e.range[1])}`;
+    return `<li><div class="who"><b>${e.name}</b><div class="value">${e.label}${mark}</div><span>${e.about}</span></div>
+      <div class="plot">${range ? `<i class="range" style="${range}"></i>` : ""}
+        <i class="dot ${e.pays ? "pays" : ""} ${e.id === sameId ? "same" : ""}" style="--x:${at(e.value)}"></i>${isChoice ? `<i class="ring" style="--x:${at(mine)}"></i>` : ""}
+        ${range ? `<button type="button" style="${range}" aria-label="${e.name}. ${e.rangeText}"></button><span class="tip" style="${range}" aria-hidden="true">${e.rangeText}</span>` : ""}</div>
+      <div class="value">${e.label}${mark}</div></li>`;
   }).join("");
   const ticks = [];
   const step = end > 7000 ? 4000 : 2000;
@@ -898,29 +1001,29 @@ function drawDots(box, values, largest, choice) {
 
 const estimatesTitle = (values) => COPY.estimatesTitle({ reaching: estimates(values).filter((e) => e.pays).length });
 
-function chainTitle(values, setting) {
-  if (setting.value === 0) return COPY.chainTitleZero;
+function moneyTitle(result, setting) {
   const isApproximate = setting.source_id === "I17" || setting.source_id === "I16";
-  return (isApproximate ? COPY.chainTitleApproximate : COPY.chainTitle)({ minutes: minutes(setting.value), value: dollars(businessCase(values).benefit) });
+  return COPY.moneyTitle({ cost: dollars(result.cost), value: dollars(result.benefit), isApproximate });
 }
 
-function drawChain(box, values) {
+function drawChain(box, values, setting) {
+  const { who } = COPY.studies.find((study) => study.id === (setting.source_id === "I2" ? "I1" : setting.source_id));
   const inYear = (values[TIME] / 60) * values.weeks_worked;
   const link = (value, label) => `<div class="link"><b>${value}</b><span>${label}</span></div>`;
   const step = (text) => `<div class="step">${text}</div>`;
   const oneDecimal = (x) => `${Number(x.toFixed(1))}\u00a0hours`;
-  box.innerHTML = link(`${values[TIME]}\u00a0minutes`, COPY.chain.minutes) + step(COPY.chainSteps.weeks(values.weeks_worked))
+  box.innerHTML = link(`${values[TIME]}\u00a0minutes`, COPY.chain.minutes({ who })) + step(COPY.chainSteps.weeks(values.weeks_worked))
     + link(oneDecimal(inYear), COPY.chain.year) + step(COPY.chainSteps.share(wholePercent(values.share_used)))
     + link(oneDecimal(inYear * values.share_used), COPY.chain.used) + step(COPY.chainSteps.hourly(dollars(values.hourly_cost)))
     + link(dollars(businessCase(values).benefit), COPY.chain.value);
 }
 
-function drawMoney(box, result) {
+function drawMoney(box, result, costDetail = "") {
   const { benefit, cost, net } = result;
   const scale = Math.max(benefit, cost);
   const pays = net >= 0;
   const gap = dollars(Math.abs(Math.round(cost) - Math.round(benefit)));
-  box.innerHTML = `<div><span class="label">${COPY.cost({ cost: dollars(cost) })}</span><div class="track" aria-hidden="true"><i style="--w:${cost / scale}"></i></div></div>
+  box.innerHTML = `<div><span class="label">${COPY.cost({ cost: dollars(cost) })}${costDetail && `<small>${costDetail}</small>`}</span><div class="track" aria-hidden="true"><i style="--w:${cost / scale}"></i></div></div>
     <div><span class="label">${COPY.value({ value: dollars(benefit) })}</span><div class="track" aria-hidden="true"><i class="value-bar ${pays ? "pays" : ""}" style="--w:${benefit / scale}"></i>${pays ? "" : `<i class="short" style="background:none;--from:${benefit / scale};--w:${-net / scale}"></i>`}</div></div>
     <div><span></span><p class="gap ${pays ? "more-text" : "short-text"}" style="--w:1">${pays ? COPY.more({ gap }) : COPY.short({ gap })}</p></div>`;
 }
@@ -929,12 +1032,11 @@ const largestValue = (share_used) => valueOf(Math.max(...settingsOf(TIME).map((s
 
 function drawQuickView() {
   const { base } = data;
-  $("q1-title").textContent = estimatesTitle(base.values);
-  drawDots($("quick-dots"), base.values, largestValue(base.values.share_used));
-  $("q2-title").textContent = chainTitle(base.values, timeSetting("I1"));
-  drawChain($("quick-chain"), base.values);
-  const figures = { cost: dollars(base.cost), value: dollars(base.benefit), back: back(base.back_per_dollar), needed: minutes(base.break_even_minutes) };
-  $("figures").innerHTML = Object.entries(figures).map(([key, value]) => `<div><dt>${COPY.figures[key]}</dt><dd>${value}</dd></div>`).join("");
+  const setting = timeSetting("I1");
+  $("q1-title").textContent = moneyTitle(base, setting);
+  drawChain($("quick-chain"), base.values, setting);
+  drawMoney($("quick-money"), businessCase(base.values), COPY.costDetail({ hours: base.values.course_hours }));
+  drawDots($("quick-dots"), base.values, largestValue(base.values.share_used), { sameId: "I1" });
 }
 
 // ---------------------------------------------------------------------------
@@ -973,18 +1075,17 @@ function update() {
   $("status").textContent = [COPY.notProven, time.source_id === "I17" ? COPY.approximate : "", changes > 1 ? COPY.untested : ""].filter(Boolean).join(" ");
   $("n-minutes").textContent = minutes(needed);
   $("n-course").textContent = courseLimit > 0 ? hours(courseLimit) : COPY.noCourse;
-  $("summary-text").innerHTML = COPY.summary({ back: back(result.back_per_dollar), needed: minutes(needed) }).map((part) => `<span>${part}</span>`).join("");
   for (const name of choiceNames) {
     const id = chosen(name).source_id;
-    $(`source-${name}`).innerHTML = `${COPY.brief[id]} ${sourceLink(id, true)}`;
+    $(`source-${name}`).innerHTML = `${COPY.brief[id]} <a href="${escapeHtml(data.sources[id].url)}" aria-label="${COPY.sourceLabel} ${escapeHtml(data.sources[id].organization)}">${COPY.sourceShort}</a>`;
   }
 
-  $("a1-title").textContent = estimatesTitle(values);
-  drawDots($("dots"), values, largestValue(Math.max(...settingsOf("share_used").map((s) => s.value))), time);
-  $("a2-title").textContent = chainTitle(values, time);
-  drawChain($("chain"), values);
+  $("a1-title").textContent = moneyTitle(result, time);
+  drawChain($("chain"), values, time);
   drawCostEquation(values, result);
   drawMoney($("money"), result);
+  $("a2-title").textContent = estimatesTitle(values);
+  drawDots($("dots"), values, largestValue(Math.max(...settingsOf("share_used").map((s) => s.value))), { choice: time });
   markChoices();
 }
 
@@ -1035,7 +1136,7 @@ function drawUnits() {
   $("units").innerHTML = ascending(TIME).map((time, g) => {
     const mixes = MIXES.slice(g * GROUP, (g + 1) * GROUP);
     const paying = mixes.filter((m) => m.back_per_dollar >= 1).length;
-    return `<div><h3>${COPY.time(time)} <span>${COPY.comboGroup({ paying, tested: GROUP })}</span></h3><div class="cells">${mixes.map((m, i) => {
+    return `<div><h4>${COPY.time(time)} <span>${COPY.comboGroup({ paying, tested: GROUP })}</span></h4><div class="cells">${mixes.map((m, i) => {
       const pays = m.back_per_dollar >= 1;
       return `<button type="button" tabindex="-1" data-mix="${g * GROUP + i}" class="${pays ? "pays" : ""}" aria-label="${COPY.mix(m.values)}. ${COPY.mixResult({ back: back(m.back_per_dollar), pays })}"></button>`;
     }).join("")}</div></div>`;
@@ -1082,7 +1183,7 @@ $("use-mix").addEventListener("click", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Exhibits 5 to 7
+// Study comparison and jobs
 // ---------------------------------------------------------------------------
 const MARKS = {
   yes: '<path d="M3 9.5l4 4 8-9"/>',
@@ -1194,7 +1295,7 @@ function drawTables() {
     <thead><tr>${head.map(([label, kind]) => `<th scope="col" class="${kind ?? ""}">${label}</th>`).join("")}</tr></thead>
     <tbody>${rows.map((row) => `<tr>${row.map((value, i) => i ? `<td class="${head[i][1] ?? ""}">${value}</td>` : `<th scope="row">${value}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
   const setting = (s) => `${COPY.choices[s.input]}: ${s.input === "share_used" ? wholePercent(s.value) : s.input === TIME ? COPY.time(s.value) : s.input === "course_hours" ? s.value : dollars(s.value)}`;
-  $("data-tables").innerHTML = table(COPY.tableEstimates, [[h.study], [h.minutes, "number"], [h.value, "number"]], estimates(data.base.values).map((e) => [`${e.name}, ${e.kind}`, roundMinutes(e.saved), dollars(e.value)]))
+  $("data-tables").innerHTML = table(COPY.tableEstimates, [[h.study], [h.minutes, "number"], [h.value, "number"], [h.range]], estimates(data.base.values).map((e) => [`${e.name}, ${e.kind}`, roundMinutes(e.saved), dollars(e.value), e.rangeText]))
     + table(COPY.tableChanges, [[h.change], [h.back, "number"]], [[COPY.baseCase, back(data.base.back_per_dollar)],
       ...[...data.one_at_a_time].sort((p, q) => q.back_per_dollar - p.back_per_dollar).map((s) => [setting(s), back(s.back_per_dollar)])])
     + table(COPY.tableCombos, [[h.mix], [h.back, "number"], [h.pays]], MIXES.map((m) => [COPY.mix(m.values), back(m.back_per_dollar), m.back_per_dollar >= 1 ? COPY.yes : COPY.no]));
@@ -1214,22 +1315,99 @@ function drawSources() {
 $("tables").addEventListener("toggle", drawTables, { once: true }); // Long, so built only when opened
 
 // ---------------------------------------------------------------------------
-// Views. The address ends in #analysis for the full analysis, so either view can be linked
+// Views and place on the page. Every section has its own address, which also opens the right view.
+// #quick and #analysis open a view at its start
 // ---------------------------------------------------------------------------
+const TITLE_LINE = 0.35; // A section is being read once its top is in this share of the window
+const lists = [...document.querySelectorAll("[data-sections]")];
+let links = [];
+let jump = null; // The section just chosen, and where the page will stop for it
+
+const scrollLimit = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
+const topOf = (link) => $(link.hash.slice(1)).getBoundingClientRect().top + scrollY;
+
+function currentSection() {
+  if (jump) return jump.index;
+  if (scrollY <= 0) return 0;
+  const limit = scrollLimit();
+  const starts = links.map((link, i) => i ? topOf(link) - TITLE_LINE * innerHeight : 0);
+  // The last sections may never reach the line because the page ends first. They share the scroll that is left
+  const reached = starts.filter((start) => start < limit).length;
+  const from = starts[reached - 1];
+  for (let i = reached; i < starts.length; i += 1) starts[i] = from + ((limit - from) * (i - reached + 1)) / (starts.length - reached + 1);
+  return scrollY >= limit - 1 ? links.length - 1 : starts.findLastIndex((start) => start <= scrollY);
+}
+
+function markPlace() {
+  if (jump) {
+    const isThere = Math.abs(scrollY - Math.min(jump.stop(), scrollLimit())) <= 2;
+    if (isThere) jump.arrived = true;
+    else if (jump.arrived) jump = null; // The reader has scrolled on
+  }
+  const current = currentSection();
+  links.forEach((link, i) => i === current ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"));
+  $("where").innerHTML = COPY.whereOnPage({ number: current + 1, total: links.length, name: links[current].textContent });
+  $("bar").style.setProperty("--read", scrollLimit() ? Math.min(1, Math.max(0, scrollY / scrollLimit())) : 1);
+}
+
+function markJump(link) {
+  const space = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+  jump = { index: links.indexOf(link), stop: () => Math.max(0, topOf(link) - space), arrived: false };
+  markPlace();
+}
+
 function showView() {
-  const isAnalysis = location.hash === "#analysis";
-  $("quick-view").hidden = isAnalysis;
-  $("analysis-view").hidden = !isAnalysis;
-  for (const link of document.querySelectorAll(".switch a")) {
-    if ((link.dataset.view === "analysis") === isAnalysis) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
+  const link = [...document.querySelectorAll("#sections a")].find((a) => a.hash === location.hash);
+  const view = link ? link.closest("ul").dataset.sections : location.hash === "#analysis" ? "analysis" : "quick";
+  const isNew = $(`${view}-view`).hidden || !links.length;
+  const isFirst = !links.length;
+  for (const name of ["quick", "analysis"]) $(`${name}-view`).hidden = name !== view;
+  for (const list of lists) list.hidden = list.dataset.sections !== view;
+  for (const a of document.querySelectorAll(".switch a")) {
+    if (a.dataset.view === view) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  }
+  links = [...lists.find((list) => !list.hidden).querySelectorAll("a")];
+  jump = null;
+  if (link) {
+    if (isNew) $(link.hash.slice(1)).scrollIntoView({ behavior: "instant" });
+    markJump(link);
+  } else {
+    // Start the view at its top, with the bar in place if the header was already out of sight
+    const header = $("question").offsetHeight;
+    if (!isFirst && scrollY > header) scrollTo({ top: header, behavior: "instant" });
+    markPlace();
   }
 }
-window.addEventListener("hashchange", showView);
-document.querySelector("[data-from-end]").addEventListener("click", () => setTimeout(() => {
-  scrollTo(0, 0);
-  document.querySelector('.switch [data-view="analysis"]').focus();
-}));
+
+function openList(isOpen) {
+  $("sections").classList.toggle("open", isOpen);
+  $("where").setAttribute("aria-expanded", isOpen);
+}
+$("where").addEventListener("click", () => openList($("where").getAttribute("aria-expanded") === "false"));
+$("sections").addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link) return;
+  if ($("where").getAttribute("aria-expanded") === "true") { openList(false); $("where").focus({ preventScroll: true }); }
+  if (link.hash === location.hash) markJump(link); // No hashchange follows, but the browser still scrolls
+});
+document.addEventListener("click", (event) => { if (!event.target.closest("#sections")) openList(false); });
+$("sections").addEventListener("focusout", (event) => { if (event.relatedTarget && !event.relatedTarget.closest("#sections")) openList(false); });
+$("sections").addEventListener("keydown", (event) => { if (event.key === "Escape") { openList(false); $("where").focus(); } });
+document.querySelector("[data-from-end]").addEventListener("click", () => setTimeout(() => document.querySelector('.switch [data-view="analysis"]').focus({ preventScroll: true })));
+
+addEventListener("hashchange", showView);
+addEventListener("scroll", markPlace, { passive: true });
+// Opening a closed part keeps its section marked, even near the end of the page
+document.addEventListener("click", (event) => {
+  const summary = event.target.closest("summary");
+  const index = summary ? links.findIndex((link) => $(link.hash.slice(1)).contains(summary)) : -1;
+  const place = scrollY;
+  if (index >= 0) jump = { index, stop: () => place, arrived: true };
+});
+// Scrolling by hand cancels a jump that is still on its way
+for (const type of ["wheel", "touchmove"]) addEventListener(type, () => { if (jump && !jump.arrived) jump = null; }, { passive: true });
+new ResizeObserver(() => { if (links.length) markPlace(); }).observe(document.body); // Opening a closed part changes the page length
 
 // Print with every section open, except the long tables
 let closed = [];
@@ -1258,8 +1436,16 @@ showView();
 $("choices").addEventListener("change", update);
 $("choices").addEventListener("submit", (event) => event.preventDefault());
 $("choices").addEventListener("reset", () => setTimeout(update)); // The browser clears the form after this event
-// On a phone the live result scrolls away, so a slim bar keeps it in sight
-new IntersectionObserver(([entry]) => $("summary").classList.toggle("on", !entry.isIntersecting && !$("analysis-view").hidden && entry.boundingClientRect.top < 0)).observe($("live"));
+
+// The choices are always open beside the charts, and folded on a phone so the result comes first
+const isWide = matchMedia("(min-width: 960px)");
+const foldChoices = () => { if (!matchMedia("print").matches) $("choices-box").open = isWide.matches; };
+isWide.addEventListener("change", foldChoices);
+foldChoices();
+
+// Some phones do not focus a tapped button, and focus is what shows the numbers of a range
+document.addEventListener("click", (event) => event.target.closest(".plot button")?.focus());
+document.addEventListener("keydown", (event) => { if (event.key === "Escape") document.activeElement.closest(".plot button")?.blur(); });
 </script>
 </body>
 </html>

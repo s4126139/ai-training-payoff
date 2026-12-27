@@ -32,15 +32,17 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-padding: 64px 0 24px; -webkit-text-size-adjust: 100%; }
+html { scroll-padding: 72px 0 24px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.5 "Public Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset, legend { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { min-width: 0; border: 0; }
-h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
-h2 { font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -0.015em; }
-h2:focus { outline: none; }
-h3 { font-size: 16px; font-weight: 700; line-height: 1.3; }
+h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; }
+/* Every exhibit repeats one order: title, chart, note, sources */
+.title { font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -0.015em; }
+.title .number { color: var(--muted); font-weight: 600; }
+.part-title { font-size: clamp(28px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em; }
+h3, h4 { font-size: 16px; font-weight: 700; line-height: 1.3; }
 p, li, dd { text-wrap: pretty; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -48,9 +50,11 @@ button, input, select { font: inherit; color: inherit; }
 button, summary, select { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .source, .note { font-size: 14px; color: var(--muted); }
-.source, .note { margin-top: 16px; }
-.note { color: var(--ink); }
-.note + .source { margin-top: 4px; }
+.note { margin-top: 16px; color: var(--ink); max-width: 100ch; }
+.origin { font-size: 14px; color: var(--muted); }
+.origin summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; }
+.origin p { max-width: 100ch; }
+.origin p + p { margin-top: 4px; }
 .hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; background: #fff; border: 1px solid var(--muted); border-radius: 2px;
@@ -68,15 +72,31 @@ button, summary, select { cursor: pointer; }
 h1 { font-size: clamp(30px, 3.3vw, 42px); font-weight: 700; letter-spacing: -0.022em; line-height: 1.08; }
 #problem { margin-top: 12px; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.4; color: var(--on-deep); }
 #answer { margin-top: 4px; font-size: clamp(20px, 2vw, 24px); font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
-.switch { padding-top: 24px; }
-.switch ul { display: inline-flex; }
-.switch a { display: flex; align-items: center; min-height: 44px; padding: 8px 20px; border: 1px solid var(--muted); color: var(--ink); font-weight: 600; text-decoration: none; transition: background .12s; }
-.switch li + li a { border-left: 0; }
-.switch a:hover { background: var(--soft); }
-.switch a[aria-current=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
-h2 .number { color: var(--muted); font-weight: 600; }
-.view > section, .results > section { padding-block: 40px; }
-.view > section + section, .results > section + section { border-top: 1px solid var(--line); }
+
+/* One bar under the header. It holds the view switch, the sections of the view and how far down the page is */
+.bar { position: sticky; top: 0; z-index: 6; height: 48px; background: #fff; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.bar::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--accent); transform: scaleX(var(--read, 0)); transform-origin: 0 0; }
+.bar .wrap { display: flex; align-items: stretch; justify-content: space-between; gap: 12px; height: 100%; }
+.bar a, .bar button { display: flex; align-items: center; color: var(--muted); text-decoration: none; }
+.bar a:hover, .bar button:hover { color: var(--ink); }
+.bar :focus-visible { outline-offset: -3px; }
+.switch { display: flex; }
+.switch a { padding-inline: 10px; background: var(--soft); white-space: nowrap; }
+.switch a[aria-current] { background: var(--deep); color: #fff; }
+.switch a[aria-current]:focus-visible { outline-color: #fff; }
+#sections { display: flex; }
+.bar button { gap: 6px; margin-right: -6px; padding: 0 6px; background: none; border: 0; font-weight: 600; white-space: nowrap; }
+.bar button b { color: var(--ink); }
+.bar button::after { content: ""; width: 8px; height: 8px; margin: 0 3px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.bar button[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
+.bar ul { display: none; position: absolute; inset: 100% 0 auto; background: #fff; border-block: 1px solid var(--ink); }
+.bar .open ul:not([hidden]) { display: block; }
+.bar ul a { min-height: 48px; padding-inline: clamp(16px, 4vw, 40px); }
+.bar li + li { border-top: 1px solid var(--line); }
+.bar ul a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--accent); }
+
+#quick-view > section { padding-block: 40px; }
+#quick-view > section + section, .exhibit + .exhibit { border-top: 1px solid var(--line); }
 .picture { margin-top: 24px; }
 
 /* Dot plot: the value of each estimate and the cost, on one dollar axis */
@@ -86,10 +106,9 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .dots .marks b.flip { transform: translateX(-100%); }
 .dots li { padding-top: 10px; border-top: 1px solid var(--line); }
 .dots li:last-child { border-bottom: 1px solid var(--line); }
-.dots .who { display: flex; justify-content: space-between; gap: 4px 16px; line-height: 1.35; }
-.dots .who b { display: block; }
-.dots .who span span { display: block; font-size: 14px; color: var(--muted); }
-.dots .who .value { text-align: right; font-size: 16px; font-weight: 700; white-space: nowrap; }
+.dots .who { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; line-height: 1.35; }
+.dots .who span { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+.dots .value { text-align: right; font-weight: 700; white-space: nowrap; }
 .plot { position: relative; height: 44px; margin-top: 6px; }
 .plot::before { content: ""; position: absolute; inset: 0 0 0 calc(var(--mark) * 100%); background: var(--tint); }
 .plot::after { content: ""; position: absolute; left: calc(var(--mark) * 100%); inset-block: 0; width: 2px; margin-left: -1px; background: var(--ink); }
@@ -100,16 +119,16 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .plot .ring { position: absolute; z-index: 2; top: 50%; left: calc(var(--x) * 100%); width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid var(--accent); }
 .dots li > .value { display: none; }
 .dots .value small { display: block; font-size: 14px; font-weight: 600; color: var(--accent); }
+.dots .value .above { color: var(--muted); }
+.plot .dot.same { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: var(--ink); }
+/* The numbers of a range appear on hover, focus or tap */
+.plot button { position: absolute; z-index: 3; inset-block: 0; left: calc((var(--from) + var(--to)) * 50%); width: max(44px, calc((var(--to) - var(--from)) * 100% + 12px)); transform: translateX(-50%); padding: 0; background: none; border: 0; }
+.plot .tip { position: absolute; z-index: 4; top: 50%; left: min(calc(var(--to) * 100% + 12px), calc(100% - 178px)); transform: translateY(-50%); padding: 4px 8px; background: var(--deep); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; border-radius: 2px; visibility: hidden; pointer-events: none; }
+.plot button:hover + .tip, .plot button:focus + .tip { visibility: visible; }
 .dots .ticks { font-size: 14px; color: var(--muted); }
 .dots .ticks span { position: absolute; top: 6px; left: calc(var(--x) * 100%); transform: translateX(-50%); white-space: nowrap; }
 .axis-label { font-size: 14px; color: var(--muted); }
 .tornado .axis-label { margin-top: 6px; }
-
-/* Key figures */
-.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 0; }
-.figures div { display: flex; flex-direction: column; padding-left: 16px; border-left: 1px solid var(--line); }
-.figures dt { font-size: 14px; color: var(--muted); }
-.figures dd { font-size: 24px; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
 
 /* Chain: from minutes saved to dollars */
 .chain { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -117,28 +136,33 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .chain .link span { font-size: 14px; color: var(--muted); }
 .chain .step { position: relative; display: flex; align-items: center; min-height: 48px; margin-left: 8px; padding-left: 20px; border-left: 2px solid var(--bar); font-size: 14px; font-weight: 600; }
 .chain .step::after { content: ""; position: absolute; left: -7px; bottom: 0; border: solid transparent; border-width: 9px 6px 0; border-top-color: var(--bar); }
-.chain + .equation { margin-top: 32px; }
+.chain + .money { margin-top: 36px; }
+#chain .link b, .chain .link:last-child b { font-weight: 700; }
 #chain .link b { font-size: 16px; }
+.picture > h4 { margin: 28px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.picture > h4:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .chain-space { container-type: inline-size; }
-@container (min-width: 680px) {
+@container (min-width: 740px) {
+  .chain .link span { display: block; max-width: 124px; line-height: 1.35; }
   .chain { grid-template-columns: auto minmax(max-content, 1fr) auto minmax(max-content, 1fr) auto minmax(max-content, 1fr) auto; column-gap: 12px; align-items: start; padding-top: 12px; }
   .chain .step { justify-content: center; min-height: 0; height: 28px; margin: 0; padding: 0 12px 8px 0; border: 0; border-bottom: 2px solid var(--bar); white-space: nowrap; transform: translateY(-14px); }
   .chain .step::after { left: auto; right: 0; bottom: -7px; border-width: 6px 0 6px 9px; border-color: transparent; border-left-color: var(--bar); }
 }
-@container (min-width: 680px) and (max-width: 799px) {
+@container (min-width: 740px) and (max-width: 839px) {
   .chain .link b { font-size: 16px; }
 }
-@container (min-width: 800px) {
+@container (min-width: 840px) {
   .chain .step { transform: translateY(-11px); }
 }
 
 /* Money: cost and value as two bars on one scale */
 .money > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .money > div + div { margin-top: 12px; }
-.money .label { font-size: 16px; font-weight: 700; }
+.money .label { font-size: 16px; font-weight: 700; line-height: 1.35; }
+.money .label small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
 .money .track { position: relative; height: 40px; }
 .money .track i { position: absolute; inset-block: 0; left: calc(var(--from, 0) * 100%); width: calc(var(--w) * 100%); background: var(--bar); }
-.money .track .value-bar { background: var(--muted); }
+.money .track .value-bar { background: var(--ink); }
 .money .track .value-bar.pays { background: var(--accent); }
 .money .track .short { border: 2px dashed var(--loss); }
 .money .gap { font-size: 16px; font-weight: 700; text-align: right; width: calc(var(--w) * 100%); min-width: max-content; }
@@ -159,7 +183,7 @@ h2 .number { color: var(--muted); font-weight: 600; }
 
 /* Full analysis: choices */
 .analysis { display: grid; grid-template-columns: minmax(0, 1fr); }
-.panel { padding-block: 28px 8px; }
+.panel { padding-block: 20px 8px; }
 .live { padding: 16px; background: var(--deep); color: #fff; border-radius: 2px; }
 .live .main-number { font-size: 16px; font-weight: 600; line-height: 1.2; }
 .live .main-number b { font-size: 24px; letter-spacing: -0.02em; }
@@ -167,7 +191,8 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .live dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #3F5B51; }
 .live dt { font-size: 14px; color: var(--on-deep); line-height: 1.3; }
 .live dd { font-size: 16px; font-weight: 700; line-height: 1.3; }
-.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block: 8px; font-size: 14px; }
+.panel .button { min-height: 44px; }
 .choice { padding-block: 10px; border-top: 1px solid var(--line); }
 .choice legend { float: left; width: 100%; font-weight: 600; line-height: 1.35; }
 .choice legend span { float: right; font-size: 14px; font-weight: 400; color: var(--muted); }
@@ -178,11 +203,13 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .segments input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .segments label:has(:checked) { background: var(--accent); border-color: var(--accent); color: #fff; }
 .segments label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; z-index: 1; }
-.choice .source { margin-top: 6px; line-height: 1.4; }
+.choice .source { margin-top: 4px; line-height: 1.4; }
 
-.summary { position: fixed; inset: 0 0 auto; z-index: 5; background: var(--deep); color: #fff; font-size: 14px; font-weight: 600; transform: translateY(-101%); visibility: hidden; transition: transform .18s ease-out, visibility 0s .18s; }
-.summary.on { transform: none; visibility: visible; transition: transform .18s ease-out; }
-.summary .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.part { padding-block: 44px; }
+.part + .part { border-top: 1px solid var(--line); }
+.exhibit { padding-block: 36px; }
+.part-title + .exhibit { padding-top: 24px; }
+#analysis-changes { margin-top: 20px; padding-top: 44px; border-top: 1px solid var(--line); }
 
 /* Equation blocks */
 .equation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -192,7 +219,6 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .equation .block span { display: block; font-size: 14px; line-height: 1.3; color: var(--muted); }
 .equation .block.total { background: #fff; border: 2px solid var(--ink); padding: 6px 10px; }
 .equation .op { font-size: 16px; font-weight: 700; color: var(--muted); }
-.equation + .money { margin-top: 28px; }
 
 /* Tornado: one row per input */
 .tornado .marks { position: relative; height: 24px; font-size: 14px; }
@@ -216,8 +242,8 @@ h2 .number { color: var(--muted); font-weight: 600; }
 
 /* Unit grid: one square per combination */
 .units { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.units h3 { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; }
-.units h3 span { font-weight: 400; }
+.units h4 { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; }
+.units h4 span { font-weight: 400; }
 .cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
 .cells button { position: relative; height: 26px; padding: 0; background: #fff; border: 1.5px solid var(--bar); border-radius: 2px; }
 .cells button.pays { background: var(--accent); border-color: var(--accent); }
@@ -247,8 +273,7 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .compare svg { display: block; width: 18px; height: 18px; margin-bottom: 4px; }
 
 /* Jobs */
-.warning { padding: 14px 18px; border: 2px solid var(--ink); border-radius: 2px; }
-.warning .source { margin-top: 6px; }
+.warning { max-width: 78ch; padding: 14px 18px; border: 2px solid var(--ink); border-radius: 2px; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; margin-top: 32px; }
 .heat { width: 100%; margin-top: 16px; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: 14px; }
 .heat th { padding: 4px 2px; font-weight: 400; line-height: 1.3; text-align: left; }
@@ -284,17 +309,17 @@ h2 .number { color: var(--muted); font-weight: 600; }
 .more { margin-top: 16px; }
 
 /* Collapsed sections */
-details { border-top: 1px solid var(--line); }
-details:last-of-type { border-bottom: 1px solid var(--line); }
-summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; font-size: 16px; font-weight: 600; list-style: none; }
+.fold { border-top: 1px solid var(--line); }
+.fold:last-of-type { border-bottom: 1px solid var(--line); }
+.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; font-size: 16px; font-weight: 600; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
 summary:hover { color: var(--accent); }
 [open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .inside-details { padding: 4px 0 28px; max-width: 78ch; }
-.inside-details h3 { margin: 22px 0 6px; font-size: 16px; }
-.inside-details h3:first-child { margin-top: 0; }
-.inside-details .source { font-size: 14px; margin: 0; }
+.inside-details.full { max-width: none; }
+.inside-details h3:not(.title) { margin: 22px 0 6px; font-size: 16px; }
+.inside-details h3:not(.title):first-child { margin-top: 0; }
 .limits li { padding-left: 20px; position: relative; }
 .limits li + li { margin-top: 10px; }
 .limits li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; background: var(--muted); }
@@ -309,33 +334,48 @@ summary:hover { color: var(--accent); }
 .data-table tbody > tr > * { padding-left: 8px; }
 .data-table .number { text-align: right; padding-right: 12px; }
 footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 14px; }
+.files { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 4px; }
+.files a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-deep); }
+.files a:hover { color: #fff; }
+footer :focus-visible { outline-color: #fff; }
 
+@media (max-width: 440px) { .bar .many { display: none; } }
 @media (max-width: 380px) {
+  .data-table thead th, .data-table tbody > tr > * { padding-inline: 4px; }
   .heat th { font-size: 12px; }
   .heat col:first-child { width: 27%; }
 }
 @media (min-width: 600px) {
-  h2 { font-size: 24px; }
+  .title { font-size: 24px; }
   .units { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; }
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 760px) {
+  .bar .wrap { justify-content: flex-start; gap: 36px; }
+  .switch a { padding-inline: 16px; }
+  .bar button { display: none; }
+  .bar ul:not([hidden]), .bar .open ul:not([hidden]) { display: flex; gap: 32px; position: static; height: 100%; border: 0; }
+  .bar ul a { min-height: 100%; padding: 0; white-space: nowrap; }
+  .bar li + li { border: 0; }
   /* Names on the left, picture on the right, in every chart */
-  .dots .marks, .dots .ticks, .tornado .marks, .axis-label { margin-left: calc(100% / 3 + 16px); }
+  .picture { --left: calc(100% / 3); }
+  .results .picture { --left: 38%; }
+  .dots .marks, .dots .ticks, .tornado .marks, .axis-label { margin-left: calc(var(--left) + 16px); }
   .dots .marks, .dots .ticks { margin-right: 174px; }
   .dots li, .tornado li { display: grid; column-gap: 16px; align-items: center; padding: 0; }
-  .dots li { grid-template-columns: calc(100% / 3) minmax(0, 1fr) 158px; }
-  .tornado li { grid-template-columns: calc(100% / 3) minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 0; }
+  .dots li { grid-template-columns: var(--left) minmax(0, 1fr) 158px; }
+  .tornado li { grid-template-columns: var(--left) minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 0; }
   .dots .who { padding-block: 9px; }
+  .dots .who { display: block; }
+  .dots .who b, .dots .who span { display: block; }
   .dots .who .value { display: none; }
   .dots li > .value { display: block; text-align: right; font-weight: 700; line-height: 1.35; white-space: nowrap; }
   .plot { height: auto; min-height: 60px; align-self: stretch; margin: 0; }
-  .money > div { grid-template-columns: calc(100% / 3) minmax(0, 1fr); gap: 16px; align-items: center; }
+  .money > div { grid-template-columns: var(--left) minmax(0, 1fr); gap: 16px; align-items: center; }
   .swing { height: 52px; }
   .swing i { top: 14px; }
   .swing span { top: 15px; }
   .tornado .name { padding-block: 8px; }
-  .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .timeline li { padding: 48px 20px 0 0; }
   .timeline li::before, .timeline li:last-child::before { left: 0; right: 0; top: 15px; bottom: auto; width: auto; height: 2px; }
@@ -363,35 +403,33 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
   .roles .number { text-align: right; }
 }
 @media (min-width: 960px) {
-  .summary { display: none; }
-  .analysis { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 clamp(32px, 4.5vw, 64px); }
-  .panel { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 24px 6px 24px 0; }
-  .results > section { padding-block: 40px 64px; }
-  .view > section { padding-block: 40px; }
-  #analysis-view > section { padding-block: 64px; }
+  #choices-box > summary { display: none; }
+  .analysis { margin-top: 8px; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 clamp(32px, 4.5vw, 64px); }
+  .panel { position: sticky; top: 48px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; padding: 16px 6px 16px 0; }
+  .part { padding-block: 56px; }
+  .results > .exhibit:first-child { padding-top: 16px; }
   .units { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 28px; }
   .cells button { height: 23px; }
   .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 56px; }
 }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 @media print {
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   body { font-size: 14px; }
-  .switch, .summary, .button, .tools { display: none !important; }
+  .bar, .button, .tools, #choices-box > summary { display: none !important; }
   .panel { position: static; max-height: none; overflow: visible; }
   .analysis { display: block; }
-  .view > section, .results > section { padding-block: 20px; }
-  li, tr, .live, .warning, .results > section, #quick-view > section, .dots, .compare, .pair > div { break-inside: avoid; }
-  h2, h3 { break-after: avoid; }
+  #quick-view > section, .part, .exhibit { padding-block: 20px; }
+  li, tr, .live, .warning, .exhibit, .choice, footer, #quick-view > section, .dots, .compare, .pair > div { break-inside: avoid; }
+  h2, h3, h4, summary { break-after: avoid; }
 }
 </style>
 </head>
 <body>
 <noscript><p style="padding:16px">This page needs JavaScript to run its calculations. Please turn it on and reload.</p></noscript>
 
-<div class="summary" id="summary" aria-hidden="true"><div class="wrap" id="summary-text"></div></div>
-
-<header class="answer">
+<header class="answer" id="question">
   <div class="wrap">
     <h1>Does training staff to use AI pay off for a bank?</h1>
     <p id="problem">Training one person costs about <span data-fact="cost_per_person"></span> in our base case. We found no clear proof it pays back in year one.</p>
@@ -399,46 +437,69 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
   </div>
 </header>
 
-<nav class="switch" aria-label="Choose a view">
+<nav class="bar" id="bar" aria-label="This page">
   <div class="wrap">
-    <ul>
-      <li><a href="#quick" data-view="quick">Quick view</a></li>
-      <li><a href="#analysis" data-view="analysis">Full analysis</a></li>
-    </ul>
+    <div class="switch">
+      <a href="#quick" data-view="quick" aria-label="Quick view">Quick<span class="many">&nbsp;view</span></a>
+      <a href="#analysis" data-view="analysis" aria-label="Full analysis">Full<span class="many">&nbsp;analysis</span></a>
+    </div>
+    <div id="sections">
+      <button type="button" id="where" aria-expanded="false" aria-controls="sections"></button>
+      <ul data-sections="quick">
+        <li><a href="#question">Question</a></li>
+        <li><a href="#one-person">One person</a></li>
+        <li><a href="#studies">Studies</a></li>
+        <li><a href="#next-step">Next step</a></li>
+      </ul>
+      <ul data-sections="analysis" hidden>
+        <li><a href="#analysis-result">Result</a></li>
+        <li><a href="#analysis-changes">What changes it</a></li>
+        <li><a href="#analysis-evidence">Evidence</a></li>
+        <li><a href="#analysis-background">Background</a></li>
+      </ul>
+    </div>
   </div>
 </nav>
 
 <main>
 <!-- Quick view: the base case only -->
 <div class="view" id="quick-view">
-  <section aria-labelledby="q1">
+  <section id="one-person" aria-labelledby="q1">
     <div class="wrap">
-      <h2 id="q1"><span class="number">Exhibit 1.</span> <span id="q1-title"></span></h2>
+      <h2 class="title" id="q1"><span class="number">Exhibit 1.</span> <span id="q1-title"></span></h2>
+      <div class="picture chain-space">
+        <div class="chain" id="quick-chain"></div>
+        <div class="money" id="quick-money"></div>
+      </div>
+      <p class="note">Base case: the UK civil servant estimate and the ROI Institute method. The 50% is a convention.</p>
+      <details class="origin"><summary>Sources and method</summary>
+        <p>Method: <a data-source="F1">ROI Institute</a>; <a data-source="F11">US Department of Health and Human Services</a>. 50%: <a data-source="I6">Forrester convention</a>, paid for by Microsoft. Hours are rounded.</p>
+        <p>Minutes and weeks: <a data-source="I1" data-short></a>. Cost of an hour of work: <a data-source="I5" data-short></a>. Course length: <a data-source="I8" data-short></a>. Cost of an hour of learning: <a data-source="I12" data-short></a>.</p>
+      </details>
+    </div>
+  </section>
+  <section id="studies" aria-labelledby="q2">
+    <div class="wrap">
+      <h2 class="title" id="q2"><span class="number">Exhibit 2.</span> Other studies give very different answers</h2>
       <div class="picture dots" id="quick-dots"></div>
-      <p class="note">Note: time is self-reported. The 45 minutes are read from a chart.</p>
-      <p class="source">Sources: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a>. Cost: <a data-source="I8" data-short></a>; <a data-source="I12" data-short></a>; <a data-source="I5" data-short></a></p>
+      <p class="note">Time is self-reported. “Adjusted” allows for other differences between people. The 45 minutes are read from a chart.</p>
+      <details class="origin"><summary>Sources and method</summary>
+        <p>Studies: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a>. Minutes become dollars as in Exhibit 1.</p>
+      </details>
     </div>
   </section>
-  <section aria-label="Key figures for one trained person, first year">
-    <div class="wrap"><dl class="figures" id="figures"></dl></div>
-  </section>
-  <section aria-labelledby="q2">
+  <section id="next-step" aria-labelledby="q3">
     <div class="wrap">
-      <h2 id="q2"><span class="number">Exhibit 2.</span> <span id="q2-title"></span></h2>
-      <div class="picture chain-space"><div class="chain" id="quick-chain"></div></div>
-      <p class="source">Method: <a data-source="F1">ROI Institute</a>; <a data-source="F11">US Department of Health and Human Services</a>. 50%: <a data-source="I6">Forrester convention</a>, paid for by Microsoft.</p>
-    </div>
-  </section>
-  <section aria-labelledby="q3">
-    <div class="wrap">
-      <h2 id="q3">Recommendation: run a randomized pilot</h2>
+      <h2 class="title" id="q3">Recommendation: run a randomized pilot</h2>
       <div class="picture"><ol class="timeline">
           <li><i aria-hidden="true">1</i><span class="when">Before</span><b>Split staff at random</b></li>
           <li><i aria-hidden="true">2</i><span class="when">Before</span><b>Size it with the bank’s own data</b></li>
           <li><i aria-hidden="true">3</i><span class="when">Within 3 months</span><b>Check use</b></li>
           <li><i aria-hidden="true">4</i><span class="when">From 3 months on</span><b>Compare results</b></li>
         </ol></div>
-      <p class="source">Sources: <a data-source="T1" data-short></a>; <a data-source="T4" data-short></a></p>
+      <details class="origin"><summary>Sources and method</summary>
+        <p>Random groups and timing: <a data-source="T1" data-short></a>. Size: <a data-source="T4" data-short></a>.</p>
+      </details>
     </div>
   </section>
   <section>
@@ -449,110 +510,141 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
   </section>
 </div>
 
-<!-- Full analysis: every chart follows the reader's choices, except where noted -->
+<!-- Full analysis: four parts. The choices sit beside the first two, where they change something -->
 <div class="view" id="analysis-view" hidden>
-  <div class="wrap analysis">
+  <section class="part" id="analysis-result" aria-labelledby="result-title"><div class="wrap">
+    <h2 class="part-title" id="result-title">The result</h2>
+    <div class="analysis">
     <form class="panel" id="choices" aria-label="Choices">
       <div class="live" id="live" aria-live="polite" aria-atomic="true">
         <p class="main-number"><b id="n-back"></b> back for each $1</p>
         <p class="status" id="status"></p>
         <dl>
-          <div><dt>Weekly break-even</dt><dd id="n-minutes"></dd></div>
+          <div><dt>Needed to break even</dt><dd id="n-minutes"></dd></div>
           <div><dt>Longest course that pays back</dt><dd id="n-course"></dd></div>
         </dl>
       </div>
-      <div class="panel-head"><h2 id="choices-title" tabindex="-1">Choices</h2><button class="button" type="reset">Reset</button></div>
-      <div id="groups-of-choices"></div>
+      <details class="fold" id="choices-box"><summary>Change the choices</summary>
+        <div class="panel-head"><p>Exhibits 1, 2 and 4 follow your choices.</p><button class="button" type="reset">Reset</button></div>
+        <div id="groups-of-choices"></div>
+      </details>
     </form>
 
     <div class="results">
-      <section aria-labelledby="a1">
-        <h2 id="a1"><span class="number">Exhibit 1.</span> <span id="a1-title"></span></h2>
-        <div class="picture dots" id="dots"></div>
-        <p class="note">Note: time is self-reported. Only the randomized trial can show cause. The 45 minutes are read from a chart.</p>
-        <p class="source">Sources: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a>. Cost: <a data-source="I8" data-short></a>; <a data-source="I12" data-short></a>; <a data-source="I5" data-short></a></p>
-      </section>
-      <section aria-labelledby="a2">
-        <h2 id="a2"><span class="number">Exhibit 2.</span> <span id="a2-title"></span></h2>
+      <section class="exhibit" aria-labelledby="a1">
+        <h3 class="title" id="a1"><span class="number">Exhibit 1.</span> <span id="a1-title"></span></h3>
         <div class="picture chain-space">
+          <h4>Value</h4>
           <div class="chain" id="chain"></div>
+          <h4>Cost</h4>
           <div class="equation" id="cost-equation"></div>
+          <h4>Comparison</h4>
           <div class="money" id="money"></div>
         </div>
-        <p class="note">Note: the UK report does not state training length or cost.</p>
-        <p class="source">Method: <a data-source="F1">ROI Institute</a>; <a data-source="F11">US Department of Health and Human Services</a>. 50%: <a data-source="I6">Forrester convention</a>, paid for by Microsoft. Cost method: <a data-source="F3" data-short></a>. Each step’s source: see “How it is calculated” below.</p>
+        <p class="note">The base case uses the UK civil servant survey, which does not state training length or cost. The method is the ROI Institute’s. The 50% is a convention, not a measurement.</p>
+        <details class="origin"><summary>Sources and method</summary>
+          <p>Method: <a data-source="F1">ROI Institute</a>; <a data-source="F11">US Department of Health and Human Services</a>. 50%: <a data-source="I6">Forrester convention</a>, paid for by Microsoft. Cost method: <a data-source="F3" data-short></a>. Hours are rounded.</p>
+          <p>Each step’s source is in “How it is calculated”, under Background and method.</p>
+        </details>
       </section>
-      <section aria-labelledby="a3">
-        <h2 id="a3"><span class="number">Exhibit 3.</span> Time saved matters most</h2>
-        <div class="picture tornado" id="tornado"></div>
-        <p class="note">Note: one input changes at a time from the base case. Your choices do not affect this chart.</p>
-        <p class="source">Method: <a data-source="F7" data-short></a>. Inputs: see “Settings and their sources” below.</p>
+      <section class="exhibit" aria-labelledby="a2">
+        <h3 class="title" id="a2"><span class="number">Exhibit 2.</span> <span id="a2-title"></span></h3>
+        <div class="picture dots" id="dots"></div>
+        <p class="note">Time is self-reported. “Adjusted” allows for other differences between people. The 45 minutes are read from a chart.</p>
+        <details class="origin"><summary>Sources and method</summary>
+          <p>Studies: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a>. Minutes become dollars as in Exhibit 1.</p>
+        </details>
       </section>
-      <section aria-labelledby="a4">
-        <h2 id="a4"><span class="number">Exhibit 4.</span> Time saved decides which combinations pay back</h2>
-        <div class="picture">
-          <div class="key" aria-hidden="true"><span><i class="pays"></i>Pays back</span><span><i></i>Does not</span><span><i class="mine"></i>Your choices</span></div>
-          <div class="units" id="units" role="group" aria-label="All combinations, grouped by minutes saved a week. Use the arrow keys to move between squares."></div>
-          <div class="readout"><p id="readout"></p><button class="button" type="button" id="use-mix">Use these choices</button></div>
-        </div>
-        <p class="note">Note: a count, not a probability. No study tested these mixes.</p>
-        <p class="source">Method: <a data-source="F8" data-short></a></p>
+
+      <section id="analysis-changes" aria-labelledby="changes-title">
+        <h2 class="part-title" id="changes-title">What changes it</h2>
+        <section class="exhibit" aria-labelledby="a3">
+          <h3 class="title" id="a3"><span class="number">Exhibit 3.</span> Time saved matters most</h3>
+          <div class="picture tornado" id="tornado"></div>
+          <p class="note">One input changes at a time from the base case. Your choices do not affect this chart.</p>
+          <details class="origin"><summary>Sources and method</summary>
+            <p>Method: <a data-source="F7" data-short></a>. Each input’s source is in “Settings and their sources”, under Background and method.</p>
+          </details>
+        </section>
+        <section class="exhibit" aria-labelledby="a4">
+          <h3 class="title" id="a4"><span class="number">Exhibit 4.</span> Time saved decides which combinations pay back</h3>
+          <div class="picture">
+            <div class="key" aria-hidden="true"><span><i class="pays"></i>Pays back</span><span><i></i>Does not</span><span><i class="mine"></i>Your choices</span></div>
+            <div class="units" id="units" role="group" aria-label="All combinations, grouped by minutes saved a week. Use the arrow keys to move between squares."></div>
+            <div class="readout"><p id="readout"></p><button class="button" type="button" id="use-mix">Use these choices</button></div>
+          </div>
+          <p class="note">Each square is one mix of the five choices. This is a count, not a probability. No study tested these mixes.</p>
+          <details class="origin"><summary>Sources and method</summary>
+            <p>Method: <a data-source="F8" data-short></a>. Each input’s source is in “Settings and their sources”, under Background and method.</p>
+          </details>
+        </section>
       </section>
     </div>
-  </div>
-
-  <section aria-labelledby="a5">
-    <div class="wrap">
-      <h2 id="a5"><span class="number">Exhibit 5.</span> Only one study used random groups</h2>
-      <div class="picture"><table class="compare" id="compare" role="table"></table></div>
-      <p class="note">Note: in a later survey, training “barely shifted the amount of time saved” (<a data-source="C5" data-short></a>).</p>
-      <p class="source">Sources: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a></p>
     </div>
-  </section>
+  </div></section>
 
-  <section aria-label="Jobs in US finance and insurance">
+  <section class="part" id="analysis-evidence" aria-labelledby="evidence-title">
     <div class="wrap">
-      <div class="warning">
-        <p><b>Background only. No source shows which roles gain most from AI training.</b></p>
-        <p>“Exposure does not imply job loss, productivity gains, automation probability, or wage effects.”</p>
-        <p class="source">Source: <a data-source="D3" data-short></a></p>
-      </div>
-      <div class="pair">
-        <div>
-          <h2><span class="number">Exhibit 6.</span> Most workers are in highly exposed roles</h2>
-          <table class="heat" id="heat"></table>
-          <p class="source">Sources: US Bureau of Labor Statistics, <a data-source="D1">workers and pay</a> and <a data-source="D2">exposure and growth</a>. Growth is a US-wide projection, 2025 to 2035.</p>
-        </div>
-        <div>
-          <h2><span class="number">Exhibit 7.</span> Three groups hold most workers</h2>
-          <div class="key" style="margin:16px 0 0" aria-hidden="true"><span><i style="background:var(--muted);border-color:var(--muted)"></i>In roles rated “Very high” for AI exposure</span></div>
-          <ul class="groups" id="job-groups"></ul>
-          <button class="button more" type="button" id="more-groups" aria-controls="job-groups"></button>
-          <p class="source">Sources: US Bureau of Labor Statistics, <a data-source="D1">workers and pay</a> and <a data-source="D2">exposure and growth</a>. Workers in roles with published counts.</p>
-        </div>
-      </div>
-      <div class="lookup">
-        <h2 id="a8"><span class="number">Exhibit 8.</span> <span id="a8-title"></span></h2>
-        <div class="tools">
-          <div><label for="role-search">Search by role or job group</label><input type="search" id="role-search" autocomplete="off" aria-controls="role-rows"></div>
-          <div class="sort"><label for="role-sort">Sort by</label><select id="role-sort"></select></div>
-        </div>
-        <p class="note" id="role-count" role="status"></p>
-        <table class="roles" role="table" aria-labelledby="a8">
-          <thead role="rowgroup"><tr role="row" id="role-head"></tr></thead>
-          <tbody role="rowgroup" id="role-rows"></tbody>
-        </table>
-        <button class="button more" type="button" id="more-roles" aria-controls="role-rows"></button>
-        <p class="source">Sources: US Bureau of Labor Statistics, <a data-source="D1">workers and pay</a>, <a data-source="D2">exposure and growth</a> and <a data-source="D4">growth wording</a></p>
-      </div>
+      <h2 class="part-title" id="evidence-title">How strong is the evidence</h2>
+      <section class="exhibit" aria-labelledby="a5">
+        <h3 class="title" id="a5"><span class="number">Exhibit 5.</span> Only one study used random groups</h3>
+        <div class="picture"><table class="compare" id="compare" role="table"></table></div>
+        <p class="note">Only random groups can show cause. In a later survey, training “barely shifted the amount of time saved”.</p>
+        <details class="origin"><summary>Sources and method</summary>
+          <p>Studies: <a data-source="I3" data-short></a>; <a data-source="I1" data-short></a>; <a data-source="I17" data-short></a>. Later survey: <a data-source="C5" data-short></a>.</p>
+        </details>
+      </section>
     </div>
   </section>
 
-  <section>
+  <section class="part" id="analysis-background" aria-labelledby="background-title">
     <div class="wrap">
-      <h2>Method and sources</h2>
+      <h2 class="part-title" id="background-title">Background and method</h2>
       <div class="picture">
-        <details><summary>Limits</summary><div class="inside-details">
+        <details class="fold"><summary>Jobs and AI exposure in US finance and insurance</summary><div class="inside-details full">
+          <div class="warning">
+            <p><b>Background only. No source shows which roles gain most from AI training.</b></p>
+            <p>“Exposure does not imply job loss, productivity gains, automation probability, or wage effects.”</p>
+            <p class="source">Source: <a data-source="D3" data-short></a></p>
+          </div>
+          <div class="pair">
+            <div>
+              <h3 class="title"><span class="number">Exhibit 6.</span> Most workers are in highly exposed roles</h3>
+              <table class="heat" id="heat"></table>
+              <p class="note">Growth is a US-wide projection, 2025 to 2035.</p>
+              <details class="origin"><summary>Sources and method</summary>
+                <p>US Bureau of Labor Statistics, <a data-source="D1">workers and pay</a> and <a data-source="D2">exposure and growth</a>.</p>
+              </details>
+            </div>
+            <div>
+              <h3 class="title"><span class="number">Exhibit 7.</span> Three groups hold most workers</h3>
+              <div class="key" style="margin:16px 0 0" aria-hidden="true"><span><i style="background:var(--muted);border-color:var(--muted)"></i>In roles rated “Very high” for AI exposure</span></div>
+              <ul class="groups" id="job-groups"></ul>
+              <button class="button more" type="button" id="more-groups" aria-controls="job-groups"></button>
+              <p class="note">Workers in roles with published counts.</p>
+              <details class="origin"><summary>Sources and method</summary>
+                <p>US Bureau of Labor Statistics, <a data-source="D1">workers and pay</a> and <a data-source="D2">exposure and growth</a>.</p>
+              </details>
+            </div>
+          </div>
+          <div class="lookup">
+            <h3 class="title" id="a8"><span class="number">Exhibit 8.</span> <span id="a8-title"></span></h3>
+            <div class="tools">
+              <div><label for="role-search">Search by role or job group</label><input type="search" id="role-search" autocomplete="off" aria-controls="role-rows"></div>
+              <div class="sort"><label for="role-sort">Sort by</label><select id="role-sort"></select></div>
+            </div>
+            <p class="note" id="role-count" role="status"></p>
+            <table class="roles" role="table" aria-labelledby="a8">
+              <thead role="rowgroup"><tr role="row" id="role-head"></tr></thead>
+              <tbody role="rowgroup" id="role-rows"></tbody>
+            </table>
+            <button class="button more" type="button" id="more-roles" aria-controls="role-rows"></button>
+            <details class="origin"><summary>Sources and method</summary>
+              <p>US Bureau of Labor Statistics, <a data-source="D1">workers and pay</a>, <a data-source="D2">exposure and growth</a> and <a data-source="D4">growth wording</a>.</p>
+            </details>
+          </div>
+        </div></details>
+        <details class="fold"><summary>Limits</summary><div class="inside-details">
       <ul class="limits">
         <li>“Not proven” does not mean “does not work”. UK Treasury guidance for public spending says: “A proposal with a BCR of less than one may still represent value for money.” BCR means benefit-cost ratio, which is our back for each $1. The guide adds that proposals with relatively low ratios “should be subject to rigorous scrutiny”. <span class="source">Source: <a data-source="F10"></a></span></li>
         <li>The Home Office itself recommends more training. It looked at confidence, use and other goals. We ask only whether training pays back in the first year. <span class="source">Source: <a data-source="C2"></a></span></li>
@@ -563,10 +655,10 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
         <li>Only first-year benefits count. Training that loses money in year one may still pay back later.</li>
         <li>We found no reliable price for an AI course, so we use an average cost per hour for all training.</li>
         <li>The cost of measuring the program is not included.</li>
-        <li>The base case assumes staff already have the AI tool. If the bank must buy it, choose the license price above.</li>
+        <li>The base case assumes staff already have the AI tool. If the bank must buy it, change the license price in the choices.</li>
       </ul>
         </div></details>
-        <details><summary>How it is calculated</summary><div class="inside-details">
+        <details class="fold"><summary>How it is calculated</summary><div class="inside-details">
           <p>AI training means teaching staff to use AI tools. All figures are for one trained person in the first year.</p>
           <h3>From minutes to dollars</h3>
           <dl class="formulas">
@@ -585,8 +677,8 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
         <div><dt>First year only</dt><dd>A cautious rule for judging short programs.</dd><dd class="source">Source: <a data-source="F9"></a></dd></div>
       </dl>
         </div></details>
-        <details><summary>Settings and their sources</summary><div class="inside-details" id="settings"></div></details>
-        <details><summary>More on each study</summary><div class="inside-details">
+        <details class="fold"><summary>Settings and their sources</summary><div class="inside-details" id="settings"></div></details>
+        <details class="fold"><summary>More on each study</summary><div class="inside-details">
           <h3>World Bank randomized trial</h3>
           <p>1,269 sixth-grade teachers in 390 public schools in Lima, Peru. Chance decided who got one day of training, a Copilot license and eight months of light follow-up. The 607 teachers who answered the final survey reported their own time. Teachers did write better prompts and were better at judging when an AI answer was not good enough.</p>
           <h3>UK Home Office survey</h3>
@@ -594,7 +686,7 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
           <h3>International employee survey</h3>
           <p>3,001 professional employees reported the share of working hours they save, at one point in time. We turned shares into minutes with a 37-hour week. The report calls the adjusted gain “only a modest level of time savings” and says “we cannot conclude that these relationships are causal”. It prints no number, so we read the 45, and its range of about 9 to 81, from a chart. The adjustment includes confidence with AI, which training may raise, so 45 may be too low. A later survey covered 859 workers.</p>
         </div></details>
-        <details><summary>How to run the pilot</summary><div class="inside-details">
+        <details class="fold"><summary>How to run the pilot</summary><div class="inside-details">
           <h3>Split staff at random</h3>
           <p>Train one group now and the other later. This is both a start and a test. Keep the groups apart, or the untrained group will learn too. <span class="source">Source: <a data-source="T1"></a></span></p>
           <h3>Size it with a power calculation</h3>
@@ -604,15 +696,21 @@ footer { background: var(--deep); color: #fff; padding-block: 24px; font-size: 1
           <h3>Scale example</h3>
           <p>BBVA has registered a trial with about 350 people in each group. At our base cost of <span data-fact="cost_per_person"></span> each, training one group of that size would cost about <span data-fact="total_cost"></span>. That is an example, not a target or a budget.</p>
         </div></details>
-        <details id="tables"><summary>Exhibits 1, 3 and 4 as tables</summary><div class="inside-details" id="data-tables"></div></details>
-        <details><summary>All sources</summary><div class="inside-details"><ul class="sources" id="sources"></ul></div></details>
+        <details class="fold" id="tables"><summary>Exhibits 2, 3 and 4 as tables</summary><div class="inside-details" id="data-tables"></div></details>
+        <details class="fold"><summary>All sources</summary><div class="inside-details"><ul class="sources" id="sources"></ul></div></details>
       </div>
     </div>
   </section>
 </div>
 </main>
 
-<footer><div class="wrap">AI tools researched the topic, wrote the code and drafted the documents. The project owner chose the topic and required a source for every number.</div></footer>
+<footer><div class="wrap">
+  <p>AI tools researched the topic, wrote the code and drafted the documents. The project owner chose the topic and required a source for every number.</p>
+  <p class="files"><a href="https://s4126139.github.io/ai-training-payoff/outputs/executive_memo.pdf">Memo (PDF)</a>
+    <a href="https://s4126139.github.io/ai-training-payoff/outputs/slides.pptx">Slides (PowerPoint)</a>
+    <a href="https://github.com/s4126139/ai-training-payoff/blob/main/docs/evidence.md">Evidence register</a>
+    <a href="https://github.com/s4126139/ai-training-payoff">Code on GitHub</a></p>
+</div></footer>
 
 <script type="application/json" id="data">{"inputs":{"minutes_saved_per_week":{"label":"Extra time saved per trained person","unit":"minutes per week","settings":[{"setting":"UK Home Office: training put into practice","value":10.0,"is_base":true,"source_id":"I1"},{"setting":"Low end of the Home Office 95% range","value":7.6,"is_base":false,"source_id":"I2"},{"setting":"High end of the Home Office 95% range","value":12.4,"is_base":false,"source_id":"I2"},{"setting":"World Bank randomized trial","value":0.0,"is_base":false,"source_id":"I3"},{"setting":"LSE and Protiviti survey: adjusted, read from a chart","value":45.0,"is_base":false,"source_id":"I17"},{"setting":"LSE and Protiviti survey: raw difference, same survey","value":199.8,"is_base":false,"source_id":"I16"}]},"weeks_worked":{"label":"Weeks worked in a year","unit":"weeks per year","settings":[{"setting":"Home Office assumption: 5 weeks of leave","value":47.0,"is_base":true,"source_id":"I4"}]},"hourly_cost":{"label":"Full cost of an hour of work","unit":"US dollars per hour","settings":[{"setting":"US finance and insurance average","value":74.05,"is_base":true,"source_id":"I5"}]},"share_used":{"label":"Share of saved time put to work","unit":"share from 0 to 1","settings":[{"setting":"Forrester convention","value":0.5,"is_base":true,"source_id":"I6"},{"setting":"LSE and Protiviti survey","value":0.72,"is_base":false,"source_id":"I7"}]},"course_hours":{"label":"Length of the training","unit":"hours per person","settings":[{"setting":"Beginner AI literacy","value":7.0,"is_base":true,"source_id":"I8"},{"setting":"BBVA bank trial course","value":3.0,"is_base":false,"source_id":"I9"},{"setting":"Forrester model for new Copilot users","value":10.0,"is_base":false,"source_id":"I10"},{"setting":"Advanced AI literacy","value":20.0,"is_base":false,"source_id":"I11"}]},"learning_cost_per_hour":{"label":"Cost of providing an hour of learning","unit":"US dollars per hour","settings":[{"setting":"ATD average per learning hour","value":120.0,"is_base":true,"source_id":"I12"},{"setting":"ATD yearly spend divided by yearly hours","value":50.66,"is_base":false,"source_id":"I13"}]},"license_per_year":{"label":"AI tool license","unit":"US dollars per person per year","settings":[{"setting":"Staff already have the tool","value":0.0,"is_base":true,"source_id":"I14"},{"setting":"Microsoft 365 Copilot list price","value":360.0,"is_base":false,"source_id":"I15"}]}},"base":{"values":{"minutes_saved_per_week":10.0,"weeks_worked":47.0,"hourly_cost":74.05,"share_used":0.5,"course_hours":7.0,"learning_cost_per_hour":120.0,"license_per_year":0.0},"benefit":290.02916666666664,"cost":1358.3500000000001,"net":-1068.3208333333334,"back_per_dollar":0.21351578508239158,"roi_pct":-78.64842149176083,"break_even_minutes":46.83494476130275,"break_even_course_hours":1.4946104955767412},"one_at_a_time":[{"input":"minutes_saved_per_week","label":"Extra time saved per trained person","unit":"minutes per week","setting":"Low end of the Home Office 95% range","value":7.6,"is_base":false,"source_id":"I2","benefit":220.42216666666664,"cost":1358.3500000000001,"net":-1137.9278333333334,"back_per_dollar":0.1622719966626176,"roi_pct":-83.77280033373823,"break_even_minutes":46.83494476130275},{"input":"minutes_saved_per_week","label":"Extra time saved per trained person","unit":"minutes per week","setting":"High end of the Home Office 95% range","value":12.4,"is_base":false,"source_id":"I2","benefit":359.63616666666667,"cost":1358.3500000000001,"net":-998.7138333333335,"back_per_dollar":0.2647595735021656,"roi_pct":-73.52404264978344,"break_even_minutes":46.83494476130275},{"input":"minutes_saved_per_week","label":"Extra time saved per trained person","unit":"minutes per week","setting":"World Bank randomized trial","value":0.0,"is_base":false,"source_id":"I3","benefit":0.0,"cost":1358.3500000000001,"net":-1358.3500000000001,"back_per_dollar":0.0,"roi_pct":-100.0,"break_even_minutes":46.83494476130275},{"input":"minutes_saved_per_week","label":"Extra time saved per trained person","unit":"minutes per week","setting":"LSE and Protiviti survey: adjusted, read from a chart","value":45.0,"is_base":false,"source_id":"I17","benefit":1305.13125,"cost":1358.3500000000001,"net":-53.21875000000023,"back_per_dollar":0.9608210328707621,"roi_pct":-3.9178967129237843,"break_even_minutes":46.83494476130275},{"input":"minutes_saved_per_week","label":"Extra time saved per trained person","unit":"minutes per week","setting":"LSE and Protiviti survey: raw difference, same survey","value":199.8,"is_base":false,"source_id":"I16","benefit":5794.78275,"cost":1358.3500000000001,"net":4436.43275,"back_per_dollar":4.266045385946184,"roi_pct":326.6045385946184,"break_even_minutes":46.83494476130275},{"input":"share_used","label":"Share of saved time put to work","unit":"share from 0 to 1","setting":"LSE and Protiviti survey","value":0.72,"is_base":false,"source_id":"I7","benefit":417.64199999999994,"cost":1358.3500000000001,"net":-940.7080000000002,"back_per_dollar":0.30746273051864387,"roi_pct":-69.25372694813562,"break_even_minutes":32.52426719534913},{"input":"course_hours","label":"Length of the training","unit":"hours per person","setting":"BBVA bank trial course","value":3.0,"is_base":false,"source_id":"I9","benefit":290.02916666666664,"cost":582.1500000000001,"net":-292.12083333333345,"back_per_dollar":0.4982034985255803,"roi_pct":-50.17965014744197,"break_even_minutes":20.072119183415463},{"input":"course_hours","label":"Length of the training","unit":"hours per person","setting":"Forrester model for new Copilot users","value":10.0,"is_base":false,"source_id":"I10","benefit":290.02916666666664,"cost":1940.5,"net":-1650.4708333333333,"back_per_dollar":0.1494610495576741,"roi_pct":-85.05389504423259,"break_even_minutes":66.9070639447182},{"input":"course_hours","label":"Length of the training","unit":"hours per person","setting":"Advanced AI literacy","value":20.0,"is_base":false,"source_id":"I11","benefit":290.02916666666664,"cost":3881.0,"net":-3590.9708333333333,"back_per_dollar":0.07473052477883706,"roi_pct":-92.52694752211629,"break_even_minutes":133.8141278894364},{"input":"learning_cost_per_hour","label":"Cost of providing an hour of learning","unit":"US dollars per hour","setting":"ATD yearly spend divided by yearly hours","value":50.66,"is_base":false,"source_id":"I13","benefit":290.02916666666664,"cost":872.9699999999999,"net":-582.9408333333333,"back_per_dollar":0.3322326845901539,"roi_pct":-66.77673154098461,"break_even_minutes":30.09938655594983},{"input":"license_per_year","label":"AI tool license","unit":"US dollars per person per year","setting":"Microsoft 365 Copilot list price","value":360.0,"is_base":false,"source_id":"I15","benefit":290.02916666666664,"cost":1718.3500000000001,"net":-1428.3208333333334,"back_per_dollar":0.1687835229532206,"roi_pct":-83.12164770467794,"break_even_minutes":59.2474894766331}],"time_saved_ranges":[{"source_id":"I2","estimate":"UK Home Office","low_minutes":7.6,"high_minutes":12.4,"is_approximate":false,"note":"95% range. Both ends are also tested settings","low_benefit":220.42216666666664,"high_benefit":359.63616666666667,"low_back_per_dollar":0.1622719966626176,"high_back_per_dollar":0.2647595735021656},{"source_id":"I17","estimate":"LSE and Protiviti survey, adjusted","low_minutes":9.0,"high_minutes":81.0,"is_approximate":true,"note":"Read from a chart, not a tested setting","low_benefit":261.02625,"high_benefit":2349.23625,"low_back_per_dollar":0.19216420657415245,"high_back_per_dollar":1.7294778591673718}],"exposure_by_growth":[{"bls_ai_exposure":"Very high","roles":130,"workers":5338660,"much_faster_than_average":1314030,"faster_than_average":321190,"as_fast_as_average":686450,"slower_than_average":1034890,"little_or_no_change":302760,"decline":1679340},{"bls_ai_exposure":"High","roles":74,"workers":869090,"much_faster_than_average":32710,"faster_than_average":352610,"as_fast_as_average":67910,"slower_than_average":23590,"little_or_no_change":11450,"decline":380820},{"bls_ai_exposure":"Moderate","roles":34,"workers":44170,"much_faster_than_average":5120,"faster_than_average":26530,"as_fast_as_average":1920,"slower_than_average":4030,"little_or_no_change":0,"decline":6570},{"bls_ai_exposure":"Low","roles":20,"workers":20180,"much_faster_than_average":140,"faster_than_average":2570,"as_fast_as_average":10710,"slower_than_average":6580,"little_or_no_change":0,"decline":180}],"groups":[{"group_name":"Business and Financial Operations","counted_workers":1805940,"very_high_workers":1788180,"very_high_share_pct":99.0},{"group_name":"Office and Administrative Support","counted_workers":1856980,"very_high_workers":1488780,"very_high_share_pct":80.2},{"group_name":"Sales and Related","counted_workers":1046100,"very_high_workers":1038410,"very_high_share_pct":99.3},{"group_name":"Computer and Mathematical","counted_workers":531970,"very_high_workers":531970,"very_high_share_pct":100.0},{"group_name":"Management","counted_workers":798180,"very_high_workers":417580,"very_high_share_pct":52.3},{"group_name":"Legal","counted_workers":62810,"very_high_workers":35810,"very_high_share_pct":57.0},{"group_name":"Arts, Design, Entertainment, Sports, and Media","counted_workers":23630,"very_high_workers":22800,"very_high_share_pct":96.5},{"group_name":"Healthcare Practitioners and Technical","counted_workers":82180,"very_high_workers":7270,"very_high_share_pct":8.8},{"group_name":"Community and Social Service","counted_workers":19160,"very_high_workers":3110,"very_high_share_pct":16.2},{"group_name":"Life, Physical, and Social Science","counted_workers":4500,"very_high_workers":2690,"very_high_share_pct":59.8},{"group_name":"Architecture and Engineering","counted_workers":2770,"very_high_workers":1630,"very_high_share_pct":58.8},{"group_name":"Educational Instruction and Library","counted_workers":370,"very_high_workers":370,"very_high_share_pct":100.0},{"group_name":"Personal Care and Service","counted_workers":100,"very_high_workers":60,"very_high_share_pct":60.0},{"group_name":"Installation, Maintenance, and Repair","counted_workers":13250,"very_high_workers":0,"very_high_share_pct":0.0},{"group_name":"Protective Service","counted_workers":9670,"very_high_workers":0,"very_high_share_pct":0.0},{"group_name":"Building and Grounds Cleaning and Maintenance","counted_workers":6340,"very_high_workers":0,"very_high_share_pct":0.0},{"group_name":"Transportation and Material Moving","counted_workers":2690,"very_high_workers":0,"very_high_share_pct":0.0},{"group_name":"Healthcare Support","counted_workers":2510,"very_high_workers":0,"very_high_share_pct":0.0},{"group_name":"Production","counted_workers":1290,"very_high_workers":0,"very_high_share_pct":0.0},{"group_name":"Food Preparation and Serving Related","counted_workers":640,"very_high_workers":0,"very_high_share_pct":0.0},{"group_name":"Construction and Extraction","counted_workers":730,"very_high_workers":0,"very_high_share_pct":0.0},{"group_name":"Farming, Fishing, and Forestry","counted_workers":290,"very_high_workers":0,"very_high_share_pct":0.0}],"roles":[{"role_name":"Customer Service Representatives","group_name":"Office and Administrative Support","workers":481180,"median_pay":47550,"bls_ai_exposure":"Very high","growth_pct":-5.3,"growth_wording":"Decline"},{"role_name":"Insurance Sales Agents","group_name":"Sales and Related","workers":464330,"median_pay":62260,"bls_ai_exposure":"Very high","growth_pct":3.3,"growth_wording":"As fast as average"},{"role_name":"Securities, Commodities, and Financial Services Sales Agents","group_name":"Sales and Related","workers":462790,"median_pay":78160,"bls_ai_exposure":"Very high","growth_pct":1.4,"growth_wording":"Slower than average"},{"role_name":"Tellers","group_name":"Office and Administrative Support","workers":321310,"median_pay":43060,"bls_ai_exposure":"High","growth_pct":-13.2,"growth_wording":"Decline"},{"role_name":"Financial Managers","group_name":"Management","workers":267070,"median_pay":169980,"bls_ai_exposure":"Very high","growth_pct":9.7,"growth_wording":"Much faster than average"},{"role_name":"Personal Financial Advisors","group_name":"Business and Financial Operations","workers":248380,"median_pay":106810,"bls_ai_exposure":"Very high","growth_pct":1.4,"growth_wording":"Slower than average"},{"role_name":"Claims Adjusters, Examiners, and Investigators","group_name":"Business and Financial Operations","workers":244760,"median_pay":76940,"bls_ai_exposure":"Very high","growth_pct":-5.5,"growth_wording":"Decline"},{"role_name":"Loan Officers","group_name":"Business and Financial Operations","workers":230620,"median_pay":76210,"bls_ai_exposure":"Very high","growth_pct":1.1,"growth_wording":"Slower than average"},{"role_name":"General and Operations Managers","group_name":"Management","workers":204520,"median_pay":139340,"bls_ai_exposure":"High","growth_pct":5.0,"growth_wording":"Faster than average"},{"role_name":"First-Line Supervisors of Office and Administrative Support Workers","group_name":"Office and Administrative Support","workers":176160,"median_pay":75030,"bls_ai_exposure":"Very high","growth_pct":0.1,"growth_wording":"Little or no change"},{"role_name":"Insurance Claims and Policy Processing Clerks","group_name":"Office and Administrative Support","workers":170640,"median_pay":49850,"bls_ai_exposure":"Very high","growth_pct":-1.9,"growth_wording":"Decline"},{"role_name":"Software Developers","group_name":"Computer and Mathematical","workers":167990,"median_pay":135460,"bls_ai_exposure":"Very high","growth_pct":10.2,"growth_wording":"Much faster than average"},{"role_name":"Financial and Investment Analysts","group_name":"Business and Financial Operations","workers":155230,"median_pay":107030,"bls_ai_exposure":"Very high","growth_pct":7.2,"growth_wording":"Much faster than average"},{"role_name":"Loan Interviewers and Clerks","group_name":"Office and Administrative Support","workers":141310,"median_pay":49900,"bls_ai_exposure":"Very high","growth_pct":-2.4,"growth_wording":"Decline"},{"role_name":"Management Analysts","group_name":"Business and Financial Operations","workers":121150,"median_pay":100300,"bls_ai_exposure":"Very high","growth_pct":10.1,"growth_wording":"Much faster than average"},{"role_name":"Accountants and Auditors","group_name":"Business and Financial Operations","workers":119450,"median_pay":93290,"bls_ai_exposure":"Very high","growth_pct":5.0,"growth_wording":"Faster than average"},{"role_name":"Office Clerks, General","group_name":"Office and Administrative Support","workers":101610,"median_pay":47220,"bls_ai_exposure":"Very high","growth_pct":-6.0,"growth_wording":"Decline"},{"role_name":"Insurance Underwriters","group_name":"Business and Financial Operations","workers":99060,"median_pay":81420,"bls_ai_exposure":"Very high","growth_pct":-3.8,"growth_wording":"Decline"},{"role_name":"Market Research Analysts and Marketing Specialists","group_name":"Business and Financial Operations","workers":85630,"median_pay":94330,"bls_ai_exposure":"Very high","growth_pct":7.0,"growth_wording":"Much faster than average"},{"role_name":"Secretaries and Administrative Assistants, Except Legal, Medical, and Executive","group_name":"Office and Administrative Support","workers":84600,"median_pay":49850,"bls_ai_exposure":"Very high","growth_pct":-6.0,"growth_wording":"Decline"},{"role_name":"Bookkeeping, Accounting, and Auditing Clerks","group_name":"Office and Administrative Support","workers":83380,"median_pay":50750,"bls_ai_exposure":"Very high","growth_pct":-5.6,"growth_wording":"Decline"},{"role_name":"Computer and Information Systems Managers","group_name":"Management","workers":81490,"median_pay":182510,"bls_ai_exposure":"Very high","growth_pct":15.8,"growth_wording":"Much faster than average"},{"role_name":"Other business operations specialists","group_name":"Business and Financial Operations","workers":75090,"median_pay":81680,"bls_ai_exposure":"Very high","growth_pct":3.9,"growth_wording":"As fast as average"},{"role_name":"Computer Systems Analysts","group_name":"Computer and Mathematical","workers":64570,"median_pay":106000,"bls_ai_exposure":"Very high","growth_pct":7.9,"growth_wording":"Much faster than average"},{"role_name":"Sales Managers","group_name":"Management","workers":61530,"median_pay":174440,"bls_ai_exposure":"High","growth_pct":4.5,"growth_wording":"As fast as average"},{"role_name":"Executive Secretaries and Executive Administrative Assistants","group_name":"Office and Administrative Support","workers":59220,"median_pay":80800,"bls_ai_exposure":"Very high","growth_pct":0.0,"growth_wording":"Little or no change"},{"role_name":"Registered Nurses","group_name":"Healthcare Practitioners and Technical","workers":54500,"median_pay":92120,"bls_ai_exposure":"High","growth_pct":5.6,"growth_wording":"Faster than average"},{"role_name":"Human Resources Specialists","group_name":"Business and Financial Operations","workers":51120,"median_pay":85450,"bls_ai_exposure":"Very high","growth_pct":6.4,"growth_wording":"Faster than average"},{"role_name":"Project Management Specialists","group_name":"Business and Financial Operations","workers":48310,"median_pay":120700,"bls_ai_exposure":"Very high","growth_pct":6.7,"growth_wording":"Much faster than average"},{"role_name":"Other managers","group_name":"Management","workers":47700,"median_pay":166450,"bls_ai_exposure":"High","growth_pct":4.9,"growth_wording":"Faster than average"},{"role_name":"Data Scientists","group_name":"Computer and Mathematical","workers":46730,"median_pay":124770,"bls_ai_exposure":"Very high","growth_pct":34.6,"growth_wording":"Much faster than average"},{"role_name":"Compliance Officers","group_name":"Business and Financial Operations","workers":46460,"median_pay":82310,"bls_ai_exposure":"Very high","growth_pct":3.8,"growth_wording":"As fast as average"},{"role_name":"Credit Analysts","group_name":"Business and Financial Operations","workers":46320,"median_pay":87260,"bls_ai_exposure":"Very high","growth_pct":-4.3,"growth_wording":"Decline"},{"role_name":"Financial Examiners","group_name":"Business and Financial Operations","workers":46150,"median_pay":91940,"bls_ai_exposure":"Very high","growth_pct":9.3,"growth_wording":"Much faster than average"},{"role_name":"First-Line Supervisors of Non-Retail Sales Workers","group_name":"Sales and Related","workers":45510,"median_pay":94360,"bls_ai_exposure":"Very high","growth_pct":0.5,"growth_wording":"Slower than average"},{"role_name":"Other financial specialists","group_name":"Business and Financial Operations","workers":44600,"median_pay":78410,"bls_ai_exposure":"Very high","growth_pct":4.1,"growth_wording":"As fast as average"},{"role_name":"Financial Risk Specialists","group_name":"Business and Financial Operations","workers":41000,"median_pay":126220,"bls_ai_exposure":"Very high","growth_pct":7.4,"growth_wording":"Much faster than average"},{"role_name":"Computer User Support Specialists","group_name":"Computer and Mathematical","workers":39670,"median_pay":62990,"bls_ai_exposure":"Very high","growth_pct":-3.5,"growth_wording":"Decline"},{"role_name":"Marketing Managers","group_name":"Management","workers":39110,"median_pay":172350,"bls_ai_exposure":"Very high","growth_pct":6.9,"growth_wording":"Much faster than average"},{"role_name":"Bill and Account Collectors","group_name":"Office and Administrative Support","workers":36970,"median_pay":48850,"bls_ai_exposure":"Very high","growth_pct":-10.4,"growth_wording":"Decline"},{"role_name":"New Accounts Clerks","group_name":"Office and Administrative Support","workers":35830,"median_pay":47630,"bls_ai_exposure":"High","growth_pct":-6.5,"growth_wording":"Decline"},{"role_name":"Training and Development Specialists","group_name":"Business and Financial Operations","workers":34460,"median_pay":78490,"bls_ai_exposure":"Very high","growth_pct":10.8,"growth_wording":"Much faster than average"},{"role_name":"Lawyers","group_name":"Legal","workers":34410,"median_pay":203390,"bls_ai_exposure":"Very high","growth_pct":4.7,"growth_wording":"Faster than average"},{"role_name":"Brokerage Clerks","group_name":"Office and Administrative Support","workers":31290,"median_pay":66750,"bls_ai_exposure":"Very high","growth_pct":-7.6,"growth_wording":"Decline"},{"role_name":"Information Security Analysts","group_name":"Computer and Mathematical","workers":29580,"median_pay":130630,"bls_ai_exposure":"Very high","growth_pct":21.0,"growth_wording":"Much faster than average"},{"role_name":"Compensation, Benefits, and Job Analysis Specialists","group_name":"Business and Financial Operations","workers":28680,"median_pay":75750,"bls_ai_exposure":"Very high","growth_pct":6.0,"growth_wording":"Faster than average"},{"role_name":"Other computer occupations","group_name":"Computer and Mathematical","workers":27020,"median_pay":131760,"bls_ai_exposure":"Very high","growth_pct":5.1,"growth_wording":"Faster than average"},{"role_name":"Network and Computer Systems Administrators","group_name":"Computer and Mathematical","workers":26540,"median_pay":101110,"bls_ai_exposure":"Very high","growth_pct":-4.1,"growth_wording":"Decline"},{"role_name":"Operations Research Analysts","group_name":"Computer and Mathematical","workers":26270,"median_pay":80870,"bls_ai_exposure":"Very high","growth_pct":11.9,"growth_wording":"Much faster than average"},{"role_name":"Administrative Services Managers","group_name":"Management","workers":23490,"median_pay":131650,"bls_ai_exposure":"Moderate","growth_pct":5.2,"growth_wording":"Faster than average"},{"role_name":"Other financial clerks","group_name":"Office and Administrative Support","workers":23050,"median_pay":56020,"bls_ai_exposure":"Very high","growth_pct":0.0,"growth_wording":"Little or no change"},{"role_name":"Software Quality Assurance Analysts and Testers","group_name":"Computer and Mathematical","workers":22240,"median_pay":104260,"bls_ai_exposure":"Very high","growth_pct":5.7,"growth_wording":"Faster than average"},{"role_name":"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel","group_name":"Sales and Related","workers":21220,"median_pay":75770,"bls_ai_exposure":"Very high","growth_pct":2.7,"growth_wording":"As fast as average"},{"role_name":"Receptionists and Information Clerks","group_name":"Office and Administrative Support","workers":21200,"median_pay":39640,"bls_ai_exposure":"Very high","growth_pct":-1.7,"growth_wording":"Decline"},{"role_name":"Actuaries","group_name":"Computer and Mathematical","workers":19870,"median_pay":131450,"bls_ai_exposure":"Very high","growth_pct":9.2,"growth_wording":"Much faster than average"},{"role_name":"Computer Network Architects","group_name":"Computer and Mathematical","workers":18840,"median_pay":139230,"bls_ai_exposure":"Very high","growth_pct":7.7,"growth_wording":"Much faster than average"},{"role_name":"Chief Executives","group_name":"Management","workers":17270,"median_pay":316050,"bls_ai_exposure":"Very high","growth_pct":3.2,"growth_wording":"As fast as average"},{"role_name":"Billing and Posting Clerks","group_name":"Office and Administrative Support","workers":17060,"median_pay":49290,"bls_ai_exposure":"Very high","growth_pct":-0.1,"growth_wording":"Little or no change"},{"role_name":"Human Resources Managers","group_name":"Management","workers":16260,"median_pay":170510,"bls_ai_exposure":"High","growth_pct":5.5,"growth_wording":"Faster than average"},{"role_name":"Title Examiners, Abstractors, and Searchers","group_name":"Legal","workers":15970,"median_pay":62110,"bls_ai_exposure":"High","growth_pct":2.1,"growth_wording":"Slower than average"},{"role_name":"Other sales and related workers","group_name":"Sales and Related","workers":15660,"median_pay":42270,"bls_ai_exposure":"Very high","growth_pct":1.1,"growth_wording":"Slower than average"},{"role_name":"Retail Salespersons","group_name":"Sales and Related","workers":14730,"median_pay":37250,"bls_ai_exposure":"Very high","growth_pct":-0.3,"growth_wording":"Little or no change"},{"role_name":"Other office and administrative support workers","group_name":"Office and Administrative Support","workers":14000,"median_pay":57160,"bls_ai_exposure":"Very high","growth_pct":-7.3,"growth_wording":"Decline"},{"role_name":"Public Relations Specialists","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":13630,"median_pay":94140,"bls_ai_exposure":"Very high","growth_pct":1.8,"growth_wording":"Slower than average"},{"role_name":"Medical and Health Services Managers","group_name":"Management","workers":13520,"median_pay":162230,"bls_ai_exposure":"High","growth_pct":24.2,"growth_wording":"Much faster than average"},{"role_name":"Insurance Appraisers, Auto Damage","group_name":"Business and Financial Operations","workers":11060,"median_pay":78380,"bls_ai_exposure":"High","growth_pct":-8.7,"growth_wording":"Decline"},{"role_name":"Paralegals and Legal Assistants","group_name":"Legal","workers":11030,"median_pay":80120,"bls_ai_exposure":"High","growth_pct":-0.3,"growth_wording":"Little or no change"},{"role_name":"Buyers and Purchasing Agents","group_name":"Business and Financial Operations","workers":9400,"median_pay":98000,"bls_ai_exposure":"Very high","growth_pct":6.0,"growth_wording":"Faster than average"},{"role_name":"Database Architects","group_name":"Computer and Mathematical","workers":9370,"median_pay":146470,"bls_ai_exposure":"Very high","growth_pct":9.4,"growth_wording":"Much faster than average"},{"role_name":"Maintenance and Repair Workers, General","group_name":"Installation, Maintenance, and Repair","workers":9150,"median_pay":53970,"bls_ai_exposure":"Low","growth_pct":4.2,"growth_wording":"As fast as average"},{"role_name":"Data Entry Keyers","group_name":"Office and Administrative Support","workers":8110,"median_pay":42940,"bls_ai_exposure":"Very high","growth_pct":-25.5,"growth_wording":"Decline"},{"role_name":"Computer Network Support Specialists","group_name":"Computer and Mathematical","workers":8060,"median_pay":82640,"bls_ai_exposure":"Very high","growth_pct":1.2,"growth_wording":"Slower than average"},{"role_name":"Database Administrators","group_name":"Computer and Mathematical","workers":8060,"median_pay":123280,"bls_ai_exposure":"Very high","growth_pct":-0.1,"growth_wording":"Little or no change"},{"role_name":"Web and Digital Interface Designers","group_name":"Computer and Mathematical","workers":7480,"median_pay":133260,"bls_ai_exposure":"Very high","growth_pct":6.0,"growth_wording":"Faster than average"},{"role_name":"Pharmacists","group_name":"Healthcare Practitioners and Technical","workers":7190,"median_pay":136570,"bls_ai_exposure":"High","growth_pct":5.2,"growth_wording":"Faster than average"},{"role_name":"Pharmacy Technicians","group_name":"Healthcare Practitioners and Technical","workers":6530,"median_pay":47250,"bls_ai_exposure":"High","growth_pct":6.4,"growth_wording":"Faster than average"},{"role_name":"Medical Records Specialists","group_name":"Healthcare Practitioners and Technical","workers":6180,"median_pay":62040,"bls_ai_exposure":"Very high","growth_pct":7.8,"growth_wording":"Much faster than average"},{"role_name":"Property Appraisers and Assessors","group_name":"Business and Financial Operations","workers":6160,"median_pay":83630,"bls_ai_exposure":"Very high","growth_pct":3.5,"growth_wording":"As fast as average"},{"role_name":"Healthcare Social Workers","group_name":"Community and Social Service","workers":6070,"median_pay":77370,"bls_ai_exposure":"High","growth_pct":8.5,"growth_wording":"Much faster than average"},{"role_name":"Medical Secretaries and Administrative Assistants","group_name":"Office and Administrative Support","workers":6070,"median_pay":46870,"bls_ai_exposure":"Very high","growth_pct":4.8,"growth_wording":"Faster than average"},{"role_name":"File Clerks","group_name":"Office and Administrative Support","workers":5890,"median_pay":43690,"bls_ai_exposure":"Very high","growth_pct":-15.8,"growth_wording":"Decline"},{"role_name":"Telemarketers","group_name":"Sales and Related","workers":5430,"median_pay":37630,"bls_ai_exposure":"Very high","growth_pct":-21.4,"growth_wording":"Decline"},{"role_name":"Janitors and Cleaners, Except Maids and Housekeeping Cleaners","group_name":"Building and Grounds Cleaning and Maintenance","workers":5310,"median_pay":37870,"bls_ai_exposure":"Low","growth_pct":2.2,"growth_wording":"Slower than average"},{"role_name":"Mail Clerks and Mail Machine Operators, Except Postal Service","group_name":"Office and Administrative Support","workers":5290,"median_pay":42500,"bls_ai_exposure":"Moderate","growth_pct":-7.2,"growth_wording":"Decline"},{"role_name":"Computer Programmers","group_name":"Computer and Mathematical","workers":5010,"median_pay":107620,"bls_ai_exposure":"Very high","growth_pct":-7.3,"growth_wording":"Decline"},{"role_name":"Public Relations Managers","group_name":"Management","workers":4810,"median_pay":169380,"bls_ai_exposure":"Very high","growth_pct":5.7,"growth_wording":"Faster than average"},{"role_name":"Social and Human Service Assistants","group_name":"Community and Social Service","workers":4750,"median_pay":59020,"bls_ai_exposure":"High","growth_pct":7.4,"growth_wording":"Much faster than average"},{"role_name":"First-Line Supervisors of Retail Sales Workers","group_name":"Sales and Related","workers":4640,"median_pay":46580,"bls_ai_exposure":"High","growth_pct":-3.7,"growth_wording":"Decline"},{"role_name":"Payroll and Timekeeping Clerks","group_name":"Office and Administrative Support","workers":4640,"median_pay":61120,"bls_ai_exposure":"Very high","growth_pct":-15.9,"growth_wording":"Decline"},{"role_name":"Training and Development Managers","group_name":"Management","workers":4540,"median_pay":133600,"bls_ai_exposure":"Very high","growth_pct":6.4,"growth_wording":"Faster than average"},{"role_name":"Human Resources Assistants, Except Payroll and Timekeeping","group_name":"Office and Administrative Support","workers":4490,"median_pay":48890,"bls_ai_exposure":"Very high","growth_pct":-6.2,"growth_wording":"Decline"},{"role_name":"Compensation and Benefits Managers","group_name":"Management","workers":4270,"median_pay":161170,"bls_ai_exposure":"High","growth_pct":1.1,"growth_wording":"Slower than average"},{"role_name":"Production, Planning, and Expediting Clerks","group_name":"Office and Administrative Support","workers":4110,"median_pay":56470,"bls_ai_exposure":"Very high","growth_pct":-1.3,"growth_wording":"Decline"},{"role_name":"Private Detectives and Investigators","group_name":"Protective Service","workers":4080,"median_pay":72740,"bls_ai_exposure":"High","growth_pct":5.5,"growth_wording":"Faster than average"},{"role_name":"Security Guards","group_name":"Protective Service","workers":4030,"median_pay":57380,"bls_ai_exposure":"Moderate","growth_pct":0.9,"growth_wording":"Slower than average"},{"role_name":"Facilities Managers","group_name":"Management","workers":3970,"median_pay":116060,"bls_ai_exposure":"High","growth_pct":4.6,"growth_wording":"Faster than average"},{"role_name":"Graphic Designers","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":3820,"median_pay":77600,"bls_ai_exposure":"Very high","growth_pct":-1.7,"growth_wording":"Decline"},{"role_name":"Credit Counselors","group_name":"Business and Financial Operations","workers":3660,"median_pay":51680,"bls_ai_exposure":"Very high","growth_pct":3.3,"growth_wording":"As fast as average"},{"role_name":"Meeting, Convention, and Event Planners","group_name":"Business and Financial Operations","workers":3330,"median_pay":92580,"bls_ai_exposure":"High","growth_pct":5.8,"growth_wording":"Faster than average"},{"role_name":"Credit Authorizers, Checkers, and Clerks","group_name":"Office and Administrative Support","workers":3290,"median_pay":51260,"bls_ai_exposure":"Very high","growth_pct":-7.4,"growth_wording":"Decline"},{"role_name":"Web Developers","group_name":"Computer and Mathematical","workers":3200,"median_pay":118290,"bls_ai_exposure":"Very high","growth_pct":3.8,"growth_wording":"As fast as average"},{"role_name":"Property, Real Estate, and Community Association Managers","group_name":"Management","workers":3170,"median_pay":132210,"bls_ai_exposure":"High","growth_pct":3.7,"growth_wording":"As fast as average"},{"role_name":"Cashiers","group_name":"Sales and Related","workers":3050,"median_pay":36220,"bls_ai_exposure":"High","growth_pct":-6.5,"growth_wording":"Decline"},{"role_name":"Health Education Specialists","group_name":"Community and Social Service","workers":3020,"median_pay":57220,"bls_ai_exposure":"Very high","growth_pct":5.6,"growth_wording":"Faster than average"},{"role_name":"Other information and record clerks","group_name":"Office and Administrative Support","workers":2490,"median_pay":51380,"bls_ai_exposure":"Very high","growth_pct":0.8,"growth_wording":"Slower than average"},{"role_name":"Office Machine Operators, Except Computer","group_name":"Office and Administrative Support","workers":2290,"median_pay":45140,"bls_ai_exposure":"High","growth_pct":-14.9,"growth_wording":"Decline"},{"role_name":"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products","group_name":"Sales and Related","workers":2260,"median_pay":59690,"bls_ai_exposure":"Very high","growth_pct":-0.9,"growth_wording":"Decline"},{"role_name":"Travel Agents","group_name":"Sales and Related","workers":2130,"median_pay":50210,"bls_ai_exposure":"Very high","growth_pct":0.2,"growth_wording":"Little or no change"},{"role_name":"Real Estate Brokers","group_name":"Sales and Related","workers":2110,"median_pay":98070,"bls_ai_exposure":"Very high","growth_pct":0.8,"growth_wording":"Slower than average"},{"role_name":"Couriers and Messengers","group_name":"Office and Administrative Support","workers":2030,"median_pay":36460,"bls_ai_exposure":"Moderate","growth_pct":8.0,"growth_wording":"Much faster than average"},{"role_name":"Nurse Practitioners","group_name":"Healthcare Practitioners and Technical","workers":2020,"median_pay":133340,"bls_ai_exposure":"High","growth_pct":41.0,"growth_wording":"Much faster than average"},{"role_name":"Labor Relations Specialists","group_name":"Business and Financial Operations","workers":1980,"median_pay":91460,"bls_ai_exposure":"High","growth_pct":2.1,"growth_wording":"Slower than average"},{"role_name":"Purchasing Managers","group_name":"Management","workers":1920,"median_pay":171870,"bls_ai_exposure":"Very high","growth_pct":4.0,"growth_wording":"As fast as average"},{"role_name":"Community Health Workers","group_name":"Community and Social Service","workers":1920,"median_pay":60250,"bls_ai_exposure":"High","growth_pct":12.7,"growth_wording":"Much faster than average"},{"role_name":"Legal Secretaries and Administrative Assistants","group_name":"Office and Administrative Support","workers":1880,"median_pay":63050,"bls_ai_exposure":"Very high","growth_pct":-5.2,"growth_wording":"Decline"},{"role_name":"Technical Writers","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":1760,"median_pay":84000,"bls_ai_exposure":"Very high","growth_pct":0.8,"growth_wording":"Slower than average"},{"role_name":"Interviewers, Except Eligibility and Loan","group_name":"Office and Administrative Support","workers":1730,"median_pay":49390,"bls_ai_exposure":"Very high","growth_pct":-10.4,"growth_wording":"Decline"},{"role_name":"Real Estate Sales Agents","group_name":"Sales and Related","workers":1710,"median_pay":52830,"bls_ai_exposure":"Very high","growth_pct":1.7,"growth_wording":"Slower than average"},{"role_name":"Economists","group_name":"Life, Physical, and Social Science","workers":1630,"median_pay":173990,"bls_ai_exposure":"Very high","growth_pct":4.7,"growth_wording":"Faster than average"},{"role_name":"Editors","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":1520,"median_pay":54260,"bls_ai_exposure":"Very high","growth_pct":-1.1,"growth_wording":"Decline"},{"role_name":"Occupational Health and Safety Specialists","group_name":"Life, Physical, and Social Science","workers":1490,"median_pay":111300,"bls_ai_exposure":"High","growth_pct":18.5,"growth_wording":"Much faster than average"},{"role_name":"Substance Abuse, Behavioral Disorder, and Mental Health Counselors","group_name":"Community and Social Service","workers":1470,"median_pay":80880,"bls_ai_exposure":"High","growth_pct":18.4,"growth_wording":"Much faster than average"},{"role_name":"Shipping, Receiving, and Inventory Clerks","group_name":"Office and Administrative Support","workers":1390,"median_pay":45060,"bls_ai_exposure":"High","growth_pct":-7.6,"growth_wording":"Decline"},{"role_name":"Aircraft Mechanics and Service Technicians","group_name":"Installation, Maintenance, and Repair","workers":1380,"median_pay":null,"bls_ai_exposure":"Low","growth_pct":5.4,"growth_wording":"Faster than average"},{"role_name":"First-Line Supervisors of Mechanics, Installers, and Repairers","group_name":"Installation, Maintenance, and Repair","workers":1360,"median_pay":80050,"bls_ai_exposure":"High","growth_pct":4.1,"growth_wording":"As fast as average"},{"role_name":"Licensed Practical and Licensed Vocational Nurses","group_name":"Healthcare Practitioners and Technical","workers":1320,"median_pay":72720,"bls_ai_exposure":"Low","growth_pct":3.0,"growth_wording":"As fast as average"},{"role_name":"Statisticians","group_name":"Computer and Mathematical","workers":1310,"median_pay":102620,"bls_ai_exposure":"Very high","growth_pct":11.0,"growth_wording":"Much faster than average"},{"role_name":"Writers and Authors","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":1190,"median_pay":95260,"bls_ai_exposure":"Very high","growth_pct":-0.3,"growth_wording":"Little or no change"},{"role_name":"Other health technologists and technicians","group_name":"Healthcare Practitioners and Technical","workers":1180,"median_pay":59130,"bls_ai_exposure":"High","growth_pct":5.9,"growth_wording":"Faster than average"},{"role_name":"Other legal support workers","group_name":"Legal","workers":1160,"median_pay":68060,"bls_ai_exposure":"Very high","growth_pct":-0.3,"growth_wording":"Little or no change"},{"role_name":"Budget Analysts","group_name":"Business and Financial Operations","workers":1100,"median_pay":94220,"bls_ai_exposure":"Very high","growth_pct":1.9,"growth_wording":"Slower than average"},{"role_name":"Laborers and Freight, Stock, and Material Movers, Hand","group_name":"Transportation and Material Moving","workers":1100,"median_pay":38740,"bls_ai_exposure":"Low","growth_pct":1.8,"growth_wording":"Slower than average"},{"role_name":"Other healthcare practitioners and technical workers","group_name":"Healthcare Practitioners and Technical","workers":1020,"median_pay":74670,"bls_ai_exposure":"Moderate","growth_pct":5.1,"growth_wording":"Faster than average"},{"role_name":"Home Health and Personal Care Aides","group_name":"Healthcare Support","workers":970,"median_pay":37440,"bls_ai_exposure":"Moderate","growth_pct":18.1,"growth_wording":"Much faster than average"},{"role_name":"Landscaping and Groundskeeping Workers","group_name":"Building and Grounds Cleaning and Maintenance","workers":950,"median_pay":34680,"bls_ai_exposure":"Low","growth_pct":4.7,"growth_wording":"Faster than average"},{"role_name":"Health Information Technologists and Medical Registrars","group_name":"Healthcare Practitioners and Technical","workers":890,"median_pay":93670,"bls_ai_exposure":"Very high","growth_pct":15.9,"growth_wording":"Much faster than average"},{"role_name":"Logisticians","group_name":"Business and Financial Operations","workers":840,"median_pay":100450,"bls_ai_exposure":"Very high","growth_pct":17.6,"growth_wording":"Much faster than average"},{"role_name":"Correspondence Clerks","group_name":"Office and Administrative Support","workers":820,"median_pay":48780,"bls_ai_exposure":"Very high","growth_pct":-5.6,"growth_wording":"Decline"},{"role_name":"Other life, physical, and social science technicians","group_name":"Life, Physical, and Social Science","workers":800,"median_pay":64310,"bls_ai_exposure":"Very high","growth_pct":4.4,"growth_wording":"As fast as average"},{"role_name":"Architectural and Engineering Managers","group_name":"Management","workers":760,"median_pay":182680,"bls_ai_exposure":"High","growth_pct":5.5,"growth_wording":"Faster than average"},{"role_name":"Fundraisers","group_name":"Business and Financial Operations","workers":760,"median_pay":93320,"bls_ai_exposure":"High","growth_pct":5.5,"growth_wording":"Faster than average"},{"role_name":"Statistical Assistants","group_name":"Office and Administrative Support","workers":670,"median_pay":64560,"bls_ai_exposure":"Very high","growth_pct":-1.8,"growth_wording":"Decline"},{"role_name":"Switchboard Operators, Including Answering Service","group_name":"Office and Administrative Support","workers":660,"median_pay":40150,"bls_ai_exposure":"Very high","growth_pct":-26.0,"growth_wording":"Decline"},{"role_name":"Commercial Pilots","group_name":"Transportation and Material Moving","workers":660,"median_pay":228310,"bls_ai_exposure":"Moderate","growth_pct":5.2,"growth_wording":"Faster than average"},{"role_name":"Industrial Engineers","group_name":"Architecture and Engineering","workers":640,"median_pay":121860,"bls_ai_exposure":"Very high","growth_pct":12.4,"growth_wording":"Much faster than average"},{"role_name":"Cost Estimators","group_name":"Business and Financial Operations","workers":630,"median_pay":86220,"bls_ai_exposure":"High","growth_pct":-3.1,"growth_wording":"Decline"},{"role_name":"Construction Managers","group_name":"Management","workers":600,"median_pay":138500,"bls_ai_exposure":"High","growth_pct":9.1,"growth_wording":"Much faster than average"},{"role_name":"Social and Community Service Managers","group_name":"Management","workers":600,"median_pay":103720,"bls_ai_exposure":"Very high","growth_pct":7.2,"growth_wording":"Much faster than average"},{"role_name":"Civil Engineers","group_name":"Architecture and Engineering","workers":600,"median_pay":109740,"bls_ai_exposure":"High","growth_pct":6.4,"growth_wording":"Faster than average"},{"role_name":"Other engineers","group_name":"Architecture and Engineering","workers":570,"median_pay":136370,"bls_ai_exposure":"Very high","growth_pct":3.7,"growth_wording":"As fast as average"},{"role_name":"Tax Preparers","group_name":"Business and Financial Operations","workers":550,"median_pay":74660,"bls_ai_exposure":"Very high","growth_pct":4.7,"growth_wording":"Faster than average"},{"role_name":"Mental Health and Substance Abuse Social Workers","group_name":"Community and Social Service","workers":550,"median_pay":94250,"bls_ai_exposure":"Moderate","growth_pct":10.3,"growth_wording":"Much faster than average"},{"role_name":"Art Directors","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":550,"median_pay":140600,"bls_ai_exposure":"Very high","growth_pct":4.2,"growth_wording":"As fast as average"},{"role_name":"Other physicians","group_name":"Healthcare Practitioners and Technical","workers":550,"median_pay":232200,"bls_ai_exposure":"High","growth_pct":3.4,"growth_wording":"As fast as average"},{"role_name":"First-Line Supervisors of Security Workers","group_name":"Protective Service","workers":550,"median_pay":97400,"bls_ai_exposure":"Moderate","growth_pct":3.7,"growth_wording":"As fast as average"},{"role_name":"Medical Assistants","group_name":"Healthcare Support","workers":530,"median_pay":48090,"bls_ai_exposure":"Moderate","growth_pct":12.9,"growth_wording":"Much faster than average"},{"role_name":"Rehabilitation Counselors","group_name":"Community and Social Service","workers":520,"median_pay":95720,"bls_ai_exposure":"High","growth_pct":2.2,"growth_wording":"Slower than average"},{"role_name":"Procurement Clerks","group_name":"Office and Administrative Support","workers":520,"median_pay":51930,"bls_ai_exposure":"Very high","growth_pct":-8.1,"growth_wording":"Decline"},{"role_name":"Advertising and Promotions Managers","group_name":"Management","workers":500,"median_pay":126980,"bls_ai_exposure":"Very high","growth_pct":-3.7,"growth_wording":"Decline"},{"role_name":"Printing Press Operators","group_name":"Production","workers":480,"median_pay":50170,"bls_ai_exposure":"Moderate","growth_pct":-8.7,"growth_wording":"Decline"},{"role_name":"Fire Inspectors and Investigators","group_name":"Protective Service","workers":450,"median_pay":79260,"bls_ai_exposure":"Moderate","growth_pct":4.2,"growth_wording":"As fast as average"},{"role_name":"Automotive Service Technicians and Mechanics","group_name":"Installation, Maintenance, and Repair","workers":450,"median_pay":56850,"bls_ai_exposure":"Moderate","growth_pct":5.0,"growth_wording":"Faster than average"},{"role_name":"Pharmacy Aides","group_name":"Healthcare Support","workers":440,"median_pay":44060,"bls_ai_exposure":"Moderate","growth_pct":-0.7,"growth_wording":"Decline"},{"role_name":"Word Processors and Typists","group_name":"Office and Administrative Support","workers":440,"median_pay":48540,"bls_ai_exposure":"Very high","growth_pct":-34.4,"growth_wording":"Decline"},{"role_name":"Computer, Automated Teller, and Office Machine Repairers","group_name":"Installation, Maintenance, and Repair","workers":440,"median_pay":55490,"bls_ai_exposure":"High","growth_pct":-3.0,"growth_wording":"Decline"},{"role_name":"Eligibility Interviewers, Government Programs","group_name":"Office and Administrative Support","workers":410,"median_pay":51780,"bls_ai_exposure":"Very high","growth_pct":1.6,"growth_wording":"Slower than average"},{"role_name":"Other community and social service specialists","group_name":"Community and Social Service","workers":400,"median_pay":64960,"bls_ai_exposure":"High","growth_pct":5.5,"growth_wording":"Faster than average"},{"role_name":"Other healthcare support workers","group_name":"Healthcare Support","workers":400,"median_pay":57400,"bls_ai_exposure":"Moderate","growth_pct":4.8,"growth_wording":"Faster than average"},{"role_name":"Construction and Building Inspectors","group_name":"Construction and Extraction","workers":390,"median_pay":68950,"bls_ai_exposure":"High","growth_pct":0.0,"growth_wording":"Little or no change"},{"role_name":"Natural Sciences Managers","group_name":"Management","workers":370,"median_pay":170880,"bls_ai_exposure":"High","growth_pct":8.2,"growth_wording":"Much faster than average"},{"role_name":"Order Clerks","group_name":"Office and Administrative Support","workers":350,"median_pay":44510,"bls_ai_exposure":"Very high","growth_pct":-17.5,"growth_wording":"Decline"},{"role_name":"Instructional Coordinators","group_name":"Educational Instruction and Library","workers":340,"median_pay":93630,"bls_ai_exposure":"Very high","growth_pct":1.6,"growth_wording":"Slower than average"},{"role_name":"Other protective service workers","group_name":"Protective Service","workers":340,"median_pay":64910,"bls_ai_exposure":"Moderate","growth_pct":3.0,"growth_wording":"As fast as average"},{"role_name":"Sales Engineers","group_name":"Sales and Related","workers":330,"median_pay":130830,"bls_ai_exposure":"Very high","growth_pct":2.8,"growth_wording":"As fast as average"},{"role_name":"Heating, Air Conditioning, and Refrigeration Mechanics and Installers","group_name":"Installation, Maintenance, and Repair","workers":310,"median_pay":61190,"bls_ai_exposure":"Moderate","growth_pct":10.9,"growth_wording":"Much faster than average"},{"role_name":"Stockers and Order Fillers","group_name":"Transportation and Material Moving","workers":300,"median_pay":37070,"bls_ai_exposure":"Moderate","growth_pct":8.9,"growth_wording":"Much faster than average"},{"role_name":"Computer Hardware Engineers","group_name":"Architecture and Engineering","workers":290,"median_pay":167190,"bls_ai_exposure":"Very high","growth_pct":9.1,"growth_wording":"Much faster than average"},{"role_name":"Producers and Directors","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":280,"median_pay":100060,"bls_ai_exposure":"High","growth_pct":4.0,"growth_wording":"As fast as average"},{"role_name":"Dispatchers, Except Police, Fire, and Ambulance","group_name":"Office and Administrative Support","workers":280,"median_pay":43490,"bls_ai_exposure":"Very high","growth_pct":-0.7,"growth_wording":"Decline"},{"role_name":"First-Line Supervisors of Production and Operating Workers","group_name":"Production","workers":280,"median_pay":88610,"bls_ai_exposure":"High","growth_pct":1.8,"growth_wording":"Slower than average"},{"role_name":"Transportation, Storage, and Distribution Managers","group_name":"Management","workers":270,"median_pay":155830,"bls_ai_exposure":"Very high","growth_pct":6.1,"growth_wording":"Faster than average"},{"role_name":"Interpreters and Translators","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":250,"median_pay":62080,"bls_ai_exposure":"Very high","growth_pct":2.0,"growth_wording":"Slower than average"},{"role_name":"Audio and Video Technicians","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":250,"median_pay":76600,"bls_ai_exposure":"High","growth_pct":3.9,"growth_wording":"As fast as average"},{"role_name":"Arbitrators, Mediators, and Conciliators","group_name":"Legal","workers":240,"median_pay":48450,"bls_ai_exposure":"Very high","growth_pct":4.7,"growth_wording":"Faster than average"},{"role_name":"Inspectors, Testers, Sorters, Samplers, and Weighers","group_name":"Production","workers":240,"median_pay":49940,"bls_ai_exposure":"Moderate","growth_pct":2.5,"growth_wording":"As fast as average"},{"role_name":"Other counselors","group_name":"Community and Social Service","workers":220,"median_pay":88130,"bls_ai_exposure":"High","growth_pct":5.9,"growth_wording":"Faster than average"},{"role_name":"Other first-line supervisors of protective service workers","group_name":"Protective Service","workers":220,"median_pay":85540,"bls_ai_exposure":"High","growth_pct":1.9,"growth_wording":"Slower than average"},{"role_name":"Advertising Sales Agents","group_name":"Sales and Related","workers":200,"median_pay":96240,"bls_ai_exposure":"Very high","growth_pct":-7.2,"growth_wording":"Decline"},{"role_name":"Jewelers and Precious Stone and Metal Workers","group_name":"Production","workers":200,"median_pay":45100,"bls_ai_exposure":"Moderate","growth_pct":-3.2,"growth_wording":"Decline"},{"role_name":"Fundraising Managers","group_name":"Management","workers":190,"median_pay":180800,"bls_ai_exposure":"High","growth_pct":5.4,"growth_wording":"Faster than average"},{"role_name":"Other engineering technologists and technicians, except drafters","group_name":"Architecture and Engineering","workers":190,"median_pay":81550,"bls_ai_exposure":"High","growth_pct":2.8,"growth_wording":"As fast as average"},{"role_name":"Clinical and Counseling Psychologists","group_name":"Life, Physical, and Social Science","workers":190,"median_pay":72220,"bls_ai_exposure":"High","growth_pct":11.7,"growth_wording":"Much faster than average"},{"role_name":"Fast Food and Counter Workers","group_name":"Food Preparation and Serving Related","workers":190,"median_pay":21330,"bls_ai_exposure":"Moderate","growth_pct":5.8,"growth_wording":"Faster than average"},{"role_name":"Industrial Production Managers","group_name":"Management","workers":160,"median_pay":127960,"bls_ai_exposure":"High","growth_pct":2.6,"growth_wording":"As fast as average"},{"role_name":"Computer and Information Research Scientists","group_name":"Computer and Mathematical","workers":160,"median_pay":166880,"bls_ai_exposure":"Very high","growth_pct":21.8,"growth_wording":"Much faster than average"},{"role_name":"Farmworkers, Farm, Ranch, and Aquacultural Animals","group_name":"Farming, Fishing, and Forestry","workers":160,"median_pay":36110,"bls_ai_exposure":"Moderate","growth_pct":-3.2,"growth_wording":"Decline"},{"role_name":"Other motor vehicle operators","group_name":"Transportation and Material Moving","workers":160,"median_pay":48820,"bls_ai_exposure":"Moderate","growth_pct":2.8,"growth_wording":"As fast as average"},{"role_name":"Social Science Research Assistants","group_name":"Life, Physical, and Social Science","workers":150,"median_pay":64650,"bls_ai_exposure":"Very high","growth_pct":5.0,"growth_wording":"Faster than average"},{"role_name":"Other social workers","group_name":"Community and Social Service","workers":150,"median_pay":70840,"bls_ai_exposure":"High","growth_pct":2.3,"growth_wording":"Slower than average"},{"role_name":"Dietitians and Nutritionists","group_name":"Healthcare Practitioners and Technical","workers":150,"median_pay":80480,"bls_ai_exposure":"Very high","growth_pct":7.7,"growth_wording":"Much faster than average"},{"role_name":"Other therapists","group_name":"Healthcare Practitioners and Technical","workers":150,"median_pay":143420,"bls_ai_exposure":"High","growth_pct":12.6,"growth_wording":"Much faster than average"},{"role_name":"Surveying and Mapping Technicians","group_name":"Architecture and Engineering","workers":140,"median_pay":48510,"bls_ai_exposure":"High","growth_pct":5.8,"growth_wording":"Faster than average"},{"role_name":"Dentists, General","group_name":"Healthcare Practitioners and Technical","workers":140,"median_pay":179740,"bls_ai_exposure":"Moderate","growth_pct":5.7,"growth_wording":"Faster than average"},{"role_name":"First-Line Supervisors of Transportation and Material Moving Workers, Except Aircraft Cargo Handling Supervisors","group_name":"Transportation and Material Moving","workers":130,"median_pay":66560,"bls_ai_exposure":"High","growth_pct":3.0,"growth_wording":"As fast as average"},{"role_name":"Industrial Truck and Tractor Operators","group_name":"Transportation and Material Moving","workers":130,"median_pay":48270,"bls_ai_exposure":"Low","growth_pct":1.5,"growth_wording":"Slower than average"},{"role_name":"Chefs and Head Cooks","group_name":"Food Preparation and Serving Related","workers":120,"median_pay":128700,"bls_ai_exposure":"Moderate","growth_pct":6.6,"growth_wording":"Much faster than average"},{"role_name":"Food Preparation Workers","group_name":"Food Preparation and Serving Related","workers":120,"median_pay":32150,"bls_ai_exposure":"Low","growth_pct":-3.0,"growth_wording":"Decline"},{"role_name":"Desktop Publishers","group_name":"Office and Administrative Support","workers":120,"median_pay":69080,"bls_ai_exposure":"Very high","growth_pct":-14.5,"growth_wording":"Decline"},{"role_name":"Environmental Scientists and Specialists, Including Health","group_name":"Life, Physical, and Social Science","workers":110,"median_pay":134100,"bls_ai_exposure":"Very high","growth_pct":6.1,"growth_wording":"Faster than average"},{"role_name":"Dining Room and Cafeteria Attendants and Bartender Helpers","group_name":"Food Preparation and Serving Related","workers":110,"median_pay":38680,"bls_ai_exposure":"Low","growth_pct":5.3,"growth_wording":"Faster than average"},{"role_name":"Heavy and Tractor-Trailer Truck Drivers","group_name":"Transportation and Material Moving","workers":110,"median_pay":52950,"bls_ai_exposure":"Moderate","growth_pct":3.8,"growth_wording":"As fast as average"},{"role_name":"Mechanical Engineers","group_name":"Architecture and Engineering","workers":100,"median_pay":128760,"bls_ai_exposure":"Very high","growth_pct":11.2,"growth_wording":"Much faster than average"},{"role_name":"Camera Operators, Television, Video, and Film","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":100,"median_pay":80340,"bls_ai_exposure":"High","growth_pct":1.3,"growth_wording":"Slower than average"},{"role_name":"Operating Engineers and Other Construction Equipment Operators","group_name":"Construction and Extraction","workers":100,"median_pay":107190,"bls_ai_exposure":"Low","growth_pct":4.6,"growth_wording":"Faster than average"},{"role_name":"Electricians","group_name":"Construction and Extraction","workers":100,"median_pay":86150,"bls_ai_exposure":"Moderate","growth_pct":9.2,"growth_wording":"Much faster than average"},{"role_name":"Industrial Machinery Mechanics","group_name":"Installation, Maintenance, and Repair","workers":100,"median_pay":81560,"bls_ai_exposure":"Moderate","growth_pct":17.8,"growth_wording":"Much faster than average"},{"role_name":"Light Truck Drivers","group_name":"Transportation and Material Moving","workers":100,"median_pay":39520,"bls_ai_exposure":"Moderate","growth_pct":6.3,"growth_wording":"Faster than average"},{"role_name":"Other personal service managers","group_name":"Management","workers":90,"median_pay":null,"bls_ai_exposure":"High","growth_pct":6.2,"growth_wording":"Faster than average"},{"role_name":"Educational, Guidance, and Career Counselors and Advisors","group_name":"Community and Social Service","workers":90,"median_pay":62640,"bls_ai_exposure":"Very high","growth_pct":2.9,"growth_wording":"As fast as average"},{"role_name":"Film and Video Editors","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":90,"median_pay":79990,"bls_ai_exposure":"High","growth_pct":3.7,"growth_wording":"As fast as average"},{"role_name":"Other healthcare diagnosing or treating practitioners","group_name":"Healthcare Practitioners and Technical","workers":90,"median_pay":134080,"bls_ai_exposure":"High","growth_pct":5.5,"growth_wording":"Faster than average"},{"role_name":"Architects, Except Landscape and Naval","group_name":"Architecture and Engineering","workers":80,"median_pay":159890,"bls_ai_exposure":"High","growth_pct":4.3,"growth_wording":"As fast as average"},{"role_name":"Other media and communication workers","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":80,"median_pay":81420,"bls_ai_exposure":"Very high","growth_pct":3.9,"growth_wording":"As fast as average"},{"role_name":"First-Line Supervisors of Housekeeping and Janitorial Workers","group_name":"Building and Grounds Cleaning and Maintenance","workers":80,"median_pay":77300,"bls_ai_exposure":"High","growth_pct":3.2,"growth_wording":"As fast as average"},{"role_name":"First-Line Supervisors of Construction Trades and Extraction Workers","group_name":"Construction and Extraction","workers":80,"median_pay":59320,"bls_ai_exposure":"Moderate","growth_pct":5.0,"growth_wording":"Faster than average"},{"role_name":"Surveyors","group_name":"Architecture and Engineering","workers":70,"median_pay":86580,"bls_ai_exposure":"High","growth_pct":5.8,"growth_wording":"Faster than average"},{"role_name":"Occupational Health and Safety Technicians","group_name":"Life, Physical, and Social Science","workers":70,"median_pay":68090,"bls_ai_exposure":"Moderate","growth_pct":19.4,"growth_wording":"Much faster than average"},{"role_name":"Cooks, Institution and Cafeteria","group_name":"Food Preparation and Serving Related","workers":70,"median_pay":45780,"bls_ai_exposure":"Low","growth_pct":2.8,"growth_wording":"As fast as average"},{"role_name":"Other communications equipment operators","group_name":"Office and Administrative Support","workers":70,"median_pay":53590,"bls_ai_exposure":"Very high","growth_pct":1.0,"growth_wording":"Slower than average"},{"role_name":"Proofreaders and Copy Markers","group_name":"Office and Administrative Support","workers":70,"median_pay":47530,"bls_ai_exposure":"Very high","growth_pct":-0.9,"growth_wording":"Decline"},{"role_name":"First-Line Supervisors of Farming, Fishing, and Forestry Workers","group_name":"Farming, Fishing, and Forestry","workers":70,"median_pay":67810,"bls_ai_exposure":"Low","growth_pct":3.8,"growth_wording":"As fast as average"},{"role_name":"Petroleum Engineers","group_name":"Architecture and Engineering","workers":60,"median_pay":217210,"bls_ai_exposure":"High","growth_pct":2.0,"growth_wording":"Slower than average"},{"role_name":"Forensic Science Technicians","group_name":"Life, Physical, and Social Science","workers":60,"median_pay":null,"bls_ai_exposure":"High","growth_pct":13.3,"growth_wording":"Much faster than average"},{"role_name":"Physical Therapists","group_name":"Healthcare Practitioners and Technical","workers":60,"median_pay":104860,"bls_ai_exposure":"High","growth_pct":11.9,"growth_wording":"Much faster than average"},{"role_name":"Concierges","group_name":"Personal Care and Service","workers":60,"median_pay":60970,"bls_ai_exposure":"Very high","growth_pct":2.6,"growth_wording":"As fast as average"},{"role_name":"Telephone Operators","group_name":"Office and Administrative Support","workers":60,"median_pay":36450,"bls_ai_exposure":"High","growth_pct":-27.6,"growth_wording":"Decline"},{"role_name":"Farmworkers and Laborers, Crop, Nursery, and Greenhouse","group_name":"Farming, Fishing, and Forestry","workers":60,"median_pay":null,"bls_ai_exposure":"Low","growth_pct":-2.4,"growth_wording":"Decline"},{"role_name":"Carpenters","group_name":"Construction and Extraction","workers":60,"median_pay":54240,"bls_ai_exposure":"Low","growth_pct":3.9,"growth_wording":"As fast as average"},{"role_name":"Physician Assistants","group_name":"Healthcare Practitioners and Technical","workers":50,"median_pay":138040,"bls_ai_exposure":"Low","growth_pct":21.1,"growth_wording":"Much faster than average"},{"role_name":"Genetic Counselors","group_name":"Healthcare Practitioners and Technical","workers":50,"median_pay":109000,"bls_ai_exposure":"Very high","growth_pct":10.4,"growth_wording":"Much faster than average"},{"role_name":"Dental Assistants","group_name":"Healthcare Support","workers":50,"median_pay":71800,"bls_ai_exposure":"Low","growth_pct":7.4,"growth_wording":"Much faster than average"},{"role_name":"Prepress Technicians and Workers","group_name":"Production","workers":50,"median_pay":59080,"bls_ai_exposure":"High","growth_pct":-15.3,"growth_wording":"Decline"},{"role_name":"Commercial and Industrial Designers","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":40,"median_pay":108060,"bls_ai_exposure":"High","growth_pct":2.4,"growth_wording":"Slower than average"},{"role_name":"Interior Designers","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":40,"median_pay":109990,"bls_ai_exposure":"High","growth_pct":2.7,"growth_wording":"As fast as average"},{"role_name":"Occupational Therapists","group_name":"Healthcare Practitioners and Technical","workers":40,"median_pay":97030,"bls_ai_exposure":"High","growth_pct":14.8,"growth_wording":"Much faster than average"},{"role_name":"Dental Hygienists","group_name":"Healthcare Practitioners and Technical","workers":40,"median_pay":100180,"bls_ai_exposure":"Low","growth_pct":8.0,"growth_wording":"Much faster than average"},{"role_name":"Nursing Assistants","group_name":"Healthcare Support","workers":40,"median_pay":60710,"bls_ai_exposure":"Low","growth_pct":2.6,"growth_wording":"As fast as average"},{"role_name":"Psychiatric Aides","group_name":"Healthcare Support","workers":40,"median_pay":53040,"bls_ai_exposure":"Low","growth_pct":1.9,"growth_wording":"Slower than average"},{"role_name":"Medical Transcriptionists","group_name":"Healthcare Support","workers":40,"median_pay":44520,"bls_ai_exposure":"High","growth_pct":-4.4,"growth_wording":"Decline"},{"role_name":"Exercise Trainers and Group Fitness Instructors","group_name":"Personal Care and Service","workers":40,"median_pay":58800,"bls_ai_exposure":"Moderate","growth_pct":7.3,"growth_wording":"Much faster than average"},{"role_name":"Stationary Engineers and Boiler Operators","group_name":"Production","workers":40,"median_pay":123160,"bls_ai_exposure":"Moderate","growth_pct":3.1,"growth_wording":"As fast as average"},{"role_name":"Electronics Engineers, Except Computer","group_name":"Architecture and Engineering","workers":30,"median_pay":133380,"bls_ai_exposure":"Very high","growth_pct":3.7,"growth_wording":"As fast as average"},{"role_name":"Librarians and Media Collections Specialists","group_name":"Educational Instruction and Library","workers":30,"median_pay":57710,"bls_ai_exposure":"Very high","growth_pct":2.6,"growth_wording":"As fast as average"},{"role_name":"Special Effects Artists and Animators","group_name":"Arts, Design, Entertainment, Sports, and Media","workers":30,"median_pay":97300,"bls_ai_exposure":"High","growth_pct":-0.3,"growth_wording":"Little or no change"},{"role_name":"Clinical Laboratory Technologists and Technicians","group_name":"Healthcare Practitioners and Technical","workers":30,"median_pay":53510,"bls_ai_exposure":"Moderate","growth_pct":2.7,"growth_wording":"As fast as average"},{"role_name":"First-Line Supervisors of Food Preparation and Serving Workers","group_name":"Food Preparation and Serving Related","workers":30,"median_pay":61870,"bls_ai_exposure":"High","growth_pct":5.4,"growth_wording":"Faster than average"},{"role_name":"Telecommunications Equipment Installers and Repairers, Except Line Installers","group_name":"Installation, Maintenance, and Repair","workers":30,"median_pay":69020,"bls_ai_exposure":"High","growth_pct":-3.3,"growth_wording":"Decline"},{"role_name":"Helpers--Installation, Maintenance, and Repair Workers","group_name":"Installation, Maintenance, and Repair","workers":30,"median_pay":45050,"bls_ai_exposure":"Low","growth_pct":5.3,"growth_wording":"Faster than average"}],"sources":{"I1":{"organization":"UK Home Office","title":"M365 Copilot evaluation report","date":"December 15, 2026","url":"https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"},"I2":{"organization":"UK Home Office","title":"M365 Copilot technical report","date":"December 15, 2026","url":"https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-technical-report"},"I3":{"organization":"World Bank","title":"Not Faster, but Better: Generative AI and Teacher Skill in Peru, working paper 11476","date":"October 2026","url":"https://documents1.worldbank.org/curated/en/099309210012625906/pdf/IDU-c261aadb-6c32-48af-a07c-9cff5e86c716.pdf"},"I4":{"organization":"UK Home Office","title":"M365 Copilot evaluation report","date":"December 15, 2026","url":"https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"},"I5":{"organization":"US Bureau of Labor Statistics","title":"Employer Costs for Employee Compensation, Table 4","date":"September 2026 data","url":"https://www.bls.gov/news.release/ecec.t04.htm"},"I6":{"organization":"Forrester Consulting, commissioned by Microsoft","title":"The Total Economic Impact of Microsoft 365 Copilot","date":"March 2025","url":"https://tei.forrester.com/go/microsoft/M365Copilot/docs/TheTEIOfMicrosoft365Copilot.pdf"},"I7":{"organization":"London School of Economics and Protiviti","title":"Beyond the Technology: Who Really Captures AI's Gains at Work","date":"2026","url":"https://www.protiviti.com/sites/default/files/2026-11/lse-generational-surveyreport-bklt-1026-na-en-protiviti.pdf"},"I8":{"organization":"World Economic Forum","title":"Future of Jobs Report 2027, chapter 3","date":"December 2026","url":"https://www.weforum.org/publications/the-future-of-jobs-report-2027/3-skills-outlook"},"I9":{"organization":"American Economic Association trial registry","title":"A Randomized Evaluation of the Impact of GenAI Training in a Relational Job at a Global Bank, trial 19338","date":"August 10, 2026","url":"https://www.socialscienceregistry.org/trials/19338"},"I10":{"organization":"Forrester Consulting, commissioned by Microsoft","title":"The Total Economic Impact of Microsoft 365 Copilot","date":"March 2025","url":"https://tei.forrester.com/go/microsoft/M365Copilot/docs/TheTEIOfMicrosoft365Copilot.pdf"},"I11":{"organization":"World Economic Forum","title":"Future of Jobs Report 2027, chapter 3","date":"December 2026","url":"https://www.weforum.org/publications/the-future-of-jobs-report-2027/3-skills-outlook"},"I12":{"organization":"Association for Talent Development","title":"2026 State of the Industry","date":"2026","url":"https://assets.td.org/asset/5642a385-a10f-4d30-9c75-d0165cb6ad5f/192605-SOIR-2026-Report.pdf"},"I13":{"organization":"Association for Talent Development","title":"2026 State of the Industry","date":"2026","url":"https://assets.td.org/asset/5642a385-a10f-4d30-9c75-d0165cb6ad5f/192605-SOIR-2026-Report.pdf"},"I14":{"organization":"UK Home Office","title":"M365 Copilot evaluation report","date":"December 15, 2026","url":"https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"},"I15":{"organization":"Microsoft","title":"Microsoft 365 Copilot plans and pricing for enterprise","date":"Read December 27, 2026","url":"https://www.microsoft.com/en-us/copilot/pricing/enterprise"},"I16":{"organization":"London School of Economics and Protiviti","title":"Beyond the Technology: Who Really Captures AI's Gains at Work","date":"2026","url":"https://www.protiviti.com/sites/default/files/2026-11/lse-generational-surveyreport-bklt-1026-na-en-protiviti.pdf"},"I17":{"organization":"London School of Economics and Protiviti","title":"Beyond the Technology: Who Really Captures AI's Gains at Work","date":"2026","url":"https://www.protiviti.com/sites/default/files/2026-11/lse-generational-surveyreport-bklt-1026-na-en-protiviti.pdf"},"F1":{"organization":"ROI Institute and ATD Press","title":"ROI Basics, second edition","date":"2019","url":"https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf"},"F2":{"organization":"ROI Institute and ATD Press","title":"ROI Basics, second edition","date":"2019","url":"https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf"},"F3":{"organization":"ROI Institute","title":"Application Guide","date":"2024","url":"https://roiinstitute.net/wp-content/uploads/2026/01/Application-Guide.pdf"},"F4":{"organization":"ROI Institute","title":"Application Guide","date":"2024","url":"https://roiinstitute.net/wp-content/uploads/2026/01/Application-Guide.pdf"},"F6":{"organization":"HM Treasury, UK","title":"The Green Book","date":"2026","url":"https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf"},"F7":{"organization":"US Government Accountability Office","title":"Cost Estimating and Assessment Guide, GAO-20-195G","date":"March 2020","url":"https://www.gao.gov/assets/gao-20-195g.pdf"},"F8":{"organization":"US Government Accountability Office","title":"Cost Estimating and Assessment Guide, GAO-20-195G","date":"March 2020","url":"https://www.gao.gov/assets/gao-20-195g.pdf"},"F9":{"organization":"ROI Institute","title":"Application Guide","date":"2024","url":"https://roiinstitute.net/wp-content/uploads/2026/01/Application-Guide.pdf"},"F10":{"organization":"HM Treasury, UK","title":"The Green Book","date":"2026","url":"https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf"},"F11":{"organization":"US Department of Health and Human Services","title":"Guidelines for Regulatory Impact Analysis, chapter 4","date":"2016","url":"https://aspe.hhs.gov/sites/default/files/private/pdf/242926/HHS_RIAGuidance.pdf"},"F12":{"organization":"Forrester Consulting, commissioned by Microsoft","title":"The Total Economic Impact of Microsoft 365 Copilot","date":"March 2025","url":"https://tei.forrester.com/go/microsoft/M365Copilot/docs/TheTEIOfMicrosoft365Copilot.pdf"},"T1":{"organization":"ROI Institute and ATD Press","title":"ROI Basics, second edition","date":"2019","url":"https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf"},"T2":{"organization":"ROI Institute and ATD Press","title":"ROI Basics, second edition","date":"2019","url":"https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf"},"T3":{"organization":"ROI Institute and ATD Press","title":"ROI Basics, second edition","date":"2019","url":"https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf"},"T4":{"organization":"HM Treasury, UK","title":"Magenta Book","date":"May 2026","url":"https://assets.publishing.service.gov.uk/media/6a1ee976b95db968c8f3bd9b/CCS0126982978-001_PN10541411_Magenta_Book_Update_V2_Accessible__1_.pdf"},"T6":{"organization":"American Economic Association trial registry","title":"A Randomized Evaluation of the Impact of GenAI Training in a Relational Job at a Global Bank, trial 19338","date":"August 10, 2026","url":"https://www.socialscienceregistry.org/trials/19338"},"T8":{"organization":"American Economic Association trial registry","title":"A Randomized Evaluation of the Impact of GenAI Training in a Relational Job at a Global Bank, trial 19338","date":"August 10, 2026","url":"https://www.socialscienceregistry.org/trials/19338"},"C1":{"organization":"UK Home Office","title":"M365 Copilot evaluation report","date":"December 15, 2026","url":"https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"},"C2":{"organization":"UK Home Office","title":"M365 Copilot evaluation report","date":"December 15, 2026","url":"https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"},"C3":{"organization":"World Bank","title":"Not Faster, but Better: Generative AI and Teacher Skill in Peru, working paper 11476","date":"October 2026","url":"https://documents1.worldbank.org/curated/en/099309210012625906/pdf/IDU-c261aadb-6c32-48af-a07c-9cff5e86c716.pdf"},"C4":{"organization":"UK Home Office","title":"M365 Copilot evaluation report","date":"December 15, 2026","url":"https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"},"C5":{"organization":"California Management Review","title":"Why AI Training Is Driving Adoption but Not Sustainable Productivity","date":"October 2026","url":"https://cmr.berkeley.edu/2026/10/why-ai-training-is-driving-adoption-but-not-sustainable-productivity/"},"D1":{"organization":"US Bureau of Labor Statistics","title":"Occupational Employment and Wage Statistics, national industry-specific tables","date":"May 2025 data","url":"https://www.bls.gov/oes/special-requests/oesm25in4.zip"},"D2":{"organization":"US Bureau of Labor Statistics","title":"AI exposure categories and 2025 to 2035 employment projections","date":"2026","url":"https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"},"D3":{"organization":"US Bureau of Labor Statistics","title":"AI exposure categories (now titled Super Intelligence exposure categories)","date":"November 30, 2026","url":"https://www.bls.gov/emp/publications/ai-exposure-categories.htm"},"D4":{"organization":"US Bureau of Labor Statistics","title":"Occupational Outlook Handbook, frequently asked questions","date":"August 27, 2026","url":"https://www.bls.gov/ooh/about/ooh-faqs.htm"}},"cost_example":{"people":350.0,"cost_per_person":1358.3500000000001,"total_cost":475422.50000000006,"note":"Trained group only, at base-case cost","source_id":"T8"}}</script>
 <script>
@@ -652,29 +750,30 @@ if (typeof module !== "undefined") module.exports = { businessCase, breakEvenCou
 // Text in ${...} is filled in by the page.
 // ---------------------------------------------------------------------------
 const COPY = {
-  // Exhibit 1. Studies always appear in this order
+  whereOnPage: (t) => `${t.number} of ${t.total} <b>${t.name}</b>`,
+
+  // The studies, always in this order. who completes "saved a week by ..."
   estimatesTitle: (t) => `${numberWord(t.reaching)} of four estimates ${t.reaching > 1 ? "cover" : "covers"} the cost`,
   studies: [
-    { id: "I3", name: "Teachers in Peru", kind: "randomized trial" },
-    { id: "I1", name: "UK civil servants", kind: "adjusted survey", range: (r) => `95% range ${r[0]} to ${r[1]}` },
-    { id: "I17", name: "Employees in many countries", kind: "adjusted survey", range: (r) => `Approximate range ${r[0]} to ${r[1]}` },
-    { id: "I16", name: "Same employees", kind: "raw survey difference" },
+    { id: "I3", name: "Teachers in Peru", who: "teachers in Peru", kind: "randomized trial" },
+    { id: "I1", name: "UK civil servants", who: "UK civil servants", kind: "adjusted survey", range: (r) => `95% range: ${r[0]} to ${r[1]}` },
+    { id: "I17", name: "Employees in many countries", who: "employees in many countries", kind: "adjusted survey", range: (r) => `About ${r[0]} to ${r[1]}` },
+    { id: "I16", name: "Same employees", who: "employees in many countries", kind: "not adjusted" },
   ],
   estimateLabel: (t) => `${t.minutes} a week, ${t.kind}`,
   estimateValue: (t) => `${t.isApproximate ? "About " : ""}${t.value}`,
   line: (t) => `Cost: ${t.cost}`,
-  valueAxis: "Value of time saved, one trained person, first year",
+  valueAxis: "Value of time saved, one trained person, first year. Gray bars show ranges.",
+  shownAbove: "Shown above",
   time: (v) => `${v >= 20 ? "About " : ""}${minutes(v)}`,
   yourChoice: "Your choice",
 
-  // Key figures and Exhibit 2
-  figures: { cost: "Cost, one person", value: "Value, first year", back: "Back for each $1", needed: "Weekly break-even" },
-  chainTitle: (t) => `How ${t.minutes} a week becomes ${t.value}`,
-  chainTitleApproximate: (t) => `How ${t.minutes} a week becomes about ${t.value}`,
-  chainTitleZero: "No time saved means no value",
-  chain: { minutes: "saved a week", year: "saved a year", used: "put to work", value: "value, first year" },
+  // Value against cost
+  moneyTitle: (t) => `One person: ${t.cost} in, ${t.isApproximate ? "about " : ""}${t.value} back`,
+  chain: { minutes: (t) => `saved a week by ${t.who}`, year: "saved a year", used: "put to work", value: "value, first year" },
   chainSteps: { weeks: (v) => `× ${v} weeks`, share: (v) => `× ${v}`, hourly: (v) => `× ${v} an hour` },
   cost: (t) => `Cost ${t.cost}`,
+  costDetail: (t) => `${t.hours}-hour course, staff time included`,
   value: (t) => `Value ${t.value}`,
   short: (t) => `${t.gap} short`,
   more: (t) => `${t.gap} more than cost`,
@@ -692,7 +791,6 @@ const COPY = {
   untested: "No study tested this mix.",
   noCourse: "None",
   base: (v) => `Base ${v}`,
-  summary: (t) => [`${t.back} back for each $1`, `Break-even ${t.needed}`],
   choices: {
     minutes_saved_per_week: "Minutes saved a week",
     course_hours: "Course hours",
@@ -719,7 +817,7 @@ const COPY = {
     I15: "Our calculation from the monthly price.",
   },
 
-  // Exhibit 3. low and high are the settings behind the two ends of each bar
+  // Tornado. low and high are the settings behind the two ends of each bar
   inputs: {
     minutes_saved_per_week: { name: "Minutes saved", ends: (t) => `${t.low} to about ${t.high}; about ${t.off} returns ${t.offBack}` },
     course_hours: { name: "Course length", ends: (t) => `${t.low} to ${t.high} hours` },
@@ -731,7 +829,7 @@ const COPY = {
   oneLine: "$1 breaks even",
   dollarsAxis: "Dollars back for each $1",
 
-  // Exhibit 4
+  // Combinations
   comboGroup: (t) => `${t.paying} of ${t.tested}`,
   mix: (v) => [
     `${COPY.time(v.minutes_saved_per_week)} saved`,
@@ -742,10 +840,10 @@ const COPY = {
   ].join(", "),
   mixResult: (t) => `${t.back} back for each $1. ${t.pays ? "Pays back." : "Does not pay back."}`,
 
-  // Exhibit 5. The marks are yes, no and partly
+  // Study comparison. The marks are yes, no and partly
   compareHead: ["World Bank trial", "UK Home Office survey", "LSE and Protiviti survey"],
   compare: [
-    { question: "Extra time saved a week", kind: "result", cells: ["None", "About 10 minutes", "About 45 adjusted, 200 raw"] },
+    { question: "Extra time saved a week", kind: "result", cells: ["None", "About 10 minutes", "About 45 adjusted, about 200 not"] },
     { question: "Random groups?", cells: [["yes", "Yes"], ["no", "No"], ["no", "No"]] },
     { question: "Measured time?", cells: [["no", "Self-reported"], ["no", "Self-reported"], ["no", "Self-reported"]] },
     { question: "Adjusts for differences?", cells: [["yes", "Chance set the groups"], ["yes", "For prior AI use"], ["partly", "Only the 45"]] },
@@ -754,7 +852,7 @@ const COPY = {
     { question: "Who is behind it", cells: ["World Bank. Part of the funding came from the Microsoft AI Economy Institute", "UK Home Office", "London School of Economics and Protiviti, a consulting firm"] },
   ],
 
-  // Exhibits 6 to 8
+  // Jobs
   heatCorner: "Thousands of workers, by expected US job growth",
   heatExposure: "AI exposure",
   growth: {
@@ -781,10 +879,11 @@ const COPY = {
   inputNames: { weeks_worked: "Weeks worked a year", hourly_cost: "Full cost per work hour" },
   isBase: "Base case.",
   sourceLabel: "Source:",
-  tableEstimates: "Exhibit 1: value of time saved, base case",
+  sourceShort: "Source",
+  tableEstimates: "Exhibit 2: value of time saved, base case",
   tableChanges: "Exhibit 3: one change at a time",
   tableCombos: "Exhibit 4: all combinations",
-  tableHead: { study: "Study", minutes: "Minutes a week", value: "Value, first year", change: "Change", back: "Back for each $1", mix: "Combination", pays: "Pays back" },
+  tableHead: { study: "Study", minutes: "Minutes a week", value: "Value, first year", range: "Range", change: "Change", back: "Back for each $1", mix: "Combination", pays: "Pays back" },
   baseCase: "Base case",
   yes: "Yes",
   no: "No",
@@ -881,7 +980,7 @@ function choose(values) {
 }
 
 // ---------------------------------------------------------------------------
-// Exhibits 1 and 2, used in both views
+// Value against cost, and the studies. Used in both views
 // ---------------------------------------------------------------------------
 // Every estimate is turned into dollars with the same formula, so it can be compared with the cost
 const valueOf = (minutesSaved, values) => businessCase({ ...values, [TIME]: minutesSaved }).benefit;
@@ -902,17 +1001,21 @@ function estimates(values) {
 }
 
 // The axis ends just past the largest value it will ever show, so dots move and the scale does not
-function drawDots(box, values, largest, choice) {
+// choice marks the reader's pick. sameId marks the estimate that Exhibit 1 of the quick view has just explained
+function drawDots(box, values, largest, { choice, sameId } = {}) {
   const { cost } = businessCase(values);
   const end = largest * 1.05;
   const at = (v) => (v / end + 0.03) / 1.03; // A little room left of $0, so its dot fits
   const rows = estimates(values).map((e) => {
     const isChoice = choice && (choice.source_id === e.id || (choice.source_id === "I2" && e.id === "I1"));
     const mine = isChoice && valueOf(choice.value, values);
-    const label = `<span class="value">${e.label}${isChoice ? `<small>${COPY.yourChoice}${choice.value === e.saved ? "" : ` ${dollars(mine)}`}</small>` : ""}</span>`;
-    return `<li><div class="who"><span><b>${e.name}</b><span>${e.about}</span>${e.rangeText ? `<span>${e.rangeText}</span>` : ""}</span>${label}</div>
-      <div class="plot" aria-hidden="true">${e.range ? `<i class="range" style="--from:${at(e.range[0])};--to:${at(e.range[1])}"></i>` : ""}
-        <i class="dot ${e.pays ? "pays" : ""}" style="--x:${at(e.value)}"></i>${isChoice ? `<i class="ring" style="--x:${at(mine)}"></i>` : ""}</div>${label}</li>`;
+    const mark = isChoice ? `<small>${COPY.yourChoice}${choice.value === e.saved ? "" : ` ${dollars(mine)}`}</small>` : e.id === sameId ? `<small class="above">${COPY.shownAbove}</small>` : "";
+    const range = e.range && `--from:${at(e.range[0])};--to:${at(e.range[1])}`;
+    return `<li><div class="who"><b>${e.name}</b><div class="value">${e.label}${mark}</div><span>${e.about}</span></div>
+      <div class="plot">${range ? `<i class="range" style="${range}"></i>` : ""}
+        <i class="dot ${e.pays ? "pays" : ""} ${e.id === sameId ? "same" : ""}" style="--x:${at(e.value)}"></i>${isChoice ? `<i class="ring" style="--x:${at(mine)}"></i>` : ""}
+        ${range ? `<button type="button" style="${range}" aria-label="${e.name}. ${e.rangeText}"></button><span class="tip" style="${range}" aria-hidden="true">${e.rangeText}</span>` : ""}</div>
+      <div class="value">${e.label}${mark}</div></li>`;
   }).join("");
   const ticks = [];
   const step = end > 7000 ? 4000 : 2000;
@@ -924,29 +1027,29 @@ function drawDots(box, values, largest, choice) {
 
 const estimatesTitle = (values) => COPY.estimatesTitle({ reaching: estimates(values).filter((e) => e.pays).length });
 
-function chainTitle(values, setting) {
-  if (setting.value === 0) return COPY.chainTitleZero;
+function moneyTitle(result, setting) {
   const isApproximate = setting.source_id === "I17" || setting.source_id === "I16";
-  return (isApproximate ? COPY.chainTitleApproximate : COPY.chainTitle)({ minutes: minutes(setting.value), value: dollars(businessCase(values).benefit) });
+  return COPY.moneyTitle({ cost: dollars(result.cost), value: dollars(result.benefit), isApproximate });
 }
 
-function drawChain(box, values) {
+function drawChain(box, values, setting) {
+  const { who } = COPY.studies.find((study) => study.id === (setting.source_id === "I2" ? "I1" : setting.source_id));
   const inYear = (values[TIME] / 60) * values.weeks_worked;
   const link = (value, label) => `<div class="link"><b>${value}</b><span>${label}</span></div>`;
   const step = (text) => `<div class="step">${text}</div>`;
   const oneDecimal = (x) => `${Number(x.toFixed(1))}\u00a0hours`;
-  box.innerHTML = link(`${values[TIME]}\u00a0minutes`, COPY.chain.minutes) + step(COPY.chainSteps.weeks(values.weeks_worked))
+  box.innerHTML = link(`${values[TIME]}\u00a0minutes`, COPY.chain.minutes({ who })) + step(COPY.chainSteps.weeks(values.weeks_worked))
     + link(oneDecimal(inYear), COPY.chain.year) + step(COPY.chainSteps.share(wholePercent(values.share_used)))
     + link(oneDecimal(inYear * values.share_used), COPY.chain.used) + step(COPY.chainSteps.hourly(dollars(values.hourly_cost)))
     + link(dollars(businessCase(values).benefit), COPY.chain.value);
 }
 
-function drawMoney(box, result) {
+function drawMoney(box, result, costDetail = "") {
   const { benefit, cost, net } = result;
   const scale = Math.max(benefit, cost);
   const pays = net >= 0;
   const gap = dollars(Math.abs(Math.round(cost) - Math.round(benefit)));
-  box.innerHTML = `<div><span class="label">${COPY.cost({ cost: dollars(cost) })}</span><div class="track" aria-hidden="true"><i style="--w:${cost / scale}"></i></div></div>
+  box.innerHTML = `<div><span class="label">${COPY.cost({ cost: dollars(cost) })}${costDetail && `<small>${costDetail}</small>`}</span><div class="track" aria-hidden="true"><i style="--w:${cost / scale}"></i></div></div>
     <div><span class="label">${COPY.value({ value: dollars(benefit) })}</span><div class="track" aria-hidden="true"><i class="value-bar ${pays ? "pays" : ""}" style="--w:${benefit / scale}"></i>${pays ? "" : `<i class="short" style="background:none;--from:${benefit / scale};--w:${-net / scale}"></i>`}</div></div>
     <div><span></span><p class="gap ${pays ? "more-text" : "short-text"}" style="--w:1">${pays ? COPY.more({ gap }) : COPY.short({ gap })}</p></div>`;
 }
@@ -955,12 +1058,11 @@ const largestValue = (share_used) => valueOf(Math.max(...settingsOf(TIME).map((s
 
 function drawQuickView() {
   const { base } = data;
-  $("q1-title").textContent = estimatesTitle(base.values);
-  drawDots($("quick-dots"), base.values, largestValue(base.values.share_used));
-  $("q2-title").textContent = chainTitle(base.values, timeSetting("I1"));
-  drawChain($("quick-chain"), base.values);
-  const figures = { cost: dollars(base.cost), value: dollars(base.benefit), back: back(base.back_per_dollar), needed: minutes(base.break_even_minutes) };
-  $("figures").innerHTML = Object.entries(figures).map(([key, value]) => `<div><dt>${COPY.figures[key]}</dt><dd>${value}</dd></div>`).join("");
+  const setting = timeSetting("I1");
+  $("q1-title").textContent = moneyTitle(base, setting);
+  drawChain($("quick-chain"), base.values, setting);
+  drawMoney($("quick-money"), businessCase(base.values), COPY.costDetail({ hours: base.values.course_hours }));
+  drawDots($("quick-dots"), base.values, largestValue(base.values.share_used), { sameId: "I1" });
 }
 
 // ---------------------------------------------------------------------------
@@ -999,18 +1101,17 @@ function update() {
   $("status").textContent = [COPY.notProven, time.source_id === "I17" ? COPY.approximate : "", changes > 1 ? COPY.untested : ""].filter(Boolean).join(" ");
   $("n-minutes").textContent = minutes(needed);
   $("n-course").textContent = courseLimit > 0 ? hours(courseLimit) : COPY.noCourse;
-  $("summary-text").innerHTML = COPY.summary({ back: back(result.back_per_dollar), needed: minutes(needed) }).map((part) => `<span>${part}</span>`).join("");
   for (const name of choiceNames) {
     const id = chosen(name).source_id;
-    $(`source-${name}`).innerHTML = `${COPY.brief[id]} ${sourceLink(id, true)}`;
+    $(`source-${name}`).innerHTML = `${COPY.brief[id]} <a href="${escapeHtml(data.sources[id].url)}" aria-label="${COPY.sourceLabel} ${escapeHtml(data.sources[id].organization)}">${COPY.sourceShort}</a>`;
   }
 
-  $("a1-title").textContent = estimatesTitle(values);
-  drawDots($("dots"), values, largestValue(Math.max(...settingsOf("share_used").map((s) => s.value))), time);
-  $("a2-title").textContent = chainTitle(values, time);
-  drawChain($("chain"), values);
+  $("a1-title").textContent = moneyTitle(result, time);
+  drawChain($("chain"), values, time);
   drawCostEquation(values, result);
   drawMoney($("money"), result);
+  $("a2-title").textContent = estimatesTitle(values);
+  drawDots($("dots"), values, largestValue(Math.max(...settingsOf("share_used").map((s) => s.value))), { choice: time });
   markChoices();
 }
 
@@ -1061,7 +1162,7 @@ function drawUnits() {
   $("units").innerHTML = ascending(TIME).map((time, g) => {
     const mixes = MIXES.slice(g * GROUP, (g + 1) * GROUP);
     const paying = mixes.filter((m) => m.back_per_dollar >= 1).length;
-    return `<div><h3>${COPY.time(time)} <span>${COPY.comboGroup({ paying, tested: GROUP })}</span></h3><div class="cells">${mixes.map((m, i) => {
+    return `<div><h4>${COPY.time(time)} <span>${COPY.comboGroup({ paying, tested: GROUP })}</span></h4><div class="cells">${mixes.map((m, i) => {
       const pays = m.back_per_dollar >= 1;
       return `<button type="button" tabindex="-1" data-mix="${g * GROUP + i}" class="${pays ? "pays" : ""}" aria-label="${COPY.mix(m.values)}. ${COPY.mixResult({ back: back(m.back_per_dollar), pays })}"></button>`;
     }).join("")}</div></div>`;
@@ -1108,7 +1209,7 @@ $("use-mix").addEventListener("click", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Exhibits 5 to 7
+// Study comparison and jobs
 // ---------------------------------------------------------------------------
 const MARKS = {
   yes: '<path d="M3 9.5l4 4 8-9"/>',
@@ -1220,7 +1321,7 @@ function drawTables() {
     <thead><tr>${head.map(([label, kind]) => `<th scope="col" class="${kind ?? ""}">${label}</th>`).join("")}</tr></thead>
     <tbody>${rows.map((row) => `<tr>${row.map((value, i) => i ? `<td class="${head[i][1] ?? ""}">${value}</td>` : `<th scope="row">${value}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
   const setting = (s) => `${COPY.choices[s.input]}: ${s.input === "share_used" ? wholePercent(s.value) : s.input === TIME ? COPY.time(s.value) : s.input === "course_hours" ? s.value : dollars(s.value)}`;
-  $("data-tables").innerHTML = table(COPY.tableEstimates, [[h.study], [h.minutes, "number"], [h.value, "number"]], estimates(data.base.values).map((e) => [`${e.name}, ${e.kind}`, roundMinutes(e.saved), dollars(e.value)]))
+  $("data-tables").innerHTML = table(COPY.tableEstimates, [[h.study], [h.minutes, "number"], [h.value, "number"], [h.range]], estimates(data.base.values).map((e) => [`${e.name}, ${e.kind}`, roundMinutes(e.saved), dollars(e.value), e.rangeText]))
     + table(COPY.tableChanges, [[h.change], [h.back, "number"]], [[COPY.baseCase, back(data.base.back_per_dollar)],
       ...[...data.one_at_a_time].sort((p, q) => q.back_per_dollar - p.back_per_dollar).map((s) => [setting(s), back(s.back_per_dollar)])])
     + table(COPY.tableCombos, [[h.mix], [h.back, "number"], [h.pays]], MIXES.map((m) => [COPY.mix(m.values), back(m.back_per_dollar), m.back_per_dollar >= 1 ? COPY.yes : COPY.no]));
@@ -1240,22 +1341,99 @@ function drawSources() {
 $("tables").addEventListener("toggle", drawTables, { once: true }); // Long, so built only when opened
 
 // ---------------------------------------------------------------------------
-// Views. The address ends in #analysis for the full analysis, so either view can be linked
+// Views and place on the page. Every section has its own address, which also opens the right view.
+// #quick and #analysis open a view at its start
 // ---------------------------------------------------------------------------
+const TITLE_LINE = 0.35; // A section is being read once its top is in this share of the window
+const lists = [...document.querySelectorAll("[data-sections]")];
+let links = [];
+let jump = null; // The section just chosen, and where the page will stop for it
+
+const scrollLimit = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
+const topOf = (link) => $(link.hash.slice(1)).getBoundingClientRect().top + scrollY;
+
+function currentSection() {
+  if (jump) return jump.index;
+  if (scrollY <= 0) return 0;
+  const limit = scrollLimit();
+  const starts = links.map((link, i) => i ? topOf(link) - TITLE_LINE * innerHeight : 0);
+  // The last sections may never reach the line because the page ends first. They share the scroll that is left
+  const reached = starts.filter((start) => start < limit).length;
+  const from = starts[reached - 1];
+  for (let i = reached; i < starts.length; i += 1) starts[i] = from + ((limit - from) * (i - reached + 1)) / (starts.length - reached + 1);
+  return scrollY >= limit - 1 ? links.length - 1 : starts.findLastIndex((start) => start <= scrollY);
+}
+
+function markPlace() {
+  if (jump) {
+    const isThere = Math.abs(scrollY - Math.min(jump.stop(), scrollLimit())) <= 2;
+    if (isThere) jump.arrived = true;
+    else if (jump.arrived) jump = null; // The reader has scrolled on
+  }
+  const current = currentSection();
+  links.forEach((link, i) => i === current ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"));
+  $("where").innerHTML = COPY.whereOnPage({ number: current + 1, total: links.length, name: links[current].textContent });
+  $("bar").style.setProperty("--read", scrollLimit() ? Math.min(1, Math.max(0, scrollY / scrollLimit())) : 1);
+}
+
+function markJump(link) {
+  const space = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+  jump = { index: links.indexOf(link), stop: () => Math.max(0, topOf(link) - space), arrived: false };
+  markPlace();
+}
+
 function showView() {
-  const isAnalysis = location.hash === "#analysis";
-  $("quick-view").hidden = isAnalysis;
-  $("analysis-view").hidden = !isAnalysis;
-  for (const link of document.querySelectorAll(".switch a")) {
-    if ((link.dataset.view === "analysis") === isAnalysis) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
+  const link = [...document.querySelectorAll("#sections a")].find((a) => a.hash === location.hash);
+  const view = link ? link.closest("ul").dataset.sections : location.hash === "#analysis" ? "analysis" : "quick";
+  const isNew = $(`${view}-view`).hidden || !links.length;
+  const isFirst = !links.length;
+  for (const name of ["quick", "analysis"]) $(`${name}-view`).hidden = name !== view;
+  for (const list of lists) list.hidden = list.dataset.sections !== view;
+  for (const a of document.querySelectorAll(".switch a")) {
+    if (a.dataset.view === view) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  }
+  links = [...lists.find((list) => !list.hidden).querySelectorAll("a")];
+  jump = null;
+  if (link) {
+    if (isNew) $(link.hash.slice(1)).scrollIntoView({ behavior: "instant" });
+    markJump(link);
+  } else {
+    // Start the view at its top, with the bar in place if the header was already out of sight
+    const header = $("question").offsetHeight;
+    if (!isFirst && scrollY > header) scrollTo({ top: header, behavior: "instant" });
+    markPlace();
   }
 }
-window.addEventListener("hashchange", showView);
-document.querySelector("[data-from-end]").addEventListener("click", () => setTimeout(() => {
-  scrollTo(0, 0);
-  document.querySelector('.switch [data-view="analysis"]').focus();
-}));
+
+function openList(isOpen) {
+  $("sections").classList.toggle("open", isOpen);
+  $("where").setAttribute("aria-expanded", isOpen);
+}
+$("where").addEventListener("click", () => openList($("where").getAttribute("aria-expanded") === "false"));
+$("sections").addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link) return;
+  if ($("where").getAttribute("aria-expanded") === "true") { openList(false); $("where").focus({ preventScroll: true }); }
+  if (link.hash === location.hash) markJump(link); // No hashchange follows, but the browser still scrolls
+});
+document.addEventListener("click", (event) => { if (!event.target.closest("#sections")) openList(false); });
+$("sections").addEventListener("focusout", (event) => { if (event.relatedTarget && !event.relatedTarget.closest("#sections")) openList(false); });
+$("sections").addEventListener("keydown", (event) => { if (event.key === "Escape") { openList(false); $("where").focus(); } });
+document.querySelector("[data-from-end]").addEventListener("click", () => setTimeout(() => document.querySelector('.switch [data-view="analysis"]').focus({ preventScroll: true })));
+
+addEventListener("hashchange", showView);
+addEventListener("scroll", markPlace, { passive: true });
+// Opening a closed part keeps its section marked, even near the end of the page
+document.addEventListener("click", (event) => {
+  const summary = event.target.closest("summary");
+  const index = summary ? links.findIndex((link) => $(link.hash.slice(1)).contains(summary)) : -1;
+  const place = scrollY;
+  if (index >= 0) jump = { index, stop: () => place, arrived: true };
+});
+// Scrolling by hand cancels a jump that is still on its way
+for (const type of ["wheel", "touchmove"]) addEventListener(type, () => { if (jump && !jump.arrived) jump = null; }, { passive: true });
+new ResizeObserver(() => { if (links.length) markPlace(); }).observe(document.body); // Opening a closed part changes the page length
 
 // Print with every section open, except the long tables
 let closed = [];
@@ -1284,8 +1462,16 @@ showView();
 $("choices").addEventListener("change", update);
 $("choices").addEventListener("submit", (event) => event.preventDefault());
 $("choices").addEventListener("reset", () => setTimeout(update)); // The browser clears the form after this event
-// On a phone the live result scrolls away, so a slim bar keeps it in sight
-new IntersectionObserver(([entry]) => $("summary").classList.toggle("on", !entry.isIntersecting && !$("analysis-view").hidden && entry.boundingClientRect.top < 0)).observe($("live"));
+
+// The choices are always open beside the charts, and folded on a phone so the result comes first
+const isWide = matchMedia("(min-width: 960px)");
+const foldChoices = () => { if (!matchMedia("print").matches) $("choices-box").open = isWide.matches; };
+isWide.addEventListener("change", foldChoices);
+foldChoices();
+
+// Some phones do not focus a tapped button, and focus is what shows the numbers of a range
+document.addEventListener("click", (event) => event.target.closest(".plot button")?.focus());
+document.addEventListener("keydown", (event) => { if (event.key === "Escape") document.activeElement.closest(".plot button")?.blur(); });
 </script>
 </body>
 </html>

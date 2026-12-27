@@ -8,7 +8,7 @@ Teaching one employee to use AI costs a bank about $1,358. We found no clear pro
 
 ## The answer
 
-Not proven. Training one person costs about $1,358. Published estimates put the first-year value of the time saved anywhere from $0 to about $5,795.
+Not proven. Training one person costs about $1,358. Published estimates put the first-year value of the time saved anywhere from $0 to about $5,795. The steps from time to dollars are [below](#the-evidence).
 
 ![Dashboard comparing the value of time saved with the cost of training](outputs/dashboard.png)
 
@@ -18,7 +18,11 @@ This project calculates what AI training costs a fictional US bank for one emplo
 
 ## The evidence
 
-Three studies give four estimates of the extra time saved. We turn each one into dollars for one trained person in the first year. One of the four covers the $1,358 cost.
+**Training one person costs about $1,358.** To compare time saved with that cost, we turn time into dollars.
+
+**From minutes to dollars.** The method is standard: value saved hours at the full cost of labor to the employer, and count only the time put to work ([ROI Institute](https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf), [US Department of Health and Human Services](https://aspe.hhs.gov/sites/default/files/private/pdf/242926/HHS_RIAGuidance.pdf)). Our base case uses the UK Home Office estimate of about 10 extra minutes a week, because it is the only one with a printed number that adjusts for earlier AI use. That adds up to 7.8 hours over 47 weeks. We count half of that, 3.9 hours, as put to work. At $74.05 an hour, the value is $290. The 50% is a convention from Forrester, in a study paid for by Microsoft, so we also tested 72%.
+
+**Four estimates, one cost.** Three studies give four estimates of the extra time saved. We turn each one into dollars for one trained person in the first year. One of the four covers the $1,358 cost.
 
 | Study | Extra minutes a week | Value of the time saved | Compared with the $1,358 cost |
 | --- | --- | ---: | --- |
@@ -29,9 +33,7 @@ Three studies give four estimates of the extra time saved. We turn each one into
 
 The adjusted survey estimate has a wide range, about $261 to $2,349 (approximate, read from a chart), which crosses the cost.
 
-**From minutes to dollars.** The method is standard: value saved hours at the full cost of labor to the employer, and count only the time put to work ([ROI Institute](https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf), [US Department of Health and Human Services](https://aspe.hhs.gov/sites/default/files/private/pdf/242926/HHS_RIAGuidance.pdf)). In the base case, 10 minutes a week adds up to 7.8 hours over 47 weeks. We count half of that, 3.9 hours, as put to work. At $74.05 an hour, the value is $290. The 50% is a convention from Forrester, in a study paid for by Microsoft, so we also tested 72%.
-
-So the base case returns about $0.21 for each $1 spent, and the raw survey difference returns about $4.27. To cover the cost, each trained person would have to save about 47 extra minutes a week. We use the Home Office figure because it is the only estimate with a printed number that adjusts for earlier AI use.
+So the base case returns about $0.21 for each $1 spent, and the raw survey difference returns about $4.27. To cover the cost, each trained person would have to save about 47 extra minutes a week.
 
 **Time saved matters most.** Five of the seven inputs have other published values. Changing any other input on its own does not make training pay back. The best alternative, a 3-hour course, returns about $0.50 for each $1.
 
