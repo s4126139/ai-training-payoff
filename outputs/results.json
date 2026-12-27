@@ -1,0 +1,4710 @@
+{
+ "inputs": {
+  "minutes_saved_per_week": {
+   "label": "Extra time saved per trained person",
+   "unit": "minutes per week",
+   "settings": [
+    {
+     "setting": "UK Home Office: training put into practice",
+     "value": 10.0,
+     "is_base": true,
+     "source_id": "I1"
+    },
+    {
+     "setting": "Low end of the Home Office 95% range",
+     "value": 7.6,
+     "is_base": false,
+     "source_id": "I2"
+    },
+    {
+     "setting": "High end of the Home Office 95% range",
+     "value": 12.4,
+     "is_base": false,
+     "source_id": "I2"
+    },
+    {
+     "setting": "World Bank randomized trial",
+     "value": 0.0,
+     "is_base": false,
+     "source_id": "I3"
+    },
+    {
+     "setting": "LSE and Protiviti survey: adjusted, read from a chart",
+     "value": 45.0,
+     "is_base": false,
+     "source_id": "I17"
+    },
+    {
+     "setting": "LSE and Protiviti survey: raw difference, same survey",
+     "value": 199.8,
+     "is_base": false,
+     "source_id": "I16"
+    }
+   ]
+  },
+  "weeks_worked": {
+   "label": "Weeks worked in a year",
+   "unit": "weeks per year",
+   "settings": [
+    {
+     "setting": "Home Office assumption: 5 weeks of leave",
+     "value": 47.0,
+     "is_base": true,
+     "source_id": "I4"
+    }
+   ]
+  },
+  "hourly_cost": {
+   "label": "Full cost of an hour of work",
+   "unit": "US dollars per hour",
+   "settings": [
+    {
+     "setting": "US finance and insurance average",
+     "value": 74.05,
+     "is_base": true,
+     "source_id": "I5"
+    }
+   ]
+  },
+  "share_used": {
+   "label": "Share of saved time put to work",
+   "unit": "share from 0 to 1",
+   "settings": [
+    {
+     "setting": "Forrester convention",
+     "value": 0.5,
+     "is_base": true,
+     "source_id": "I6"
+    },
+    {
+     "setting": "LSE and Protiviti survey",
+     "value": 0.72,
+     "is_base": false,
+     "source_id": "I7"
+    }
+   ]
+  },
+  "course_hours": {
+   "label": "Length of the training",
+   "unit": "hours per person",
+   "settings": [
+    {
+     "setting": "Beginner AI literacy",
+     "value": 7.0,
+     "is_base": true,
+     "source_id": "I8"
+    },
+    {
+     "setting": "BBVA bank trial course",
+     "value": 3.0,
+     "is_base": false,
+     "source_id": "I9"
+    },
+    {
+     "setting": "Forrester model for new Copilot users",
+     "value": 10.0,
+     "is_base": false,
+     "source_id": "I10"
+    },
+    {
+     "setting": "Advanced AI literacy",
+     "value": 20.0,
+     "is_base": false,
+     "source_id": "I11"
+    }
+   ]
+  },
+  "learning_cost_per_hour": {
+   "label": "Cost of providing an hour of learning",
+   "unit": "US dollars per hour",
+   "settings": [
+    {
+     "setting": "ATD average per learning hour",
+     "value": 120.0,
+     "is_base": true,
+     "source_id": "I12"
+    },
+    {
+     "setting": "ATD yearly spend divided by yearly hours",
+     "value": 50.66,
+     "is_base": false,
+     "source_id": "I13"
+    }
+   ]
+  },
+  "license_per_year": {
+   "label": "AI tool license",
+   "unit": "US dollars per person per year",
+   "settings": [
+    {
+     "setting": "Staff already have the tool",
+     "value": 0.0,
+     "is_base": true,
+     "source_id": "I14"
+    },
+    {
+     "setting": "Microsoft 365 Copilot list price",
+     "value": 360.0,
+     "is_base": false,
+     "source_id": "I15"
+    }
+   ]
+  }
+ },
+ "base": {
+  "values": {
+   "minutes_saved_per_week": 10.0,
+   "weeks_worked": 47.0,
+   "hourly_cost": 74.05,
+   "share_used": 0.5,
+   "course_hours": 7.0,
+   "learning_cost_per_hour": 120.0,
+   "license_per_year": 0.0
+  },
+  "benefit": 290.02916666666664,
+  "cost": 1358.3500000000001,
+  "net": -1068.3208333333334,
+  "back_per_dollar": 0.21351578508239158,
+  "roi_pct": -78.64842149176083,
+  "break_even_minutes": 46.83494476130275,
+  "break_even_course_hours": 1.4946104955767412
+ },
+ "one_at_a_time": [
+  {
+   "input": "minutes_saved_per_week",
+   "label": "Extra time saved per trained person",
+   "unit": "minutes per week",
+   "setting": "Low end of the Home Office 95% range",
+   "value": 7.6,
+   "is_base": false,
+   "source_id": "I2",
+   "benefit": 220.42216666666664,
+   "cost": 1358.3500000000001,
+   "net": -1137.9278333333334,
+   "back_per_dollar": 0.1622719966626176,
+   "roi_pct": -83.77280033373823,
+   "break_even_minutes": 46.83494476130275
+  },
+  {
+   "input": "minutes_saved_per_week",
+   "label": "Extra time saved per trained person",
+   "unit": "minutes per week",
+   "setting": "High end of the Home Office 95% range",
+   "value": 12.4,
+   "is_base": false,
+   "source_id": "I2",
+   "benefit": 359.63616666666667,
+   "cost": 1358.3500000000001,
+   "net": -998.7138333333335,
+   "back_per_dollar": 0.2647595735021656,
+   "roi_pct": -73.52404264978344,
+   "break_even_minutes": 46.83494476130275
+  },
+  {
+   "input": "minutes_saved_per_week",
+   "label": "Extra time saved per trained person",
+   "unit": "minutes per week",
+   "setting": "World Bank randomized trial",
+   "value": 0.0,
+   "is_base": false,
+   "source_id": "I3",
+   "benefit": 0.0,
+   "cost": 1358.3500000000001,
+   "net": -1358.3500000000001,
+   "back_per_dollar": 0.0,
+   "roi_pct": -100.0,
+   "break_even_minutes": 46.83494476130275
+  },
+  {
+   "input": "minutes_saved_per_week",
+   "label": "Extra time saved per trained person",
+   "unit": "minutes per week",
+   "setting": "LSE and Protiviti survey: adjusted, read from a chart",
+   "value": 45.0,
+   "is_base": false,
+   "source_id": "I17",
+   "benefit": 1305.13125,
+   "cost": 1358.3500000000001,
+   "net": -53.21875000000023,
+   "back_per_dollar": 0.9608210328707621,
+   "roi_pct": -3.9178967129237843,
+   "break_even_minutes": 46.83494476130275
+  },
+  {
+   "input": "minutes_saved_per_week",
+   "label": "Extra time saved per trained person",
+   "unit": "minutes per week",
+   "setting": "LSE and Protiviti survey: raw difference, same survey",
+   "value": 199.8,
+   "is_base": false,
+   "source_id": "I16",
+   "benefit": 5794.78275,
+   "cost": 1358.3500000000001,
+   "net": 4436.43275,
+   "back_per_dollar": 4.266045385946184,
+   "roi_pct": 326.6045385946184,
+   "break_even_minutes": 46.83494476130275
+  },
+  {
+   "input": "share_used",
+   "label": "Share of saved time put to work",
+   "unit": "share from 0 to 1",
+   "setting": "LSE and Protiviti survey",
+   "value": 0.72,
+   "is_base": false,
+   "source_id": "I7",
+   "benefit": 417.64199999999994,
+   "cost": 1358.3500000000001,
+   "net": -940.7080000000002,
+   "back_per_dollar": 0.30746273051864387,
+   "roi_pct": -69.25372694813562,
+   "break_even_minutes": 32.52426719534913
+  },
+  {
+   "input": "course_hours",
+   "label": "Length of the training",
+   "unit": "hours per person",
+   "setting": "BBVA bank trial course",
+   "value": 3.0,
+   "is_base": false,
+   "source_id": "I9",
+   "benefit": 290.02916666666664,
+   "cost": 582.1500000000001,
+   "net": -292.12083333333345,
+   "back_per_dollar": 0.4982034985255803,
+   "roi_pct": -50.17965014744197,
+   "break_even_minutes": 20.072119183415463
+  },
+  {
+   "input": "course_hours",
+   "label": "Length of the training",
+   "unit": "hours per person",
+   "setting": "Forrester model for new Copilot users",
+   "value": 10.0,
+   "is_base": false,
+   "source_id": "I10",
+   "benefit": 290.02916666666664,
+   "cost": 1940.5,
+   "net": -1650.4708333333333,
+   "back_per_dollar": 0.1494610495576741,
+   "roi_pct": -85.05389504423259,
+   "break_even_minutes": 66.9070639447182
+  },
+  {
+   "input": "course_hours",
+   "label": "Length of the training",
+   "unit": "hours per person",
+   "setting": "Advanced AI literacy",
+   "value": 20.0,
+   "is_base": false,
+   "source_id": "I11",
+   "benefit": 290.02916666666664,
+   "cost": 3881.0,
+   "net": -3590.9708333333333,
+   "back_per_dollar": 0.07473052477883706,
+   "roi_pct": -92.52694752211629,
+   "break_even_minutes": 133.8141278894364
+  },
+  {
+   "input": "learning_cost_per_hour",
+   "label": "Cost of providing an hour of learning",
+   "unit": "US dollars per hour",
+   "setting": "ATD yearly spend divided by yearly hours",
+   "value": 50.66,
+   "is_base": false,
+   "source_id": "I13",
+   "benefit": 290.02916666666664,
+   "cost": 872.9699999999999,
+   "net": -582.9408333333333,
+   "back_per_dollar": 0.3322326845901539,
+   "roi_pct": -66.77673154098461,
+   "break_even_minutes": 30.09938655594983
+  },
+  {
+   "input": "license_per_year",
+   "label": "AI tool license",
+   "unit": "US dollars per person per year",
+   "setting": "Microsoft 365 Copilot list price",
+   "value": 360.0,
+   "is_base": false,
+   "source_id": "I15",
+   "benefit": 290.02916666666664,
+   "cost": 1718.3500000000001,
+   "net": -1428.3208333333334,
+   "back_per_dollar": 0.1687835229532206,
+   "roi_pct": -83.12164770467794,
+   "break_even_minutes": 59.2474894766331
+  }
+ ],
+ "combinations": {
+  "all_favourable": {
+   "values": {
+    "minutes_saved_per_week": 199.8,
+    "weeks_worked": 47.0,
+    "hourly_cost": 74.05,
+    "share_used": 0.72,
+    "course_hours": 3.0,
+    "learning_cost_per_hour": 50.66,
+    "license_per_year": 0.0
+   },
+   "benefit": 8344.48716,
+   "cost": 374.13,
+   "net": 7970.3571600000005,
+   "back_per_dollar": 22.30371036805389,
+   "roi_pct": 2130.3710368053885,
+   "break_even_minutes": 8.958150760699356
+  },
+  "all_unfavourable": {
+   "values": {
+    "minutes_saved_per_week": 0.0,
+    "weeks_worked": 47.0,
+    "hourly_cost": 74.05,
+    "share_used": 0.5,
+    "course_hours": 20.0,
+    "learning_cost_per_hour": 120.0,
+    "license_per_year": 360.0
+   },
+   "benefit": 0.0,
+   "cost": 4241.0,
+   "net": -4241.0,
+   "back_per_dollar": 0.0,
+   "roi_pct": -100.0,
+   "break_even_minutes": 146.22667260476678
+  },
+  "number_tested": 192,
+  "by_time_saved": [
+   {
+    "setting": "World Bank randomized trial",
+    "value": 0.0,
+    "is_base": false,
+    "source_id": "I3",
+    "number_tested": 32,
+    "number_paying_back": 0,
+    "best": {
+     "values": {
+      "minutes_saved_per_week": 0.0,
+      "weeks_worked": 47.0,
+      "hourly_cost": 74.05,
+      "share_used": 0.72,
+      "course_hours": 3.0,
+      "learning_cost_per_hour": 50.66,
+      "license_per_year": 0.0
+     },
+     "benefit": 0.0,
+     "cost": 374.13,
+     "net": -374.13,
+     "back_per_dollar": 0.0,
+     "roi_pct": -100.0,
+     "break_even_minutes": 8.958150760699356
+    },
+    "worst": {
+     "values": {
+      "minutes_saved_per_week": 0.0,
+      "weeks_worked": 47.0,
+      "hourly_cost": 74.05,
+      "share_used": 0.5,
+      "course_hours": 20.0,
+      "learning_cost_per_hour": 120.0,
+      "license_per_year": 360.0
+     },
+     "benefit": 0.0,
+     "cost": 4241.0,
+     "net": -4241.0,
+     "back_per_dollar": 0.0,
+     "roi_pct": -100.0,
+     "break_even_minutes": 146.22667260476678
+    }
+   },
+   {
+    "setting": "Low end of the Home Office 95% range",
+    "value": 7.6,
+    "is_base": false,
+    "source_id": "I2",
+    "number_tested": 32,
+    "number_paying_back": 0,
+    "best": {
+     "values": {
+      "minutes_saved_per_week": 7.6,
+      "weeks_worked": 47.0,
+      "hourly_cost": 74.05,
+      "share_used": 0.72,
+      "course_hours": 3.0,
+      "learning_cost_per_hour": 50.66,
+      "license_per_year": 0.0
+     },
+     "benefit": 317.40791999999993,
+     "cost": 374.13,
+     "net": -56.72208000000006,
+     "back_per_dollar": 0.8483893833694168,
+     "roi_pct": -15.161061663058312,
+     "break_even_minutes": 8.958150760699356
+    },
+    "worst": {
+     "values": {
+      "minutes_saved_per_week": 7.6,
+      "weeks_worked": 47.0,
+      "hourly_cost": 74.05,
+      "share_used": 0.5,
+      "course_hours": 20.0,
+      "learning_cost_per_hour": 120.0,
+      "license_per_year": 360.0
+     },
+     "benefit": 220.42216666666664,
+     "cost": 4241.0,
+     "net": -4020.5778333333333,
+     "back_per_dollar": 0.05197410201996384,
+     "roi_pct": -94.80258979800361,
+     "break_even_minutes": 146.22667260476678
+    }
+   },
+   {
+    "setting": "UK Home Office: training put into practice",
+    "value": 10.0,
+    "is_base": true,
+    "source_id": "I1",
+    "number_tested": 32,
+    "number_paying_back": 1,
+    "best": {
+     "values": {
+      "minutes_saved_per_week": 10.0,
+      "weeks_worked": 47.0,
+      "hourly_cost": 74.05,
+      "share_used": 0.72,
+      "course_hours": 3.0,
+      "learning_cost_per_hour": 50.66,
+      "license_per_year": 0.0
+     },
+     "benefit": 417.64199999999994,
+     "cost": 374.13,
+     "net": 43.511999999999944,
+     "back_per_dollar": 1.1163018202229171,
+     "roi_pct": 11.630182022291702,
+     "break_even_minutes": 8.958150760699356
+    },
+    "worst": {
+     "values": {
+      "minutes_saved_per_week": 10.0,
+      "weeks_worked": 47.0,
+      "hourly_cost": 74.05,
+      "share_used": 0.5,
+      "course_hours": 20.0,
+      "learning_cost_per_hour": 120.0,
+      "license_per_year": 360.0
+     },
+     "benefit": 290.02916666666664,
+     "cost": 4241.0,
+     "net": -3950.9708333333333,
+     "back_per_dollar": 0.06838697634205769,
+     "roi_pct": -93.16130236579423,
+     "break_even_minutes": 146.22667260476678
+    }
+   },
+   {
+    "setting": "High end of the Home Office 95% range",
+    "value": 12.4,
+    "is_base": false,
+    "source_id": "I2",
+    "number_tested": 32,
+    "number_paying_back": 1,
+    "best": {
+     "values": {
+      "minutes_saved_per_week": 12.4,
+      "weeks_worked": 47.0,
+      "hourly_cost": 74.05,
+      "share_used": 0.72,
+      "course_hours": 3.0,
+      "learning_cost_per_hour": 50.66,
+      "license_per_year": 0.0
+     },
+     "benefit": 517.87608,
+     "cost": 374.13,
+     "net": 143.74608,
+     "back_per_dollar": 1.3842142570764173,
+     "roi_pct": 38.42142570764173,
+     "break_even_minutes": 8.958150760699356
+    },
+    "worst": {
+     "values": {
+      "minutes_saved_per_week": 12.4,
+      "weeks_worked": 47.0,
+      "hourly_cost": 74.05,
+      "share_used": 0.5,
+      "course_hours": 20.0,
+      "learning_cost_per_hour": 120.0,
+      "license_per_year": 360.0
+     },
+     "benefit": 359.63616666666667,
+     "cost": 4241.0,
+     "net": -3881.3638333333333,
+     "back_per_dollar": 0.08479985066415154,
+     "roi_pct": -91.52001493358485,
+     "break_even_minutes": 146.22667260476678
+    }
+   },
+   {
+    "setting": "LSE and Protiviti survey: adjusted, read from a chart",
+    "value": 45.0,
+    "is_base": false,
+    "source_id": "I17",
+    "number_tested": 32,
+    "number_paying_back": 17,
+    "best": {
+     "values": {
+      "minutes_saved_per_week": 45.0,
+      "weeks_worked": 47.0,
+      "hourly_cost": 74.05,
+      "share_used": 0.72,
+      "course_hours": 3.0,
+      "learning_cost_per_hour": 50.66,
+      "license_per_year": 0.0
+     },
+     "benefit": 1879.389,
+     "cost": 374.13,
+     "net": 1505.259,
+     "back_per_dollar": 5.023358191003127,
+     "roi_pct": 402.33581910031273,
+     "break_even_minutes": 8.958150760699356
+    },
+    "worst": {
+     "values": {
+      "minutes_saved_per_week": 45.0,
+      "weeks_worked": 47.0,
+      "hourly_cost": 74.05,
+      "share_used": 0.5,
+      "course_hours": 20.0,
+      "learning_cost_per_hour": 120.0,
+      "license_per_year": 360.0
+     },
+     "benefit": 1305.13125,
+     "cost": 4241.0,
+     "net": -2935.86875,
+     "back_per_dollar": 0.3077413935392596,
+     "roi_pct": -69.22586064607404,
+     "break_even_minutes": 146.22667260476678
+    }
+   },
+   {
+    "setting": "LSE and Protiviti survey: raw difference, same survey",
+    "value": 199.8,
+    "is_base": false,
+    "source_id": "I16",
+    "number_tested": 32,
+    "number_paying_back": 32,
+    "best": {
+     "values": {
+      "minutes_saved_per_week": 199.8,
+      "weeks_worked": 47.0,
+      "hourly_cost": 74.05,
+      "share_used": 0.72,
+      "course_hours": 3.0,
+      "learning_cost_per_hour": 50.66,
+      "license_per_year": 0.0
+     },
+     "benefit": 8344.48716,
+     "cost": 374.13,
+     "net": 7970.3571600000005,
+     "back_per_dollar": 22.30371036805389,
+     "roi_pct": 2130.3710368053885,
+     "break_even_minutes": 8.958150760699356
+    },
+    "worst": {
+     "values": {
+      "minutes_saved_per_week": 199.8,
+      "weeks_worked": 47.0,
+      "hourly_cost": 74.05,
+      "share_used": 0.5,
+      "course_hours": 20.0,
+      "learning_cost_per_hour": 120.0,
+      "license_per_year": 360.0
+     },
+     "benefit": 5794.78275,
+     "cost": 4241.0,
+     "net": 1553.7827500000003,
+     "back_per_dollar": 1.3663717873143126,
+     "roi_pct": 36.63717873143128,
+     "break_even_minutes": 146.22667260476678
+    }
+   }
+  ],
+  "pays_back": [
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 8344.48716,
+    "cost": 374.13,
+    "net": 7970.3571600000005,
+    "back_per_dollar": 22.30371036805389,
+    "roi_pct": 2130.3710368053885,
+    "break_even_minutes": 8.958150760699356
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 5794.78275,
+    "cost": 374.13,
+    "net": 5420.65275,
+    "back_per_dollar": 15.488687755592977,
+    "roi_pct": 1448.8687755592978,
+    "break_even_minutes": 12.89973709540707
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 0.0
+    },
+    "benefit": 8344.48716,
+    "cost": 582.1500000000001,
+    "net": 7762.337160000001,
+    "back_per_dollar": 14.33391249677918,
+    "roi_pct": 1333.391249677918,
+    "break_even_minutes": 13.93897165514963
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 8344.48716,
+    "cost": 734.13,
+    "net": 7610.3571600000005,
+    "back_per_dollar": 11.3664979771975,
+    "roi_pct": 1036.64979771975,
+    "break_even_minutes": 17.57797347967877
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 0.0
+    },
+    "benefit": 5794.78275,
+    "cost": 582.1500000000001,
+    "net": 5212.632750000001,
+    "back_per_dollar": 9.954105900541096,
+    "roi_pct": 895.4105900541098,
+    "break_even_minutes": 20.072119183415463
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 8344.48716,
+    "cost": 872.9699999999999,
+    "net": 7471.51716,
+    "back_per_dollar": 9.558733014880238,
+    "roi_pct": 855.8733014880238,
+    "break_even_minutes": 20.90235177496516
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 360.0
+    },
+    "benefit": 8344.48716,
+    "cost": 942.1500000000001,
+    "net": 7402.337160000001,
+    "back_per_dollar": 8.856856296768031,
+    "roi_pct": 785.6856296768032,
+    "break_even_minutes": 22.558794374129043
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 5794.78275,
+    "cost": 734.13,
+    "net": 5060.65275,
+    "back_per_dollar": 7.893401373053819,
+    "roi_pct": 689.3401373053819,
+    "break_even_minutes": 25.312281810737424
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 8344.48716,
+    "cost": 1232.9699999999998,
+    "net": 7111.517160000001,
+    "back_per_dollar": 6.767794155575563,
+    "roi_pct": 576.7794155575564,
+    "break_even_minutes": 29.522174493944572
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 10.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 8344.48716,
+    "cost": 1247.1,
+    "net": 7097.38716,
+    "back_per_dollar": 6.6911131104161665,
+    "roi_pct": 569.1113110416167,
+    "break_even_minutes": 29.860502535664516
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 5794.78275,
+    "cost": 872.9699999999999,
+    "net": 4921.81275,
+    "back_per_dollar": 6.638009038111276,
+    "roi_pct": 563.8009038111276,
+    "break_even_minutes": 30.09938655594983
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 360.0
+    },
+    "benefit": 5794.78275,
+    "cost": 942.1500000000001,
+    "net": 4852.632750000001,
+    "back_per_dollar": 6.150594650533354,
+    "roi_pct": 515.0594650533355,
+    "break_even_minutes": 32.484663898745815
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 0.0
+    },
+    "benefit": 8344.48716,
+    "cost": 1358.3500000000001,
+    "net": 6986.13716,
+    "back_per_dollar": 6.143105355762506,
+    "roi_pct": 514.3105355762506,
+    "break_even_minutes": 32.52426719534913
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 10.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 8344.48716,
+    "cost": 1607.1,
+    "net": 6737.38716,
+    "back_per_dollar": 5.1922638043681175,
+    "roi_pct": 419.22638043681167,
+    "break_even_minutes": 38.48032525464393
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 1879.389,
+    "cost": 374.13,
+    "net": 1505.259,
+    "back_per_dollar": 5.023358191003127,
+    "roi_pct": 402.33581910031273,
+    "break_even_minutes": 8.958150760699356
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 360.0
+    },
+    "benefit": 8344.48716,
+    "cost": 1718.3500000000001,
+    "net": 6626.13716,
+    "back_per_dollar": 4.856104495591701,
+    "roi_pct": 385.6104495591701,
+    "break_even_minutes": 41.144089914328546
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 5794.78275,
+    "cost": 1232.9699999999998,
+    "net": 4561.812750000001,
+    "back_per_dollar": 4.69985705248303,
+    "roi_pct": 369.985705248303,
+    "break_even_minutes": 42.511931271280176
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 10.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 5794.78275,
+    "cost": 1247.1,
+    "net": 4547.68275,
+    "back_per_dollar": 4.646606326677893,
+    "roi_pct": 364.6606326677893,
+    "break_even_minutes": 42.9991236513569
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 10.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 0.0
+    },
+    "benefit": 8344.48716,
+    "cost": 1940.5,
+    "net": 6403.987160000001,
+    "back_per_dollar": 4.300173749033754,
+    "roi_pct": 330.01737490337547,
+    "break_even_minutes": 46.463238850498755
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 0.0
+    },
+    "benefit": 5794.78275,
+    "cost": 1358.3500000000001,
+    "net": 4436.43275,
+    "back_per_dollar": 4.266045385946184,
+    "roi_pct": 326.6045385946184,
+    "break_even_minutes": 46.83494476130275
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 10.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 360.0
+    },
+    "benefit": 8344.48716,
+    "cost": 2300.5,
+    "net": 6043.987160000001,
+    "back_per_dollar": 3.6272493631819174,
+    "roi_pct": 262.72493631819174,
+    "break_even_minutes": 55.08306156947817
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 10.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 5794.78275,
+    "cost": 1607.1,
+    "net": 4187.68275,
+    "back_per_dollar": 3.6057387530334144,
+    "roi_pct": 260.5738753033414,
+    "break_even_minutes": 55.41166836668725
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 1305.13125,
+    "cost": 374.13,
+    "net": 931.0012499999999,
+    "back_per_dollar": 3.488443188196616,
+    "roi_pct": 248.84431881966157,
+    "break_even_minutes": 12.89973709540707
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 360.0
+    },
+    "benefit": 5794.78275,
+    "cost": 1718.3500000000001,
+    "net": 4076.43275,
+    "back_per_dollar": 3.3722947886053483,
+    "roi_pct": 237.22947886053478,
+    "break_even_minutes": 59.2474894766331
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 20.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 8344.48716,
+    "cost": 2494.2,
+    "net": 5850.287160000001,
+    "back_per_dollar": 3.3455565552080833,
+    "roi_pct": 234.55565552080833,
+    "break_even_minutes": 59.72100507132903
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 0.0
+    },
+    "benefit": 1879.389,
+    "cost": 582.1500000000001,
+    "net": 1297.2389999999998,
+    "back_per_dollar": 3.2283586704457607,
+    "roi_pct": 222.83586704457608,
+    "break_even_minutes": 13.93897165514963
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 10.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 0.0
+    },
+    "benefit": 5794.78275,
+    "cost": 1940.5,
+    "net": 3854.2827500000003,
+    "back_per_dollar": 2.9862317701623295,
+    "roi_pct": 198.62317701623294,
+    "break_even_minutes": 66.9070639447182
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 20.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 8344.48716,
+    "cost": 2854.2,
+    "net": 5490.287160000001,
+    "back_per_dollar": 2.923581795249107,
+    "roi_pct": 192.3581795249107,
+    "break_even_minutes": 68.34082779030845
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 1879.389,
+    "cost": 734.13,
+    "net": 1145.259,
+    "back_per_dollar": 2.5600220669363734,
+    "roi_pct": 156.0022066936374,
+    "break_even_minutes": 17.57797347967877
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 10.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 360.0
+    },
+    "benefit": 5794.78275,
+    "cost": 2300.5,
+    "net": 3494.2827500000003,
+    "back_per_dollar": 2.518923168876331,
+    "roi_pct": 151.89231688763314,
+    "break_even_minutes": 79.31960866004856
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 20.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 5794.78275,
+    "cost": 2494.2,
+    "net": 3300.5827500000005,
+    "back_per_dollar": 2.3233031633389465,
+    "roi_pct": 132.33031633389467,
+    "break_even_minutes": 85.9982473027138
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 0.0
+    },
+    "benefit": 1305.13125,
+    "cost": 582.1500000000001,
+    "net": 722.9812499999998,
+    "back_per_dollar": 2.241915743365112,
+    "roi_pct": 124.19157433651115,
+    "break_even_minutes": 20.072119183415463
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 1879.389,
+    "cost": 872.9699999999999,
+    "net": 1006.419,
+    "back_per_dollar": 2.1528677961441973,
+    "roi_pct": 115.28677961441976,
+    "break_even_minutes": 20.90235177496516
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 20.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 0.0
+    },
+    "benefit": 8344.48716,
+    "cost": 3881.0,
+    "net": 4463.487160000001,
+    "back_per_dollar": 2.150086874516877,
+    "roi_pct": 115.00868745168773,
+    "break_even_minutes": 92.92647770099751
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 20.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 5794.78275,
+    "cost": 2854.2,
+    "net": 2940.5827500000005,
+    "back_per_dollar": 2.0302651355896577,
+    "roi_pct": 103.02651355896575,
+    "break_even_minutes": 98.41079201804416
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 360.0
+    },
+    "benefit": 1879.389,
+    "cost": 942.1500000000001,
+    "net": 937.2389999999998,
+    "back_per_dollar": 1.9947874542270336,
+    "roi_pct": 99.47874542270337,
+    "break_even_minutes": 22.558794374129043
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 20.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 360.0
+    },
+    "benefit": 8344.48716,
+    "cost": 4241.0,
+    "net": 4103.487160000001,
+    "back_per_dollar": 1.9675753737326103,
+    "roi_pct": 96.75753737326104,
+    "break_even_minutes": 101.54630041997693
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 1305.13125,
+    "cost": 734.13,
+    "net": 571.0012499999999,
+    "back_per_dollar": 1.7777931020391482,
+    "roi_pct": 77.77931020391483,
+    "break_even_minutes": 25.312281810737424
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 1879.389,
+    "cost": 1232.9699999999998,
+    "net": 646.4190000000001,
+    "back_per_dollar": 1.524277962967469,
+    "roi_pct": 52.4277962967469,
+    "break_even_minutes": 29.522174493944572
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 10.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 1879.389,
+    "cost": 1247.1,
+    "net": 632.289,
+    "back_per_dollar": 1.5070074573009382,
+    "roi_pct": 50.70074573009382,
+    "break_even_minutes": 29.860502535664516
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 1305.13125,
+    "cost": 872.9699999999999,
+    "net": 432.16125,
+    "back_per_dollar": 1.4950470806556926,
+    "roi_pct": 49.50470806556927,
+    "break_even_minutes": 30.09938655594983
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 20.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 0.0
+    },
+    "benefit": 5794.78275,
+    "cost": 3881.0,
+    "net": 1913.7827500000003,
+    "back_per_dollar": 1.4931158850811648,
+    "roi_pct": 49.31158850811647,
+    "break_even_minutes": 133.8141278894364
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 360.0
+    },
+    "benefit": 1305.13125,
+    "cost": 942.1500000000001,
+    "net": 362.9812499999998,
+    "back_per_dollar": 1.38526906543544,
+    "roi_pct": 38.526906543544,
+    "break_even_minutes": 32.484663898745815
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 12.4,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 517.87608,
+    "cost": 374.13,
+    "net": 143.74608,
+    "back_per_dollar": 1.3842142570764173,
+    "roi_pct": 38.42142570764173,
+    "break_even_minutes": 8.958150760699356
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 0.0
+    },
+    "benefit": 1879.389,
+    "cost": 1358.3500000000001,
+    "net": 521.0389999999998,
+    "back_per_dollar": 1.3835822873338974,
+    "roi_pct": 38.35822873338975,
+    "break_even_minutes": 32.52426719534913
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 199.8,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 20.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 360.0
+    },
+    "benefit": 5794.78275,
+    "cost": 4241.0,
+    "net": 1553.7827500000003,
+    "back_per_dollar": 1.3663717873143126,
+    "roi_pct": 36.63717873143128,
+    "break_even_minutes": 146.22667260476678
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 10.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 1879.389,
+    "cost": 1607.1,
+    "net": 272.289,
+    "back_per_dollar": 1.1694287847675937,
+    "roi_pct": 16.94287847675938,
+    "break_even_minutes": 38.48032525464393
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 10.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 3.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 417.64199999999994,
+    "cost": 374.13,
+    "net": 43.511999999999944,
+    "back_per_dollar": 1.1163018202229171,
+    "roi_pct": 11.630182022291702,
+    "break_even_minutes": 8.958150760699356
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.72,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 120.0,
+     "license_per_year": 360.0
+    },
+    "benefit": 1879.389,
+    "cost": 1718.3500000000001,
+    "net": 161.03899999999976,
+    "back_per_dollar": 1.0937172287368695,
+    "roi_pct": 9.371722873686952,
+    "break_even_minutes": 41.144089914328546
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 7.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 360.0
+    },
+    "benefit": 1305.13125,
+    "cost": 1232.9699999999998,
+    "net": 72.16125000000011,
+    "back_per_dollar": 1.0585263631718533,
+    "roi_pct": 5.852636317185342,
+    "break_even_minutes": 42.511931271280176
+   },
+   {
+    "values": {
+     "minutes_saved_per_week": 45.0,
+     "weeks_worked": 47.0,
+     "hourly_cost": 74.05,
+     "share_used": 0.5,
+     "course_hours": 10.0,
+     "learning_cost_per_hour": 50.66,
+     "license_per_year": 0.0
+    },
+    "benefit": 1305.13125,
+    "cost": 1247.1,
+    "net": 58.03125,
+    "back_per_dollar": 1.046532956458985,
+    "roi_pct": 4.653295645898485,
+    "break_even_minutes": 42.9991236513569
+   }
+  ]
+ },
+ "industry": {
+  "industry": "Finance and Insurance",
+  "workers": 6281650,
+  "mean_pay": 100840,
+  "median_pay": 77030,
+  "workers_in_roles": 6272100,
+  "roles": 258
+ },
+ "groups": [
+  {
+   "group_name": "Business and Financial Operations",
+   "workers": 1805940,
+   "mean_pay": 106300,
+   "median_pay": 87290,
+   "counted_workers": 1805940,
+   "very_high_workers": 1788180,
+   "very_high_share_pct": 99.0
+  },
+  {
+   "group_name": "Office and Administrative Support",
+   "workers": 1857160,
+   "mean_pay": 53820,
+   "median_pay": 48360,
+   "counted_workers": 1856980,
+   "very_high_workers": 1488780,
+   "very_high_share_pct": 80.2
+  },
+  {
+   "group_name": "Sales and Related",
+   "workers": 1046780,
+   "mean_pay": 93150,
+   "median_pay": 70010,
+   "counted_workers": 1046100,
+   "very_high_workers": 1038410,
+   "very_high_share_pct": 99.3
+  },
+  {
+   "group_name": "Computer and Mathematical",
+   "workers": 532280,
+   "mean_pay": 125390,
+   "median_pay": 126090,
+   "counted_workers": 531970,
+   "very_high_workers": 531970,
+   "very_high_share_pct": 100.0
+  },
+  {
+   "group_name": "Management",
+   "workers": 798250,
+   "mean_pay": 190880,
+   "median_pay": 168430,
+   "counted_workers": 798180,
+   "very_high_workers": 417580,
+   "very_high_share_pct": 52.3
+  },
+  {
+   "group_name": "Legal",
+   "workers": 62840,
+   "mean_pay": 151950,
+   "median_pay": 121240,
+   "counted_workers": 62810,
+   "very_high_workers": 35810,
+   "very_high_share_pct": 57.0
+  },
+  {
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 23790,
+   "mean_pay": 96760,
+   "median_pay": 85970,
+   "counted_workers": 23630,
+   "very_high_workers": 22800,
+   "very_high_share_pct": 96.5
+  },
+  {
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 82410,
+   "mean_pay": 92080,
+   "median_pay": 87590,
+   "counted_workers": 82180,
+   "very_high_workers": 7270,
+   "very_high_share_pct": 8.8
+  },
+  {
+   "group_name": "Community and Social Service",
+   "workers": 19640,
+   "mean_pay": 71490,
+   "median_pay": 72530,
+   "counted_workers": 19160,
+   "very_high_workers": 3110,
+   "very_high_share_pct": 16.2
+  },
+  {
+   "group_name": "Life, Physical, and Social Science",
+   "workers": 4740,
+   "mean_pay": 128230,
+   "median_pay": 109680,
+   "counted_workers": 4500,
+   "very_high_workers": 2690,
+   "very_high_share_pct": 59.8
+  },
+  {
+   "group_name": "Architecture and Engineering",
+   "workers": 5140,
+   "mean_pay": 124160,
+   "median_pay": 122090,
+   "counted_workers": 2770,
+   "very_high_workers": 1630,
+   "very_high_share_pct": 58.8
+  },
+  {
+   "group_name": "Educational Instruction and Library",
+   "workers": 870,
+   "mean_pay": 83120,
+   "median_pay": 82300,
+   "counted_workers": 370,
+   "very_high_workers": 370,
+   "very_high_share_pct": 100.0
+  },
+  {
+   "group_name": "Personal Care and Service",
+   "workers": 1550,
+   "mean_pay": null,
+   "median_pay": null,
+   "counted_workers": 100,
+   "very_high_workers": 60,
+   "very_high_share_pct": 60.0
+  },
+  {
+   "group_name": "Installation, Maintenance, and Repair",
+   "workers": 13540,
+   "mean_pay": 78130,
+   "median_pay": 60120,
+   "counted_workers": 13250,
+   "very_high_workers": 0,
+   "very_high_share_pct": 0.0
+  },
+  {
+   "group_name": "Protective Service",
+   "workers": 9670,
+   "mean_pay": 70000,
+   "median_pay": 64780,
+   "counted_workers": 9670,
+   "very_high_workers": 0,
+   "very_high_share_pct": 0.0
+  },
+  {
+   "group_name": "Building and Grounds Cleaning and Maintenance",
+   "workers": 6680,
+   "mean_pay": 41000,
+   "median_pay": 37970,
+   "counted_workers": 6340,
+   "very_high_workers": 0,
+   "very_high_share_pct": 0.0
+  },
+  {
+   "group_name": "Transportation and Material Moving",
+   "workers": 3690,
+   "mean_pay": 85350,
+   "median_pay": 48310,
+   "counted_workers": 2690,
+   "very_high_workers": 0,
+   "very_high_share_pct": 0.0
+  },
+  {
+   "group_name": "Healthcare Support",
+   "workers": 3050,
+   "mean_pay": 45090,
+   "median_pay": 43800,
+   "counted_workers": 2510,
+   "very_high_workers": 0,
+   "very_high_share_pct": 0.0
+  },
+  {
+   "group_name": "Production",
+   "workers": 1500,
+   "mean_pay": 61510,
+   "median_pay": 53030,
+   "counted_workers": 1290,
+   "very_high_workers": 0,
+   "very_high_share_pct": 0.0
+  },
+  {
+   "group_name": "Food Preparation and Serving Related",
+   "workers": 950,
+   "mean_pay": 42400,
+   "median_pay": 32150,
+   "counted_workers": 640,
+   "very_high_workers": 0,
+   "very_high_share_pct": 0.0
+  },
+  {
+   "group_name": "Construction and Extraction",
+   "workers": 850,
+   "mean_pay": 80470,
+   "median_pay": 74450,
+   "counted_workers": 730,
+   "very_high_workers": 0,
+   "very_high_share_pct": 0.0
+  },
+  {
+   "group_name": "Farming, Fishing, and Forestry",
+   "workers": 330,
+   "mean_pay": 48520,
+   "median_pay": 37860,
+   "counted_workers": 290,
+   "very_high_workers": 0,
+   "very_high_share_pct": 0.0
+  }
+ ],
+ "roles": [
+  {
+   "role_code": "43-4051",
+   "role_name": "Customer Service Representatives",
+   "group_name": "Office and Administrative Support",
+   "workers": 481180,
+   "median_pay": 47550,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -5.3,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "41-3021",
+   "role_name": "Insurance Sales Agents",
+   "group_name": "Sales and Related",
+   "workers": 464330,
+   "median_pay": 62260,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 3.3,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "41-3031",
+   "role_name": "Securities, Commodities, and Financial Services Sales Agents",
+   "group_name": "Sales and Related",
+   "workers": 462790,
+   "median_pay": 78160,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 1.4,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "43-3071",
+   "role_name": "Tellers",
+   "group_name": "Office and Administrative Support",
+   "workers": 321310,
+   "median_pay": 43060,
+   "bls_ai_exposure": "High",
+   "growth_pct": -13.2,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "11-3031",
+   "role_name": "Financial Managers",
+   "group_name": "Management",
+   "workers": 267070,
+   "median_pay": 169980,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 9.7,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "13-2052",
+   "role_name": "Personal Financial Advisors",
+   "group_name": "Business and Financial Operations",
+   "workers": 248380,
+   "median_pay": 106810,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 1.4,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "13-1031",
+   "role_name": "Claims Adjusters, Examiners, and Investigators",
+   "group_name": "Business and Financial Operations",
+   "workers": 244760,
+   "median_pay": 76940,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -5.5,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "13-2072",
+   "role_name": "Loan Officers",
+   "group_name": "Business and Financial Operations",
+   "workers": 230620,
+   "median_pay": 76210,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 1.1,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "11-1021",
+   "role_name": "General and Operations Managers",
+   "group_name": "Management",
+   "workers": 204520,
+   "median_pay": 139340,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.0,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "43-1011",
+   "role_name": "First-Line Supervisors of Office and Administrative Support Workers",
+   "group_name": "Office and Administrative Support",
+   "workers": 176160,
+   "median_pay": 75030,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 0.1,
+   "growth_wording": "Little or no change"
+  },
+  {
+   "role_code": "43-9041",
+   "role_name": "Insurance Claims and Policy Processing Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 170640,
+   "median_pay": 49850,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -1.9,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "15-1252",
+   "role_name": "Software Developers",
+   "group_name": "Computer and Mathematical",
+   "workers": 167990,
+   "median_pay": 135460,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 10.2,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "13-2051",
+   "role_name": "Financial and Investment Analysts",
+   "group_name": "Business and Financial Operations",
+   "workers": 155230,
+   "median_pay": 107030,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 7.2,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "43-4131",
+   "role_name": "Loan Interviewers and Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 141310,
+   "median_pay": 49900,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -2.4,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "13-1111",
+   "role_name": "Management Analysts",
+   "group_name": "Business and Financial Operations",
+   "workers": 121150,
+   "median_pay": 100300,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 10.1,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "13-2011",
+   "role_name": "Accountants and Auditors",
+   "group_name": "Business and Financial Operations",
+   "workers": 119450,
+   "median_pay": 93290,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 5.0,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "43-9061",
+   "role_name": "Office Clerks, General",
+   "group_name": "Office and Administrative Support",
+   "workers": 101610,
+   "median_pay": 47220,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -6.0,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "13-2053",
+   "role_name": "Insurance Underwriters",
+   "group_name": "Business and Financial Operations",
+   "workers": 99060,
+   "median_pay": 81420,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -3.8,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "13-1161",
+   "role_name": "Market Research Analysts and Marketing Specialists",
+   "group_name": "Business and Financial Operations",
+   "workers": 85630,
+   "median_pay": 94330,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 7.0,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "43-6014",
+   "role_name": "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+   "group_name": "Office and Administrative Support",
+   "workers": 84600,
+   "median_pay": 49850,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -6.0,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "43-3031",
+   "role_name": "Bookkeeping, Accounting, and Auditing Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 83380,
+   "median_pay": 50750,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -5.6,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "11-3021",
+   "role_name": "Computer and Information Systems Managers",
+   "group_name": "Management",
+   "workers": 81490,
+   "median_pay": 182510,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 15.8,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "13-1199",
+   "role_name": "Other business operations specialists",
+   "group_name": "Business and Financial Operations",
+   "workers": 75090,
+   "median_pay": 81680,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 3.9,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "15-1211",
+   "role_name": "Computer Systems Analysts",
+   "group_name": "Computer and Mathematical",
+   "workers": 64570,
+   "median_pay": 106000,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 7.9,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "11-2022",
+   "role_name": "Sales Managers",
+   "group_name": "Management",
+   "workers": 61530,
+   "median_pay": 174440,
+   "bls_ai_exposure": "High",
+   "growth_pct": 4.5,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "43-6011",
+   "role_name": "Executive Secretaries and Executive Administrative Assistants",
+   "group_name": "Office and Administrative Support",
+   "workers": 59220,
+   "median_pay": 80800,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 0.0,
+   "growth_wording": "Little or no change"
+  },
+  {
+   "role_code": "29-1141",
+   "role_name": "Registered Nurses",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 54500,
+   "median_pay": 92120,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.6,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "13-1071",
+   "role_name": "Human Resources Specialists",
+   "group_name": "Business and Financial Operations",
+   "workers": 51120,
+   "median_pay": 85450,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 6.4,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "13-1082",
+   "role_name": "Project Management Specialists",
+   "group_name": "Business and Financial Operations",
+   "workers": 48310,
+   "median_pay": 120700,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 6.7,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "11-9199",
+   "role_name": "Other managers",
+   "group_name": "Management",
+   "workers": 47700,
+   "median_pay": 166450,
+   "bls_ai_exposure": "High",
+   "growth_pct": 4.9,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "15-2051",
+   "role_name": "Data Scientists",
+   "group_name": "Computer and Mathematical",
+   "workers": 46730,
+   "median_pay": 124770,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 34.6,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "13-1041",
+   "role_name": "Compliance Officers",
+   "group_name": "Business and Financial Operations",
+   "workers": 46460,
+   "median_pay": 82310,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 3.8,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "13-2041",
+   "role_name": "Credit Analysts",
+   "group_name": "Business and Financial Operations",
+   "workers": 46320,
+   "median_pay": 87260,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -4.3,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "13-2061",
+   "role_name": "Financial Examiners",
+   "group_name": "Business and Financial Operations",
+   "workers": 46150,
+   "median_pay": 91940,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 9.3,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "41-1012",
+   "role_name": "First-Line Supervisors of Non-Retail Sales Workers",
+   "group_name": "Sales and Related",
+   "workers": 45510,
+   "median_pay": 94360,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 0.5,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "13-2099",
+   "role_name": "Other financial specialists",
+   "group_name": "Business and Financial Operations",
+   "workers": 44600,
+   "median_pay": 78410,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 4.1,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "13-2054",
+   "role_name": "Financial Risk Specialists",
+   "group_name": "Business and Financial Operations",
+   "workers": 41000,
+   "median_pay": 126220,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 7.4,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "15-1232",
+   "role_name": "Computer User Support Specialists",
+   "group_name": "Computer and Mathematical",
+   "workers": 39670,
+   "median_pay": 62990,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -3.5,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "11-2021",
+   "role_name": "Marketing Managers",
+   "group_name": "Management",
+   "workers": 39110,
+   "median_pay": 172350,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 6.9,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "43-3011",
+   "role_name": "Bill and Account Collectors",
+   "group_name": "Office and Administrative Support",
+   "workers": 36970,
+   "median_pay": 48850,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -10.4,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "43-4141",
+   "role_name": "New Accounts Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 35830,
+   "median_pay": 47630,
+   "bls_ai_exposure": "High",
+   "growth_pct": -6.5,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "13-1151",
+   "role_name": "Training and Development Specialists",
+   "group_name": "Business and Financial Operations",
+   "workers": 34460,
+   "median_pay": 78490,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 10.8,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "23-1011",
+   "role_name": "Lawyers",
+   "group_name": "Legal",
+   "workers": 34410,
+   "median_pay": 203390,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 4.7,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "43-4011",
+   "role_name": "Brokerage Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 31290,
+   "median_pay": 66750,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -7.6,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "15-1212",
+   "role_name": "Information Security Analysts",
+   "group_name": "Computer and Mathematical",
+   "workers": 29580,
+   "median_pay": 130630,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 21.0,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "13-1141",
+   "role_name": "Compensation, Benefits, and Job Analysis Specialists",
+   "group_name": "Business and Financial Operations",
+   "workers": 28680,
+   "median_pay": 75750,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 6.0,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "15-1299",
+   "role_name": "Other computer occupations",
+   "group_name": "Computer and Mathematical",
+   "workers": 27020,
+   "median_pay": 131760,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 5.1,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "15-1244",
+   "role_name": "Network and Computer Systems Administrators",
+   "group_name": "Computer and Mathematical",
+   "workers": 26540,
+   "median_pay": 101110,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -4.1,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "15-2031",
+   "role_name": "Operations Research Analysts",
+   "group_name": "Computer and Mathematical",
+   "workers": 26270,
+   "median_pay": 80870,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 11.9,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "11-3012",
+   "role_name": "Administrative Services Managers",
+   "group_name": "Management",
+   "workers": 23490,
+   "median_pay": 131650,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 5.2,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "43-3099",
+   "role_name": "Other financial clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 23050,
+   "median_pay": 56020,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 0.0,
+   "growth_wording": "Little or no change"
+  },
+  {
+   "role_code": "15-1253",
+   "role_name": "Software Quality Assurance Analysts and Testers",
+   "group_name": "Computer and Mathematical",
+   "workers": 22240,
+   "median_pay": 104260,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 5.7,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "41-3091",
+   "role_name": "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+   "group_name": "Sales and Related",
+   "workers": 21220,
+   "median_pay": 75770,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 2.7,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "43-4171",
+   "role_name": "Receptionists and Information Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 21200,
+   "median_pay": 39640,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -1.7,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "15-2011",
+   "role_name": "Actuaries",
+   "group_name": "Computer and Mathematical",
+   "workers": 19870,
+   "median_pay": 131450,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 9.2,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "15-1241",
+   "role_name": "Computer Network Architects",
+   "group_name": "Computer and Mathematical",
+   "workers": 18840,
+   "median_pay": 139230,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 7.7,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "11-1011",
+   "role_name": "Chief Executives",
+   "group_name": "Management",
+   "workers": 17270,
+   "median_pay": 316050,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 3.2,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "43-3021",
+   "role_name": "Billing and Posting Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 17060,
+   "median_pay": 49290,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -0.1,
+   "growth_wording": "Little or no change"
+  },
+  {
+   "role_code": "11-3121",
+   "role_name": "Human Resources Managers",
+   "group_name": "Management",
+   "workers": 16260,
+   "median_pay": 170510,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.5,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "23-2093",
+   "role_name": "Title Examiners, Abstractors, and Searchers",
+   "group_name": "Legal",
+   "workers": 15970,
+   "median_pay": 62110,
+   "bls_ai_exposure": "High",
+   "growth_pct": 2.1,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "41-9099",
+   "role_name": "Other sales and related workers",
+   "group_name": "Sales and Related",
+   "workers": 15660,
+   "median_pay": 42270,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 1.1,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "41-2031",
+   "role_name": "Retail Salespersons",
+   "group_name": "Sales and Related",
+   "workers": 14730,
+   "median_pay": 37250,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -0.3,
+   "growth_wording": "Little or no change"
+  },
+  {
+   "role_code": "43-9199",
+   "role_name": "Other office and administrative support workers",
+   "group_name": "Office and Administrative Support",
+   "workers": 14000,
+   "median_pay": 57160,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -7.3,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "27-3031",
+   "role_name": "Public Relations Specialists",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 13630,
+   "median_pay": 94140,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 1.8,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "11-9111",
+   "role_name": "Medical and Health Services Managers",
+   "group_name": "Management",
+   "workers": 13520,
+   "median_pay": 162230,
+   "bls_ai_exposure": "High",
+   "growth_pct": 24.2,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "13-1032",
+   "role_name": "Insurance Appraisers, Auto Damage",
+   "group_name": "Business and Financial Operations",
+   "workers": 11060,
+   "median_pay": 78380,
+   "bls_ai_exposure": "High",
+   "growth_pct": -8.7,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "23-2011",
+   "role_name": "Paralegals and Legal Assistants",
+   "group_name": "Legal",
+   "workers": 11030,
+   "median_pay": 80120,
+   "bls_ai_exposure": "High",
+   "growth_pct": -0.3,
+   "growth_wording": "Little or no change"
+  },
+  {
+   "role_code": "13-1020",
+   "role_name": "Buyers and Purchasing Agents",
+   "group_name": "Business and Financial Operations",
+   "workers": 9400,
+   "median_pay": 98000,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 6.0,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "15-1243",
+   "role_name": "Database Architects",
+   "group_name": "Computer and Mathematical",
+   "workers": 9370,
+   "median_pay": 146470,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 9.4,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "49-9071",
+   "role_name": "Maintenance and Repair Workers, General",
+   "group_name": "Installation, Maintenance, and Repair",
+   "workers": 9150,
+   "median_pay": 53970,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 4.2,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "43-9021",
+   "role_name": "Data Entry Keyers",
+   "group_name": "Office and Administrative Support",
+   "workers": 8110,
+   "median_pay": 42940,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -25.5,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "15-1231",
+   "role_name": "Computer Network Support Specialists",
+   "group_name": "Computer and Mathematical",
+   "workers": 8060,
+   "median_pay": 82640,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 1.2,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "15-1242",
+   "role_name": "Database Administrators",
+   "group_name": "Computer and Mathematical",
+   "workers": 8060,
+   "median_pay": 123280,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -0.1,
+   "growth_wording": "Little or no change"
+  },
+  {
+   "role_code": "15-1255",
+   "role_name": "Web and Digital Interface Designers",
+   "group_name": "Computer and Mathematical",
+   "workers": 7480,
+   "median_pay": 133260,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 6.0,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "29-1051",
+   "role_name": "Pharmacists",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 7190,
+   "median_pay": 136570,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.2,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "29-2052",
+   "role_name": "Pharmacy Technicians",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 6530,
+   "median_pay": 47250,
+   "bls_ai_exposure": "High",
+   "growth_pct": 6.4,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "29-2072",
+   "role_name": "Medical Records Specialists",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 6180,
+   "median_pay": 62040,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 7.8,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "13-2020",
+   "role_name": "Property Appraisers and Assessors",
+   "group_name": "Business and Financial Operations",
+   "workers": 6160,
+   "median_pay": 83630,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 3.5,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "21-1022",
+   "role_name": "Healthcare Social Workers",
+   "group_name": "Community and Social Service",
+   "workers": 6070,
+   "median_pay": 77370,
+   "bls_ai_exposure": "High",
+   "growth_pct": 8.5,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "43-6013",
+   "role_name": "Medical Secretaries and Administrative Assistants",
+   "group_name": "Office and Administrative Support",
+   "workers": 6070,
+   "median_pay": 46870,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 4.8,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "43-4071",
+   "role_name": "File Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 5890,
+   "median_pay": 43690,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -15.8,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "41-9041",
+   "role_name": "Telemarketers",
+   "group_name": "Sales and Related",
+   "workers": 5430,
+   "median_pay": 37630,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -21.4,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "37-2011",
+   "role_name": "Janitors and Cleaners, Except Maids and Housekeeping Cleaners",
+   "group_name": "Building and Grounds Cleaning and Maintenance",
+   "workers": 5310,
+   "median_pay": 37870,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 2.2,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "43-9051",
+   "role_name": "Mail Clerks and Mail Machine Operators, Except Postal Service",
+   "group_name": "Office and Administrative Support",
+   "workers": 5290,
+   "median_pay": 42500,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": -7.2,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "15-1251",
+   "role_name": "Computer Programmers",
+   "group_name": "Computer and Mathematical",
+   "workers": 5010,
+   "median_pay": 107620,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -7.3,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "11-2032",
+   "role_name": "Public Relations Managers",
+   "group_name": "Management",
+   "workers": 4810,
+   "median_pay": 169380,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 5.7,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "21-1093",
+   "role_name": "Social and Human Service Assistants",
+   "group_name": "Community and Social Service",
+   "workers": 4750,
+   "median_pay": 59020,
+   "bls_ai_exposure": "High",
+   "growth_pct": 7.4,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "41-1011",
+   "role_name": "First-Line Supervisors of Retail Sales Workers",
+   "group_name": "Sales and Related",
+   "workers": 4640,
+   "median_pay": 46580,
+   "bls_ai_exposure": "High",
+   "growth_pct": -3.7,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "43-3051",
+   "role_name": "Payroll and Timekeeping Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 4640,
+   "median_pay": 61120,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -15.9,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "11-3131",
+   "role_name": "Training and Development Managers",
+   "group_name": "Management",
+   "workers": 4540,
+   "median_pay": 133600,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 6.4,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "43-4161",
+   "role_name": "Human Resources Assistants, Except Payroll and Timekeeping",
+   "group_name": "Office and Administrative Support",
+   "workers": 4490,
+   "median_pay": 48890,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -6.2,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "11-3111",
+   "role_name": "Compensation and Benefits Managers",
+   "group_name": "Management",
+   "workers": 4270,
+   "median_pay": 161170,
+   "bls_ai_exposure": "High",
+   "growth_pct": 1.1,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "43-5061",
+   "role_name": "Production, Planning, and Expediting Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 4110,
+   "median_pay": 56470,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -1.3,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "33-9021",
+   "role_name": "Private Detectives and Investigators",
+   "group_name": "Protective Service",
+   "workers": 4080,
+   "median_pay": 72740,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.5,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "33-9032",
+   "role_name": "Security Guards",
+   "group_name": "Protective Service",
+   "workers": 4030,
+   "median_pay": 57380,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 0.9,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "11-3013",
+   "role_name": "Facilities Managers",
+   "group_name": "Management",
+   "workers": 3970,
+   "median_pay": 116060,
+   "bls_ai_exposure": "High",
+   "growth_pct": 4.6,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "27-1024",
+   "role_name": "Graphic Designers",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 3820,
+   "median_pay": 77600,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -1.7,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "13-2071",
+   "role_name": "Credit Counselors",
+   "group_name": "Business and Financial Operations",
+   "workers": 3660,
+   "median_pay": 51680,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 3.3,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "13-1121",
+   "role_name": "Meeting, Convention, and Event Planners",
+   "group_name": "Business and Financial Operations",
+   "workers": 3330,
+   "median_pay": 92580,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.8,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "43-4041",
+   "role_name": "Credit Authorizers, Checkers, and Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 3290,
+   "median_pay": 51260,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -7.4,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "15-1254",
+   "role_name": "Web Developers",
+   "group_name": "Computer and Mathematical",
+   "workers": 3200,
+   "median_pay": 118290,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 3.8,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "11-9141",
+   "role_name": "Property, Real Estate, and Community Association Managers",
+   "group_name": "Management",
+   "workers": 3170,
+   "median_pay": 132210,
+   "bls_ai_exposure": "High",
+   "growth_pct": 3.7,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "41-2011",
+   "role_name": "Cashiers",
+   "group_name": "Sales and Related",
+   "workers": 3050,
+   "median_pay": 36220,
+   "bls_ai_exposure": "High",
+   "growth_pct": -6.5,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "21-1091",
+   "role_name": "Health Education Specialists",
+   "group_name": "Community and Social Service",
+   "workers": 3020,
+   "median_pay": 57220,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 5.6,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "43-4199",
+   "role_name": "Other information and record clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 2490,
+   "median_pay": 51380,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 0.8,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "43-9071",
+   "role_name": "Office Machine Operators, Except Computer",
+   "group_name": "Office and Administrative Support",
+   "workers": 2290,
+   "median_pay": 45140,
+   "bls_ai_exposure": "High",
+   "growth_pct": -14.9,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "41-4012",
+   "role_name": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+   "group_name": "Sales and Related",
+   "workers": 2260,
+   "median_pay": 59690,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -0.9,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "41-3041",
+   "role_name": "Travel Agents",
+   "group_name": "Sales and Related",
+   "workers": 2130,
+   "median_pay": 50210,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 0.2,
+   "growth_wording": "Little or no change"
+  },
+  {
+   "role_code": "41-9021",
+   "role_name": "Real Estate Brokers",
+   "group_name": "Sales and Related",
+   "workers": 2110,
+   "median_pay": 98070,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 0.8,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "43-5021",
+   "role_name": "Couriers and Messengers",
+   "group_name": "Office and Administrative Support",
+   "workers": 2030,
+   "median_pay": 36460,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 8.0,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "29-1171",
+   "role_name": "Nurse Practitioners",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 2020,
+   "median_pay": 133340,
+   "bls_ai_exposure": "High",
+   "growth_pct": 41.0,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "13-1075",
+   "role_name": "Labor Relations Specialists",
+   "group_name": "Business and Financial Operations",
+   "workers": 1980,
+   "median_pay": 91460,
+   "bls_ai_exposure": "High",
+   "growth_pct": 2.1,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "11-3061",
+   "role_name": "Purchasing Managers",
+   "group_name": "Management",
+   "workers": 1920,
+   "median_pay": 171870,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 4.0,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "21-1094",
+   "role_name": "Community Health Workers",
+   "group_name": "Community and Social Service",
+   "workers": 1920,
+   "median_pay": 60250,
+   "bls_ai_exposure": "High",
+   "growth_pct": 12.7,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "43-6012",
+   "role_name": "Legal Secretaries and Administrative Assistants",
+   "group_name": "Office and Administrative Support",
+   "workers": 1880,
+   "median_pay": 63050,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -5.2,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "27-3042",
+   "role_name": "Technical Writers",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 1760,
+   "median_pay": 84000,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 0.8,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "43-4111",
+   "role_name": "Interviewers, Except Eligibility and Loan",
+   "group_name": "Office and Administrative Support",
+   "workers": 1730,
+   "median_pay": 49390,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -10.4,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "41-9022",
+   "role_name": "Real Estate Sales Agents",
+   "group_name": "Sales and Related",
+   "workers": 1710,
+   "median_pay": 52830,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 1.7,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "19-3011",
+   "role_name": "Economists",
+   "group_name": "Life, Physical, and Social Science",
+   "workers": 1630,
+   "median_pay": 173990,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 4.7,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "27-3041",
+   "role_name": "Editors",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 1520,
+   "median_pay": 54260,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -1.1,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "19-5011",
+   "role_name": "Occupational Health and Safety Specialists",
+   "group_name": "Life, Physical, and Social Science",
+   "workers": 1490,
+   "median_pay": 111300,
+   "bls_ai_exposure": "High",
+   "growth_pct": 18.5,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "21-1018",
+   "role_name": "Substance Abuse, Behavioral Disorder, and Mental Health Counselors",
+   "group_name": "Community and Social Service",
+   "workers": 1470,
+   "median_pay": 80880,
+   "bls_ai_exposure": "High",
+   "growth_pct": 18.4,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "43-5071",
+   "role_name": "Shipping, Receiving, and Inventory Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 1390,
+   "median_pay": 45060,
+   "bls_ai_exposure": "High",
+   "growth_pct": -7.6,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "49-3011",
+   "role_name": "Aircraft Mechanics and Service Technicians",
+   "group_name": "Installation, Maintenance, and Repair",
+   "workers": 1380,
+   "median_pay": null,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 5.4,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "49-1011",
+   "role_name": "First-Line Supervisors of Mechanics, Installers, and Repairers",
+   "group_name": "Installation, Maintenance, and Repair",
+   "workers": 1360,
+   "median_pay": 80050,
+   "bls_ai_exposure": "High",
+   "growth_pct": 4.1,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "29-2061",
+   "role_name": "Licensed Practical and Licensed Vocational Nurses",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 1320,
+   "median_pay": 72720,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 3.0,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "15-2041",
+   "role_name": "Statisticians",
+   "group_name": "Computer and Mathematical",
+   "workers": 1310,
+   "median_pay": 102620,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 11.0,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "27-3043",
+   "role_name": "Writers and Authors",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 1190,
+   "median_pay": 95260,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -0.3,
+   "growth_wording": "Little or no change"
+  },
+  {
+   "role_code": "29-2099",
+   "role_name": "Other health technologists and technicians",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 1180,
+   "median_pay": 59130,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.9,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "23-2099",
+   "role_name": "Other legal support workers",
+   "group_name": "Legal",
+   "workers": 1160,
+   "median_pay": 68060,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -0.3,
+   "growth_wording": "Little or no change"
+  },
+  {
+   "role_code": "13-2031",
+   "role_name": "Budget Analysts",
+   "group_name": "Business and Financial Operations",
+   "workers": 1100,
+   "median_pay": 94220,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 1.9,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "53-7062",
+   "role_name": "Laborers and Freight, Stock, and Material Movers, Hand",
+   "group_name": "Transportation and Material Moving",
+   "workers": 1100,
+   "median_pay": 38740,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 1.8,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "29-9099",
+   "role_name": "Other healthcare practitioners and technical workers",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 1020,
+   "median_pay": 74670,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 5.1,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "31-1120",
+   "role_name": "Home Health and Personal Care Aides",
+   "group_name": "Healthcare Support",
+   "workers": 970,
+   "median_pay": 37440,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 18.1,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "37-3011",
+   "role_name": "Landscaping and Groundskeeping Workers",
+   "group_name": "Building and Grounds Cleaning and Maintenance",
+   "workers": 950,
+   "median_pay": 34680,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 4.7,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "29-9021",
+   "role_name": "Health Information Technologists and Medical Registrars",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 890,
+   "median_pay": 93670,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 15.9,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "13-1081",
+   "role_name": "Logisticians",
+   "group_name": "Business and Financial Operations",
+   "workers": 840,
+   "median_pay": 100450,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 17.6,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "43-4021",
+   "role_name": "Correspondence Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 820,
+   "median_pay": 48780,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -5.6,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "19-4099",
+   "role_name": "Other life, physical, and social science technicians",
+   "group_name": "Life, Physical, and Social Science",
+   "workers": 800,
+   "median_pay": 64310,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 4.4,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "11-9041",
+   "role_name": "Architectural and Engineering Managers",
+   "group_name": "Management",
+   "workers": 760,
+   "median_pay": 182680,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.5,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "13-1131",
+   "role_name": "Fundraisers",
+   "group_name": "Business and Financial Operations",
+   "workers": 760,
+   "median_pay": 93320,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.5,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "43-9111",
+   "role_name": "Statistical Assistants",
+   "group_name": "Office and Administrative Support",
+   "workers": 670,
+   "median_pay": 64560,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -1.8,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "43-2011",
+   "role_name": "Switchboard Operators, Including Answering Service",
+   "group_name": "Office and Administrative Support",
+   "workers": 660,
+   "median_pay": 40150,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -26.0,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "53-2012",
+   "role_name": "Commercial Pilots",
+   "group_name": "Transportation and Material Moving",
+   "workers": 660,
+   "median_pay": 228310,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 5.2,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "17-2112",
+   "role_name": "Industrial Engineers",
+   "group_name": "Architecture and Engineering",
+   "workers": 640,
+   "median_pay": 121860,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 12.4,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "13-1051",
+   "role_name": "Cost Estimators",
+   "group_name": "Business and Financial Operations",
+   "workers": 630,
+   "median_pay": 86220,
+   "bls_ai_exposure": "High",
+   "growth_pct": -3.1,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "11-9021",
+   "role_name": "Construction Managers",
+   "group_name": "Management",
+   "workers": 600,
+   "median_pay": 138500,
+   "bls_ai_exposure": "High",
+   "growth_pct": 9.1,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "11-9151",
+   "role_name": "Social and Community Service Managers",
+   "group_name": "Management",
+   "workers": 600,
+   "median_pay": 103720,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 7.2,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "17-2051",
+   "role_name": "Civil Engineers",
+   "group_name": "Architecture and Engineering",
+   "workers": 600,
+   "median_pay": 109740,
+   "bls_ai_exposure": "High",
+   "growth_pct": 6.4,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "17-2199",
+   "role_name": "Other engineers",
+   "group_name": "Architecture and Engineering",
+   "workers": 570,
+   "median_pay": 136370,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 3.7,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "13-2082",
+   "role_name": "Tax Preparers",
+   "group_name": "Business and Financial Operations",
+   "workers": 550,
+   "median_pay": 74660,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 4.7,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "21-1023",
+   "role_name": "Mental Health and Substance Abuse Social Workers",
+   "group_name": "Community and Social Service",
+   "workers": 550,
+   "median_pay": 94250,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 10.3,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "27-1011",
+   "role_name": "Art Directors",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 550,
+   "median_pay": 140600,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 4.2,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "29-1229",
+   "role_name": "Other physicians",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 550,
+   "median_pay": 232200,
+   "bls_ai_exposure": "High",
+   "growth_pct": 3.4,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "33-1091",
+   "role_name": "First-Line Supervisors of Security Workers",
+   "group_name": "Protective Service",
+   "workers": 550,
+   "median_pay": 97400,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 3.7,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "31-9092",
+   "role_name": "Medical Assistants",
+   "group_name": "Healthcare Support",
+   "workers": 530,
+   "median_pay": 48090,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 12.9,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "21-1015",
+   "role_name": "Rehabilitation Counselors",
+   "group_name": "Community and Social Service",
+   "workers": 520,
+   "median_pay": 95720,
+   "bls_ai_exposure": "High",
+   "growth_pct": 2.2,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "43-3061",
+   "role_name": "Procurement Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 520,
+   "median_pay": 51930,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -8.1,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "11-2011",
+   "role_name": "Advertising and Promotions Managers",
+   "group_name": "Management",
+   "workers": 500,
+   "median_pay": 126980,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -3.7,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "51-5112",
+   "role_name": "Printing Press Operators",
+   "group_name": "Production",
+   "workers": 480,
+   "median_pay": 50170,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": -8.7,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "33-2021",
+   "role_name": "Fire Inspectors and Investigators",
+   "group_name": "Protective Service",
+   "workers": 450,
+   "median_pay": 79260,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 4.2,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "49-3023",
+   "role_name": "Automotive Service Technicians and Mechanics",
+   "group_name": "Installation, Maintenance, and Repair",
+   "workers": 450,
+   "median_pay": 56850,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 5.0,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "31-9095",
+   "role_name": "Pharmacy Aides",
+   "group_name": "Healthcare Support",
+   "workers": 440,
+   "median_pay": 44060,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": -0.7,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "43-9022",
+   "role_name": "Word Processors and Typists",
+   "group_name": "Office and Administrative Support",
+   "workers": 440,
+   "median_pay": 48540,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -34.4,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "49-2011",
+   "role_name": "Computer, Automated Teller, and Office Machine Repairers",
+   "group_name": "Installation, Maintenance, and Repair",
+   "workers": 440,
+   "median_pay": 55490,
+   "bls_ai_exposure": "High",
+   "growth_pct": -3.0,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "43-4061",
+   "role_name": "Eligibility Interviewers, Government Programs",
+   "group_name": "Office and Administrative Support",
+   "workers": 410,
+   "median_pay": 51780,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 1.6,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "21-1099",
+   "role_name": "Other community and social service specialists",
+   "group_name": "Community and Social Service",
+   "workers": 400,
+   "median_pay": 64960,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.5,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "31-9099",
+   "role_name": "Other healthcare support workers",
+   "group_name": "Healthcare Support",
+   "workers": 400,
+   "median_pay": 57400,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 4.8,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "47-4011",
+   "role_name": "Construction and Building Inspectors",
+   "group_name": "Construction and Extraction",
+   "workers": 390,
+   "median_pay": 68950,
+   "bls_ai_exposure": "High",
+   "growth_pct": 0.0,
+   "growth_wording": "Little or no change"
+  },
+  {
+   "role_code": "11-9121",
+   "role_name": "Natural Sciences Managers",
+   "group_name": "Management",
+   "workers": 370,
+   "median_pay": 170880,
+   "bls_ai_exposure": "High",
+   "growth_pct": 8.2,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "43-4151",
+   "role_name": "Order Clerks",
+   "group_name": "Office and Administrative Support",
+   "workers": 350,
+   "median_pay": 44510,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -17.5,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "25-9031",
+   "role_name": "Instructional Coordinators",
+   "group_name": "Educational Instruction and Library",
+   "workers": 340,
+   "median_pay": 93630,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 1.6,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "33-9099",
+   "role_name": "Other protective service workers",
+   "group_name": "Protective Service",
+   "workers": 340,
+   "median_pay": 64910,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 3.0,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "41-9031",
+   "role_name": "Sales Engineers",
+   "group_name": "Sales and Related",
+   "workers": 330,
+   "median_pay": 130830,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 2.8,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "49-9021",
+   "role_name": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+   "group_name": "Installation, Maintenance, and Repair",
+   "workers": 310,
+   "median_pay": 61190,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 10.9,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "53-7065",
+   "role_name": "Stockers and Order Fillers",
+   "group_name": "Transportation and Material Moving",
+   "workers": 300,
+   "median_pay": 37070,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 8.9,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "17-2061",
+   "role_name": "Computer Hardware Engineers",
+   "group_name": "Architecture and Engineering",
+   "workers": 290,
+   "median_pay": 167190,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 9.1,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "27-2012",
+   "role_name": "Producers and Directors",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 280,
+   "median_pay": 100060,
+   "bls_ai_exposure": "High",
+   "growth_pct": 4.0,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "43-5032",
+   "role_name": "Dispatchers, Except Police, Fire, and Ambulance",
+   "group_name": "Office and Administrative Support",
+   "workers": 280,
+   "median_pay": 43490,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -0.7,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "51-1011",
+   "role_name": "First-Line Supervisors of Production and Operating Workers",
+   "group_name": "Production",
+   "workers": 280,
+   "median_pay": 88610,
+   "bls_ai_exposure": "High",
+   "growth_pct": 1.8,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "11-3071",
+   "role_name": "Transportation, Storage, and Distribution Managers",
+   "group_name": "Management",
+   "workers": 270,
+   "median_pay": 155830,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 6.1,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "27-3091",
+   "role_name": "Interpreters and Translators",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 250,
+   "median_pay": 62080,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 2.0,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "27-4011",
+   "role_name": "Audio and Video Technicians",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 250,
+   "median_pay": 76600,
+   "bls_ai_exposure": "High",
+   "growth_pct": 3.9,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "23-1022",
+   "role_name": "Arbitrators, Mediators, and Conciliators",
+   "group_name": "Legal",
+   "workers": 240,
+   "median_pay": 48450,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 4.7,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "51-9061",
+   "role_name": "Inspectors, Testers, Sorters, Samplers, and Weighers",
+   "group_name": "Production",
+   "workers": 240,
+   "median_pay": 49940,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 2.5,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "21-1019",
+   "role_name": "Other counselors",
+   "group_name": "Community and Social Service",
+   "workers": 220,
+   "median_pay": 88130,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.9,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "33-1099",
+   "role_name": "Other first-line supervisors of protective service workers",
+   "group_name": "Protective Service",
+   "workers": 220,
+   "median_pay": 85540,
+   "bls_ai_exposure": "High",
+   "growth_pct": 1.9,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "41-3011",
+   "role_name": "Advertising Sales Agents",
+   "group_name": "Sales and Related",
+   "workers": 200,
+   "median_pay": 96240,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -7.2,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "51-9071",
+   "role_name": "Jewelers and Precious Stone and Metal Workers",
+   "group_name": "Production",
+   "workers": 200,
+   "median_pay": 45100,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": -3.2,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "11-2033",
+   "role_name": "Fundraising Managers",
+   "group_name": "Management",
+   "workers": 190,
+   "median_pay": 180800,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.4,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "17-3029",
+   "role_name": "Other engineering technologists and technicians, except drafters",
+   "group_name": "Architecture and Engineering",
+   "workers": 190,
+   "median_pay": 81550,
+   "bls_ai_exposure": "High",
+   "growth_pct": 2.8,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "19-3033",
+   "role_name": "Clinical and Counseling Psychologists",
+   "group_name": "Life, Physical, and Social Science",
+   "workers": 190,
+   "median_pay": 72220,
+   "bls_ai_exposure": "High",
+   "growth_pct": 11.7,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "35-3023",
+   "role_name": "Fast Food and Counter Workers",
+   "group_name": "Food Preparation and Serving Related",
+   "workers": 190,
+   "median_pay": 21330,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 5.8,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "11-3051",
+   "role_name": "Industrial Production Managers",
+   "group_name": "Management",
+   "workers": 160,
+   "median_pay": 127960,
+   "bls_ai_exposure": "High",
+   "growth_pct": 2.6,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "15-1221",
+   "role_name": "Computer and Information Research Scientists",
+   "group_name": "Computer and Mathematical",
+   "workers": 160,
+   "median_pay": 166880,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 21.8,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "45-2093",
+   "role_name": "Farmworkers, Farm, Ranch, and Aquacultural Animals",
+   "group_name": "Farming, Fishing, and Forestry",
+   "workers": 160,
+   "median_pay": 36110,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": -3.2,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "53-3099",
+   "role_name": "Other motor vehicle operators",
+   "group_name": "Transportation and Material Moving",
+   "workers": 160,
+   "median_pay": 48820,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 2.8,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "19-4061",
+   "role_name": "Social Science Research Assistants",
+   "group_name": "Life, Physical, and Social Science",
+   "workers": 150,
+   "median_pay": 64650,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 5.0,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "21-1029",
+   "role_name": "Other social workers",
+   "group_name": "Community and Social Service",
+   "workers": 150,
+   "median_pay": 70840,
+   "bls_ai_exposure": "High",
+   "growth_pct": 2.3,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "29-1031",
+   "role_name": "Dietitians and Nutritionists",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 150,
+   "median_pay": 80480,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 7.7,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "29-1129",
+   "role_name": "Other therapists",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 150,
+   "median_pay": 143420,
+   "bls_ai_exposure": "High",
+   "growth_pct": 12.6,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "17-3031",
+   "role_name": "Surveying and Mapping Technicians",
+   "group_name": "Architecture and Engineering",
+   "workers": 140,
+   "median_pay": 48510,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.8,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "29-1021",
+   "role_name": "Dentists, General",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 140,
+   "median_pay": 179740,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 5.7,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "53-1047",
+   "role_name": "First-Line Supervisors of Transportation and Material Moving Workers, Except Aircraft Cargo Handling Supervisors",
+   "group_name": "Transportation and Material Moving",
+   "workers": 130,
+   "median_pay": 66560,
+   "bls_ai_exposure": "High",
+   "growth_pct": 3.0,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "53-7051",
+   "role_name": "Industrial Truck and Tractor Operators",
+   "group_name": "Transportation and Material Moving",
+   "workers": 130,
+   "median_pay": 48270,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 1.5,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "35-1011",
+   "role_name": "Chefs and Head Cooks",
+   "group_name": "Food Preparation and Serving Related",
+   "workers": 120,
+   "median_pay": 128700,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 6.6,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "35-2021",
+   "role_name": "Food Preparation Workers",
+   "group_name": "Food Preparation and Serving Related",
+   "workers": 120,
+   "median_pay": 32150,
+   "bls_ai_exposure": "Low",
+   "growth_pct": -3.0,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "43-9031",
+   "role_name": "Desktop Publishers",
+   "group_name": "Office and Administrative Support",
+   "workers": 120,
+   "median_pay": 69080,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -14.5,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "19-2041",
+   "role_name": "Environmental Scientists and Specialists, Including Health",
+   "group_name": "Life, Physical, and Social Science",
+   "workers": 110,
+   "median_pay": 134100,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 6.1,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "35-9011",
+   "role_name": "Dining Room and Cafeteria Attendants and Bartender Helpers",
+   "group_name": "Food Preparation and Serving Related",
+   "workers": 110,
+   "median_pay": 38680,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 5.3,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "53-3032",
+   "role_name": "Heavy and Tractor-Trailer Truck Drivers",
+   "group_name": "Transportation and Material Moving",
+   "workers": 110,
+   "median_pay": 52950,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 3.8,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "17-2141",
+   "role_name": "Mechanical Engineers",
+   "group_name": "Architecture and Engineering",
+   "workers": 100,
+   "median_pay": 128760,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 11.2,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "27-4031",
+   "role_name": "Camera Operators, Television, Video, and Film",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 100,
+   "median_pay": 80340,
+   "bls_ai_exposure": "High",
+   "growth_pct": 1.3,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "47-2073",
+   "role_name": "Operating Engineers and Other Construction Equipment Operators",
+   "group_name": "Construction and Extraction",
+   "workers": 100,
+   "median_pay": 107190,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 4.6,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "47-2111",
+   "role_name": "Electricians",
+   "group_name": "Construction and Extraction",
+   "workers": 100,
+   "median_pay": 86150,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 9.2,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "49-9041",
+   "role_name": "Industrial Machinery Mechanics",
+   "group_name": "Installation, Maintenance, and Repair",
+   "workers": 100,
+   "median_pay": 81560,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 17.8,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "53-3033",
+   "role_name": "Light Truck Drivers",
+   "group_name": "Transportation and Material Moving",
+   "workers": 100,
+   "median_pay": 39520,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 6.3,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "11-9179",
+   "role_name": "Other personal service managers",
+   "group_name": "Management",
+   "workers": 90,
+   "median_pay": null,
+   "bls_ai_exposure": "High",
+   "growth_pct": 6.2,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "21-1012",
+   "role_name": "Educational, Guidance, and Career Counselors and Advisors",
+   "group_name": "Community and Social Service",
+   "workers": 90,
+   "median_pay": 62640,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 2.9,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "27-4032",
+   "role_name": "Film and Video Editors",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 90,
+   "median_pay": 79990,
+   "bls_ai_exposure": "High",
+   "growth_pct": 3.7,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "29-1299",
+   "role_name": "Other healthcare diagnosing or treating practitioners",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 90,
+   "median_pay": 134080,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.5,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "17-1011",
+   "role_name": "Architects, Except Landscape and Naval",
+   "group_name": "Architecture and Engineering",
+   "workers": 80,
+   "median_pay": 159890,
+   "bls_ai_exposure": "High",
+   "growth_pct": 4.3,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "27-3099",
+   "role_name": "Other media and communication workers",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 80,
+   "median_pay": 81420,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 3.9,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "37-1011",
+   "role_name": "First-Line Supervisors of Housekeeping and Janitorial Workers",
+   "group_name": "Building and Grounds Cleaning and Maintenance",
+   "workers": 80,
+   "median_pay": 77300,
+   "bls_ai_exposure": "High",
+   "growth_pct": 3.2,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "47-1011",
+   "role_name": "First-Line Supervisors of Construction Trades and Extraction Workers",
+   "group_name": "Construction and Extraction",
+   "workers": 80,
+   "median_pay": 59320,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 5.0,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "17-1022",
+   "role_name": "Surveyors",
+   "group_name": "Architecture and Engineering",
+   "workers": 70,
+   "median_pay": 86580,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.8,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "19-5012",
+   "role_name": "Occupational Health and Safety Technicians",
+   "group_name": "Life, Physical, and Social Science",
+   "workers": 70,
+   "median_pay": 68090,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 19.4,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "35-2012",
+   "role_name": "Cooks, Institution and Cafeteria",
+   "group_name": "Food Preparation and Serving Related",
+   "workers": 70,
+   "median_pay": 45780,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 2.8,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "43-2099",
+   "role_name": "Other communications equipment operators",
+   "group_name": "Office and Administrative Support",
+   "workers": 70,
+   "median_pay": 53590,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 1.0,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "43-9081",
+   "role_name": "Proofreaders and Copy Markers",
+   "group_name": "Office and Administrative Support",
+   "workers": 70,
+   "median_pay": 47530,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": -0.9,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "45-1011",
+   "role_name": "First-Line Supervisors of Farming, Fishing, and Forestry Workers",
+   "group_name": "Farming, Fishing, and Forestry",
+   "workers": 70,
+   "median_pay": 67810,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 3.8,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "17-2171",
+   "role_name": "Petroleum Engineers",
+   "group_name": "Architecture and Engineering",
+   "workers": 60,
+   "median_pay": 217210,
+   "bls_ai_exposure": "High",
+   "growth_pct": 2.0,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "19-4092",
+   "role_name": "Forensic Science Technicians",
+   "group_name": "Life, Physical, and Social Science",
+   "workers": 60,
+   "median_pay": null,
+   "bls_ai_exposure": "High",
+   "growth_pct": 13.3,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "29-1123",
+   "role_name": "Physical Therapists",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 60,
+   "median_pay": 104860,
+   "bls_ai_exposure": "High",
+   "growth_pct": 11.9,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "39-6012",
+   "role_name": "Concierges",
+   "group_name": "Personal Care and Service",
+   "workers": 60,
+   "median_pay": 60970,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 2.6,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "43-2021",
+   "role_name": "Telephone Operators",
+   "group_name": "Office and Administrative Support",
+   "workers": 60,
+   "median_pay": 36450,
+   "bls_ai_exposure": "High",
+   "growth_pct": -27.6,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "45-2092",
+   "role_name": "Farmworkers and Laborers, Crop, Nursery, and Greenhouse",
+   "group_name": "Farming, Fishing, and Forestry",
+   "workers": 60,
+   "median_pay": null,
+   "bls_ai_exposure": "Low",
+   "growth_pct": -2.4,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "47-2031",
+   "role_name": "Carpenters",
+   "group_name": "Construction and Extraction",
+   "workers": 60,
+   "median_pay": 54240,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 3.9,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "29-1071",
+   "role_name": "Physician Assistants",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 50,
+   "median_pay": 138040,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 21.1,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "29-9092",
+   "role_name": "Genetic Counselors",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 50,
+   "median_pay": 109000,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 10.4,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "31-9091",
+   "role_name": "Dental Assistants",
+   "group_name": "Healthcare Support",
+   "workers": 50,
+   "median_pay": 71800,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 7.4,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "51-5111",
+   "role_name": "Prepress Technicians and Workers",
+   "group_name": "Production",
+   "workers": 50,
+   "median_pay": 59080,
+   "bls_ai_exposure": "High",
+   "growth_pct": -15.3,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "27-1021",
+   "role_name": "Commercial and Industrial Designers",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 40,
+   "median_pay": 108060,
+   "bls_ai_exposure": "High",
+   "growth_pct": 2.4,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "27-1025",
+   "role_name": "Interior Designers",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 40,
+   "median_pay": 109990,
+   "bls_ai_exposure": "High",
+   "growth_pct": 2.7,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "29-1122",
+   "role_name": "Occupational Therapists",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 40,
+   "median_pay": 97030,
+   "bls_ai_exposure": "High",
+   "growth_pct": 14.8,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "29-1292",
+   "role_name": "Dental Hygienists",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 40,
+   "median_pay": 100180,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 8.0,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "31-1131",
+   "role_name": "Nursing Assistants",
+   "group_name": "Healthcare Support",
+   "workers": 40,
+   "median_pay": 60710,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 2.6,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "31-1133",
+   "role_name": "Psychiatric Aides",
+   "group_name": "Healthcare Support",
+   "workers": 40,
+   "median_pay": 53040,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 1.9,
+   "growth_wording": "Slower than average"
+  },
+  {
+   "role_code": "31-9094",
+   "role_name": "Medical Transcriptionists",
+   "group_name": "Healthcare Support",
+   "workers": 40,
+   "median_pay": 44520,
+   "bls_ai_exposure": "High",
+   "growth_pct": -4.4,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "39-9031",
+   "role_name": "Exercise Trainers and Group Fitness Instructors",
+   "group_name": "Personal Care and Service",
+   "workers": 40,
+   "median_pay": 58800,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 7.3,
+   "growth_wording": "Much faster than average"
+  },
+  {
+   "role_code": "51-8021",
+   "role_name": "Stationary Engineers and Boiler Operators",
+   "group_name": "Production",
+   "workers": 40,
+   "median_pay": 123160,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 3.1,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "17-2072",
+   "role_name": "Electronics Engineers, Except Computer",
+   "group_name": "Architecture and Engineering",
+   "workers": 30,
+   "median_pay": 133380,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 3.7,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "25-4022",
+   "role_name": "Librarians and Media Collections Specialists",
+   "group_name": "Educational Instruction and Library",
+   "workers": 30,
+   "median_pay": 57710,
+   "bls_ai_exposure": "Very high",
+   "growth_pct": 2.6,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "27-1014",
+   "role_name": "Special Effects Artists and Animators",
+   "group_name": "Arts, Design, Entertainment, Sports, and Media",
+   "workers": 30,
+   "median_pay": 97300,
+   "bls_ai_exposure": "High",
+   "growth_pct": -0.3,
+   "growth_wording": "Little or no change"
+  },
+  {
+   "role_code": "29-2010",
+   "role_name": "Clinical Laboratory Technologists and Technicians",
+   "group_name": "Healthcare Practitioners and Technical",
+   "workers": 30,
+   "median_pay": 53510,
+   "bls_ai_exposure": "Moderate",
+   "growth_pct": 2.7,
+   "growth_wording": "As fast as average"
+  },
+  {
+   "role_code": "35-1012",
+   "role_name": "First-Line Supervisors of Food Preparation and Serving Workers",
+   "group_name": "Food Preparation and Serving Related",
+   "workers": 30,
+   "median_pay": 61870,
+   "bls_ai_exposure": "High",
+   "growth_pct": 5.4,
+   "growth_wording": "Faster than average"
+  },
+  {
+   "role_code": "49-2022",
+   "role_name": "Telecommunications Equipment Installers and Repairers, Except Line Installers",
+   "group_name": "Installation, Maintenance, and Repair",
+   "workers": 30,
+   "median_pay": 69020,
+   "bls_ai_exposure": "High",
+   "growth_pct": -3.3,
+   "growth_wording": "Decline"
+  },
+  {
+   "role_code": "49-9098",
+   "role_name": "Helpers--Installation, Maintenance, and Repair Workers",
+   "group_name": "Installation, Maintenance, and Repair",
+   "workers": 30,
+   "median_pay": 45050,
+   "bls_ai_exposure": "Low",
+   "growth_pct": 5.3,
+   "growth_wording": "Faster than average"
+  }
+ ],
+ "exposure_by_growth": [
+  {
+   "bls_ai_exposure": "Very high",
+   "roles": 130,
+   "workers": 5338660,
+   "much_faster_than_average": 1314030,
+   "faster_than_average": 321190,
+   "as_fast_as_average": 686450,
+   "slower_than_average": 1034890,
+   "little_or_no_change": 302760,
+   "decline": 1679340
+  },
+  {
+   "bls_ai_exposure": "High",
+   "roles": 74,
+   "workers": 869090,
+   "much_faster_than_average": 32710,
+   "faster_than_average": 352610,
+   "as_fast_as_average": 67910,
+   "slower_than_average": 23590,
+   "little_or_no_change": 11450,
+   "decline": 380820
+  },
+  {
+   "bls_ai_exposure": "Moderate",
+   "roles": 34,
+   "workers": 44170,
+   "much_faster_than_average": 5120,
+   "faster_than_average": 26530,
+   "as_fast_as_average": 1920,
+   "slower_than_average": 4030,
+   "little_or_no_change": 0,
+   "decline": 6570
+  },
+  {
+   "bls_ai_exposure": "Low",
+   "roles": 20,
+   "workers": 20180,
+   "much_faster_than_average": 140,
+   "faster_than_average": 2570,
+   "as_fast_as_average": 10710,
+   "slower_than_average": 6580,
+   "little_or_no_change": 0,
+   "decline": 180
+  }
+ ],
+ "problem": {
+  "training_mentions_high": {
+   "name": "training_mentions_high",
+   "label": "US job ads that mention training: jobs most exposed to AI",
+   "value": 3.9,
+   "unit": "percent of job ads",
+   "source_id": "P1"
+  },
+  "training_mentions_medium": {
+   "name": "training_mentions_medium",
+   "label": "US job ads that mention training: jobs with medium exposure to AI",
+   "value": 7.5,
+   "unit": "percent of job ads",
+   "source_id": "P1"
+  },
+  "training_mentions_low": {
+   "name": "training_mentions_low",
+   "label": "US job ads that mention training: jobs least exposed to AI",
+   "value": 10.1,
+   "unit": "percent of job ads",
+   "source_id": "P1"
+  },
+  "training_spend_2024": {
+   "name": "training_spend_2024",
+   "label": "Average training spend per employee in 2024",
+   "value": 1254.0,
+   "unit": "US dollars",
+   "source_id": "P2"
+  },
+  "training_spend_2025": {
+   "name": "training_spend_2025",
+   "label": "Average training spend per employee in 2025",
+   "value": 846.0,
+   "unit": "US dollars",
+   "source_id": "P2"
+  }
+ },
+ "pilot": {
+  "facts": {
+   "use_measured_within_months": {
+    "name": "use_measured_within_months",
+    "label": "Check whether people use the skill within this many months",
+    "value": 3.0,
+    "unit": "months",
+    "source_id": "T2"
+   },
+   "results_measured_from_months": {
+    "name": "results_measured_from_months",
+    "label": "Measure business results from this many months on",
+    "value": 3.0,
+    "unit": "months",
+    "source_id": "T3"
+   },
+   "z_significance": {
+    "name": "z_significance",
+    "label": "Value for a two-sided 5% significance level",
+    "value": 1.96,
+    "unit": "standard normal value",
+    "source_id": "T5"
+   },
+   "z_power": {
+    "name": "z_power",
+    "label": "Value for 80% power",
+    "value": 0.84,
+    "unit": "standard normal value",
+    "source_id": "T5"
+   },
+   "bbva_effect_sd": {
+    "name": "bbva_effect_sd",
+    "label": "Smallest effect the BBVA trial is planned to detect",
+    "value": 0.23,
+    "unit": "standard deviations",
+    "source_id": "T6"
+   },
+   "bbva_people_per_group": {
+    "name": "bbva_people_per_group",
+    "label": "People planned in each group of the BBVA bank trial",
+    "value": 350.0,
+    "unit": "people",
+    "source_id": "T6"
+   }
+  },
+  "formula": "people per group = 2 x (z_significance + z_power)^2 / (effect in standard deviations)^2",
+  "worked_check": {
+   "effect_sd": 0.23,
+   "people_per_group": 297,
+   "note": "Before allowing for people being grouped in branches",
+   "source_id": "T7"
+  },
+  "cost_example": {
+   "people": 350.0,
+   "cost_per_person": 1358.3500000000001,
+   "total_cost": 475422.50000000006,
+   "note": "Trained group only, at base-case cost",
+   "source_id": "T8"
+  }
+ },
+ "sources": {
+  "F1": {
+   "organization": "ROI Institute and ATD Press",
+   "title": "ROI Basics, second edition",
+   "date": "2019",
+   "url": "https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf"
+  },
+  "F2": {
+   "organization": "ROI Institute and ATD Press",
+   "title": "ROI Basics, second edition",
+   "date": "2019",
+   "url": "https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf"
+  },
+  "F3": {
+   "organization": "ROI Institute",
+   "title": "Application Guide",
+   "date": "2024",
+   "url": "https://roiinstitute.net/wp-content/uploads/2026/01/Application-Guide.pdf"
+  },
+  "F4": {
+   "organization": "ROI Institute",
+   "title": "Application Guide",
+   "date": "2024",
+   "url": "https://roiinstitute.net/wp-content/uploads/2026/01/Application-Guide.pdf"
+  },
+  "F5": {
+   "organization": "ROI Institute",
+   "title": "Application Guide",
+   "date": "2024",
+   "url": "https://roiinstitute.net/wp-content/uploads/2026/01/Application-Guide.pdf"
+  },
+  "F6": {
+   "organization": "HM Treasury, UK",
+   "title": "The Green Book",
+   "date": "2026",
+   "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf"
+  },
+  "F7": {
+   "organization": "US Government Accountability Office",
+   "title": "Cost Estimating and Assessment Guide, GAO-20-195G",
+   "date": "March 2020",
+   "url": "https://www.gao.gov/assets/gao-20-195g.pdf"
+  },
+  "F8": {
+   "organization": "US Government Accountability Office",
+   "title": "Cost Estimating and Assessment Guide, GAO-20-195G",
+   "date": "March 2020",
+   "url": "https://www.gao.gov/assets/gao-20-195g.pdf"
+  },
+  "F9": {
+   "organization": "ROI Institute",
+   "title": "Application Guide",
+   "date": "2024",
+   "url": "https://roiinstitute.net/wp-content/uploads/2026/01/Application-Guide.pdf"
+  },
+  "F10": {
+   "organization": "HM Treasury, UK",
+   "title": "The Green Book",
+   "date": "2026",
+   "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf"
+  },
+  "I1": {
+   "organization": "UK Home Office",
+   "title": "M365 Copilot evaluation report",
+   "date": "December 15, 2026",
+   "url": "https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"
+  },
+  "I2": {
+   "organization": "UK Home Office",
+   "title": "M365 Copilot technical report",
+   "date": "December 15, 2026",
+   "url": "https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-technical-report"
+  },
+  "I3": {
+   "organization": "World Bank",
+   "title": "Not Faster, but Better: Generative AI and Teacher Skill in Peru, working paper 11476",
+   "date": "October 2026",
+   "url": "https://documents1.worldbank.org/curated/en/099309210012625906/pdf/IDU-c261aadb-6c32-48af-a07c-9cff5e86c716.pdf"
+  },
+  "I4": {
+   "organization": "UK Home Office",
+   "title": "M365 Copilot evaluation report",
+   "date": "December 15, 2026",
+   "url": "https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"
+  },
+  "I5": {
+   "organization": "US Bureau of Labor Statistics",
+   "title": "Employer Costs for Employee Compensation, Table 4",
+   "date": "September 2026 data",
+   "url": "https://www.bls.gov/news.release/ecec.t04.htm"
+  },
+  "I6": {
+   "organization": "Forrester Consulting, commissioned by Microsoft",
+   "title": "The Total Economic Impact of Microsoft 365 Copilot",
+   "date": "March 2025",
+   "url": "https://tei.forrester.com/go/microsoft/M365Copilot/docs/TheTEIOfMicrosoft365Copilot.pdf"
+  },
+  "I7": {
+   "organization": "London School of Economics and Protiviti",
+   "title": "Beyond the Technology: Who Really Captures AI's Gains at Work",
+   "date": "2026",
+   "url": "https://www.protiviti.com/sites/default/files/2026-11/lse-generational-surveyreport-bklt-1026-na-en-protiviti.pdf"
+  },
+  "I8": {
+   "organization": "World Economic Forum",
+   "title": "Future of Jobs Report 2027, chapter 3",
+   "date": "December 2026",
+   "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/3-skills-outlook"
+  },
+  "I9": {
+   "organization": "American Economic Association trial registry",
+   "title": "A Randomized Evaluation of the Impact of GenAI Training in a Relational Job at a Global Bank, trial 19338",
+   "date": "August 10, 2026",
+   "url": "https://www.socialscienceregistry.org/trials/19338"
+  },
+  "I10": {
+   "organization": "Forrester Consulting, commissioned by Microsoft",
+   "title": "The Total Economic Impact of Microsoft 365 Copilot",
+   "date": "March 2025",
+   "url": "https://tei.forrester.com/go/microsoft/M365Copilot/docs/TheTEIOfMicrosoft365Copilot.pdf"
+  },
+  "I11": {
+   "organization": "World Economic Forum",
+   "title": "Future of Jobs Report 2027, chapter 3",
+   "date": "December 2026",
+   "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027/3-skills-outlook"
+  },
+  "I12": {
+   "organization": "Association for Talent Development",
+   "title": "2026 State of the Industry",
+   "date": "2026",
+   "url": "https://assets.td.org/asset/5642a385-a10f-4d30-9c75-d0165cb6ad5f/192605-SOIR-2026-Report.pdf"
+  },
+  "I13": {
+   "organization": "Association for Talent Development",
+   "title": "2026 State of the Industry",
+   "date": "2026",
+   "url": "https://assets.td.org/asset/5642a385-a10f-4d30-9c75-d0165cb6ad5f/192605-SOIR-2026-Report.pdf"
+  },
+  "I14": {
+   "organization": "UK Home Office",
+   "title": "M365 Copilot evaluation report",
+   "date": "December 15, 2026",
+   "url": "https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"
+  },
+  "I15": {
+   "organization": "Microsoft",
+   "title": "Microsoft 365 Copilot plans and pricing for enterprise",
+   "date": "Read December 27, 2026",
+   "url": "https://www.microsoft.com/en-us/copilot/pricing/enterprise"
+  },
+  "I16": {
+   "organization": "London School of Economics and Protiviti",
+   "title": "Beyond the Technology: Who Really Captures AI's Gains at Work",
+   "date": "2026",
+   "url": "https://www.protiviti.com/sites/default/files/2026-11/lse-generational-surveyreport-bklt-1026-na-en-protiviti.pdf"
+  },
+  "I17": {
+   "organization": "London School of Economics and Protiviti",
+   "title": "Beyond the Technology: Who Really Captures AI's Gains at Work",
+   "date": "2026",
+   "url": "https://www.protiviti.com/sites/default/files/2026-11/lse-generational-surveyreport-bklt-1026-na-en-protiviti.pdf"
+  },
+  "D1": {
+   "organization": "US Bureau of Labor Statistics",
+   "title": "Occupational Employment and Wage Statistics, national industry-specific tables",
+   "date": "May 2025 data",
+   "url": "https://www.bls.gov/oes/special-requests/oesm25in4.zip"
+  },
+  "D2": {
+   "organization": "US Bureau of Labor Statistics",
+   "title": "AI exposure categories and 2025 to 2035 employment projections",
+   "date": "2026",
+   "url": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+  },
+  "D3": {
+   "organization": "US Bureau of Labor Statistics",
+   "title": "AI exposure categories (now titled Super Intelligence exposure categories)",
+   "date": "November 30, 2026",
+   "url": "https://www.bls.gov/emp/publications/ai-exposure-categories.htm"
+  },
+  "D4": {
+   "organization": "US Bureau of Labor Statistics",
+   "title": "Occupational Outlook Handbook, frequently asked questions",
+   "date": "August 27, 2026",
+   "url": "https://www.bls.gov/ooh/about/ooh-faqs.htm"
+  },
+  "P1": {
+   "organization": "Indeed Hiring Lab and World Economic Forum",
+   "title": "Employers Are Offering More Training, but Not for Those Who May Need It Most",
+   "date": "December 2, 2026",
+   "url": "https://hiringlab.indeed.com/2026/12/02/world-economic-forum-future-of-jobs/"
+  },
+  "P2": {
+   "organization": "Association for Talent Development",
+   "title": "2026 State of the Industry",
+   "date": "2026",
+   "url": "https://assets.td.org/asset/5642a385-a10f-4d30-9c75-d0165cb6ad5f/192605-SOIR-2026-Report.pdf"
+  },
+  "T1": {
+   "organization": "ROI Institute and ATD Press",
+   "title": "ROI Basics, second edition",
+   "date": "2019",
+   "url": "https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf"
+  },
+  "T2": {
+   "organization": "ROI Institute and ATD Press",
+   "title": "ROI Basics, second edition",
+   "date": "2019",
+   "url": "https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf"
+  },
+  "T3": {
+   "organization": "ROI Institute and ATD Press",
+   "title": "ROI Basics, second edition",
+   "date": "2019",
+   "url": "https://roiinstitute.net/wp-content/uploads/2021/06/ROI-Basics-Second-Edition_ebook.pdf"
+  },
+  "T4": {
+   "organization": "HM Treasury, UK",
+   "title": "Magenta Book",
+   "date": "May 2026",
+   "url": "https://assets.publishing.service.gov.uk/media/6a1ee976b95db968c8f3bd9b/CCS0126982978-001_PN10541411_Magenta_Book_Update_V2_Accessible__1_.pdf"
+  },
+  "T5": {
+   "organization": "Restorative Dentistry & Endodontics",
+   "title": "Statistical notes for clinical researchers: Sample size calculation 1",
+   "date": "February 2016",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4751211/"
+  },
+  "T6": {
+   "organization": "American Economic Association trial registry",
+   "title": "A Randomized Evaluation of the Impact of GenAI Training in a Relational Job at a Global Bank, trial 19338",
+   "date": "August 10, 2026",
+   "url": "https://www.socialscienceregistry.org/trials/19338"
+  },
+  "T7": {
+   "organization": "Restorative Dentistry & Endodontics",
+   "title": "Statistical notes for clinical researchers: Sample size calculation 1",
+   "date": "February 2016",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4751211/"
+  },
+  "T8": {
+   "organization": "American Economic Association trial registry",
+   "title": "A Randomized Evaluation of the Impact of GenAI Training in a Relational Job at a Global Bank, trial 19338",
+   "date": "August 10, 2026",
+   "url": "https://www.socialscienceregistry.org/trials/19338"
+  },
+  "C1": {
+   "organization": "UK Home Office",
+   "title": "M365 Copilot evaluation report",
+   "date": "December 15, 2026",
+   "url": "https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"
+  },
+  "C2": {
+   "organization": "UK Home Office",
+   "title": "M365 Copilot evaluation report",
+   "date": "December 15, 2026",
+   "url": "https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"
+  },
+  "C3": {
+   "organization": "World Bank",
+   "title": "Not Faster, but Better: Generative AI and Teacher Skill in Peru, working paper 11476",
+   "date": "October 2026",
+   "url": "https://documents1.worldbank.org/curated/en/099309210012625906/pdf/IDU-c261aadb-6c32-48af-a07c-9cff5e86c716.pdf"
+  },
+  "C4": {
+   "organization": "UK Home Office",
+   "title": "M365 Copilot evaluation report",
+   "date": "December 15, 2026",
+   "url": "https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"
+  },
+  "C5": {
+   "organization": "California Management Review",
+   "title": "Why AI Training Is Driving Adoption but Not Sustainable Productivity",
+   "date": "October 2026",
+   "url": "https://cmr.berkeley.edu/2026/10/why-ai-training-is-driving-adoption-but-not-sustainable-productivity/"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+name,label,setting,value,unit,is_base,source_id
+minutes_saved_per_week,Extra time saved per trained person,UK Home Office: training put into practice,10.0,minutes per week,1,I1
+minutes_saved_per_week,Extra time saved per trained person,Low end of the Home Office 95% range,7.6,minutes per week,0,I2
+minutes_saved_per_week,Extra time saved per trained person,High end of the Home Office 95% range,12.4,minutes per week,0,I2
+minutes_saved_per_week,Extra time saved per trained person,World Bank randomized trial,0,minutes per week,0,I3
+minutes_saved_per_week,Extra time saved per trained person,"LSE and Protiviti survey: adjusted, read from a chart",45,minutes per week,0,I17
+minutes_saved_per_week,Extra time saved per trained person,"LSE and Protiviti survey: raw difference, same survey",199.8,minutes per week,0,I16
+weeks_worked,Weeks worked in a year,Home Office assumption: 5 weeks of leave,47,weeks per year,1,I4
+hourly_cost,Full cost of an hour of work,US finance and insurance average,74.05,US dollars per hour,1,I5
+share_used,Share of saved time put to work,Forrester convention,0.50,share from 0 to 1,1,I6
+share_used,Share of saved time put to work,LSE and Protiviti survey,0.72,share from 0 to 1,0,I7
+course_hours,Length of the training,Beginner AI literacy,7,hours per person,1,I8
+course_hours,Length of the training,BBVA bank trial course,3,hours per person,0,I9
+course_hours,Length of the training,Forrester model for new Copilot users,10,hours per person,0,I10
+course_hours,Length of the training,Advanced AI literacy,20,hours per person,0,I11
+learning_cost_per_hour,Cost of providing an hour of learning,ATD average per learning hour,120,US dollars per hour,1,I12
+learning_cost_per_hour,Cost of providing an hour of learning,ATD yearly spend divided by yearly hours,50.66,US dollars per hour,0,I13
+license_per_year,AI tool license,Staff already have the tool,0,US dollars per person per year,1,I14
+license_per_year,AI tool license,Microsoft 365 Copilot list price,360,US dollars per person per year,0,I15

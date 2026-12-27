@@ -1,0 +1,23 @@
+group_code,group_name,workers,mean_pay,median_pay
+11,Management,798250,190880,168430
+13,Business and Financial Operations,1805940,106300,87290
+15,Computer and Mathematical,532280,125390,126090
+17,Architecture and Engineering,5140,124160,122090
+19,"Life, Physical, and Social Science",4740,128230,109680
+21,Community and Social Service,19640,71490,72530
+23,Legal,62840,151950,121240
+25,Educational Instruction and Library,870,83120,82300
+27,"Arts, Design, Entertainment, Sports, and Media",23790,96760,85970
+29,Healthcare Practitioners and Technical,82410,92080,87590
+31,Healthcare Support,3050,45090,43800
+33,Protective Service,9670,70000,64780
+35,Food Preparation and Serving Related,950,42400,32150
+37,Building and Grounds Cleaning and Maintenance,6680,41000,37970
+39,Personal Care and Service,1550,,
+41,Sales and Related,1046780,93150,70010
+43,Office and Administrative Support,1857160,53820,48360
+45,"Farming, Fishing, and Forestry",330,48520,37860
+47,Construction and Extraction,850,80470,74450
+49,"Installation, Maintenance, and Repair",13540,78130,60120
+51,Production,1500,61510,53030
+53,Transportation and Material Moving,3690,85350,48310

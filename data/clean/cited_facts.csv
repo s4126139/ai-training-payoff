@@ -1,0 +1,12 @@
+name,label,value,unit,source_id
+training_mentions_high,US job ads that mention training: jobs most exposed to AI,3.9,percent of job ads,P1
+training_mentions_medium,US job ads that mention training: jobs with medium exposure to AI,7.5,percent of job ads,P1
+training_mentions_low,US job ads that mention training: jobs least exposed to AI,10.1,percent of job ads,P1
+training_spend_2024,Average training spend per employee in 2024,1254,US dollars,P2
+training_spend_2025,Average training spend per employee in 2025,846,US dollars,P2
+use_measured_within_months,Check whether people use the skill within this many months,3,months,T2
+results_measured_from_months,Measure business results from this many months on,3,months,T3
+z_significance,Value for a two-sided 5% significance level,1.96,standard normal value,T5
+z_power,Value for 80% power,0.84,standard normal value,T5
+bbva_effect_sd,Smallest effect the BBVA trial is planned to detect,0.23,standard deviations,T6
+bbva_people_per_group,People planned in each group of the BBVA bank trial,350,people,T6

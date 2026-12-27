@@ -1,0 +1,15 @@
+[project]
+name = "ai-training-payoff"
+version = "1.0.0"
+description = "Does AI training pay off for a bank?"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.10",
+    "openpyxl>=3.1",
+    "pandas>=2.3",
+    "python-docx>=1.2",
+    "python-pptx>=1.0",
+]
+
+[tool.uv]
+package = false

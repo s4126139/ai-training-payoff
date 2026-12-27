@@ -1,0 +1,65 @@
+group_name,place,role_name,workers,share_of_group_pct,median_pay,bls_ai_exposure,growth_wording
+Office and Administrative Support,1,Customer Service Representatives,481180,25.9,47550,Very high,Decline
+Office and Administrative Support,2,Tellers,321310,17.3,43060,High,Decline
+Office and Administrative Support,3,First-Line Supervisors of Office and Administrative Support Workers,176160,9.5,75030,Very high,Little or no change
+Business and Financial Operations,1,Personal Financial Advisors,248380,13.8,106810,Very high,Slower than average
+Business and Financial Operations,2,"Claims Adjusters, Examiners, and Investigators",244760,13.6,76940,Very high,Decline
+Business and Financial Operations,3,Loan Officers,230620,12.8,76210,Very high,Slower than average
+Sales and Related,1,Insurance Sales Agents,464330,44.4,62260,Very high,As fast as average
+Sales and Related,2,"Securities, Commodities, and Financial Services Sales Agents",462790,44.2,78160,Very high,Slower than average
+Sales and Related,3,First-Line Supervisors of Non-Retail Sales Workers,45510,4.4,94360,Very high,Slower than average
+Management,1,Financial Managers,267070,33.5,169980,Very high,Much faster than average
+Management,2,General and Operations Managers,204520,25.6,139340,High,Faster than average
+Management,3,Computer and Information Systems Managers,81490,10.2,182510,Very high,Much faster than average
+Computer and Mathematical,1,Software Developers,167990,31.6,135460,Very high,Much faster than average
+Computer and Mathematical,2,Computer Systems Analysts,64570,12.1,106000,Very high,Much faster than average
+Computer and Mathematical,3,Data Scientists,46730,8.8,124770,Very high,Much faster than average
+Healthcare Practitioners and Technical,1,Registered Nurses,54500,66.3,92120,High,Faster than average
+Healthcare Practitioners and Technical,2,Pharmacists,7190,8.7,136570,High,Faster than average
+Healthcare Practitioners and Technical,3,Pharmacy Technicians,6530,7.9,47250,High,Faster than average
+Legal,1,Lawyers,34410,54.8,203390,Very high,Faster than average
+Legal,2,"Title Examiners, Abstractors, and Searchers",15970,25.4,62110,High,Slower than average
+Legal,3,Paralegals and Legal Assistants,11030,17.6,80120,High,Little or no change
+"Arts, Design, Entertainment, Sports, and Media",1,Public Relations Specialists,13630,57.7,94140,Very high,Slower than average
+"Arts, Design, Entertainment, Sports, and Media",2,Graphic Designers,3820,16.2,77600,Very high,Decline
+"Arts, Design, Entertainment, Sports, and Media",3,Technical Writers,1760,7.4,84000,Very high,Slower than average
+Community and Social Service,1,Healthcare Social Workers,6070,31.7,77370,High,Much faster than average
+Community and Social Service,2,Social and Human Service Assistants,4750,24.8,59020,High,Much faster than average
+Community and Social Service,3,Health Education Specialists,3020,15.8,57220,Very high,Faster than average
+"Installation, Maintenance, and Repair",1,"Maintenance and Repair Workers, General",9150,69.1,53970,Low,As fast as average
+"Installation, Maintenance, and Repair",2,Aircraft Mechanics and Service Technicians,1380,10.4,,Low,Faster than average
+"Installation, Maintenance, and Repair",3,"First-Line Supervisors of Mechanics, Installers, and Repairers",1360,10.3,80050,High,As fast as average
+Protective Service,1,Private Detectives and Investigators,4080,42.2,72740,High,Faster than average
+Protective Service,2,Security Guards,4030,41.7,57380,Moderate,Slower than average
+Protective Service,3,First-Line Supervisors of Security Workers,550,5.7,97400,Moderate,As fast as average
+Building and Grounds Cleaning and Maintenance,1,"Janitors and Cleaners, Except Maids and Housekeeping Cleaners",5310,83.8,37870,Low,Slower than average
+Building and Grounds Cleaning and Maintenance,2,Landscaping and Groundskeeping Workers,950,15.0,34680,Low,Faster than average
+Building and Grounds Cleaning and Maintenance,3,First-Line Supervisors of Housekeeping and Janitorial Workers,80,1.3,77300,High,As fast as average
+"Life, Physical, and Social Science",1,Economists,1630,36.2,173990,Very high,Faster than average
+"Life, Physical, and Social Science",2,Occupational Health and Safety Specialists,1490,33.1,111300,High,Much faster than average
+"Life, Physical, and Social Science",3,"Other life, physical, and social science technicians",800,17.8,64310,Very high,As fast as average
+Architecture and Engineering,1,Industrial Engineers,640,23.1,121860,Very high,Much faster than average
+Architecture and Engineering,2,Civil Engineers,600,21.7,109740,High,Faster than average
+Architecture and Engineering,3,Other engineers,570,20.6,136370,Very high,As fast as average
+Transportation and Material Moving,1,"Laborers and Freight, Stock, and Material Movers, Hand",1100,40.9,38740,Low,Slower than average
+Transportation and Material Moving,2,Commercial Pilots,660,24.5,228310,Moderate,Faster than average
+Transportation and Material Moving,3,Stockers and Order Fillers,300,11.2,37070,Moderate,Much faster than average
+Healthcare Support,1,Home Health and Personal Care Aides,970,38.6,37440,Moderate,Much faster than average
+Healthcare Support,2,Medical Assistants,530,21.1,48090,Moderate,Much faster than average
+Healthcare Support,3,Pharmacy Aides,440,17.5,44060,Moderate,Decline
+Production,1,Printing Press Operators,480,37.2,50170,Moderate,Decline
+Production,2,First-Line Supervisors of Production and Operating Workers,280,21.7,88610,High,Slower than average
+Production,3,"Inspectors, Testers, Sorters, Samplers, and Weighers",240,18.6,49940,Moderate,As fast as average
+Construction and Extraction,1,Construction and Building Inspectors,390,53.4,68950,High,Little or no change
+Construction and Extraction,2,Operating Engineers and Other Construction Equipment Operators,100,13.7,107190,Low,Faster than average
+Construction and Extraction,2,Electricians,100,13.7,86150,Moderate,Much faster than average
+Food Preparation and Serving Related,1,Fast Food and Counter Workers,190,29.7,21330,Moderate,Faster than average
+Food Preparation and Serving Related,2,Chefs and Head Cooks,120,18.8,128700,Moderate,Much faster than average
+Food Preparation and Serving Related,2,Food Preparation Workers,120,18.8,32150,Low,Decline
+Educational Instruction and Library,1,Instructional Coordinators,340,91.9,93630,Very high,Slower than average
+Educational Instruction and Library,2,Librarians and Media Collections Specialists,30,8.1,57710,Very high,As fast as average
+"Farming, Fishing, and Forestry",1,"Farmworkers, Farm, Ranch, and Aquacultural Animals",160,55.2,36110,Moderate,Decline
+"Farming, Fishing, and Forestry",2,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",70,24.1,67810,Low,As fast as average
+"Farming, Fishing, and Forestry",3,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",60,20.7,,Low,Decline
+Personal Care and Service,1,Concierges,60,60.0,60970,Very high,As fast as average
+Personal Care and Service,2,Exercise Trainers and Group Fitness Instructors,40,40.0,58800,Moderate,Much faster than average

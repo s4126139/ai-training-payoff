@@ -1,0 +1,23 @@
+group_name,workers,mean_pay,median_pay,counted_workers,very_high_workers,very_high_share_pct
+Business and Financial Operations,1805940,106300,87290,1805940,1788180,99.0
+Office and Administrative Support,1857160,53820,48360,1856980,1488780,80.2
+Sales and Related,1046780,93150,70010,1046100,1038410,99.3
+Computer and Mathematical,532280,125390,126090,531970,531970,100.0
+Management,798250,190880,168430,798180,417580,52.3
+Legal,62840,151950,121240,62810,35810,57.0
+"Arts, Design, Entertainment, Sports, and Media",23790,96760,85970,23630,22800,96.5
+Healthcare Practitioners and Technical,82410,92080,87590,82180,7270,8.8
+Community and Social Service,19640,71490,72530,19160,3110,16.2
+"Life, Physical, and Social Science",4740,128230,109680,4500,2690,59.8
+Architecture and Engineering,5140,124160,122090,2770,1630,58.8
+Educational Instruction and Library,870,83120,82300,370,370,100.0
+Personal Care and Service,1550,,,100,60,60.0
+"Installation, Maintenance, and Repair",13540,78130,60120,13250,0,0.0
+Protective Service,9670,70000,64780,9670,0,0.0
+Building and Grounds Cleaning and Maintenance,6680,41000,37970,6340,0,0.0
+Transportation and Material Moving,3690,85350,48310,2690,0,0.0
+Healthcare Support,3050,45090,43800,2510,0,0.0
+Production,1500,61510,53030,1290,0,0.0
+Food Preparation and Serving Related,950,42400,32150,640,0,0.0
+Construction and Extraction,850,80470,74450,730,0,0.0
+"Farming, Fishing, and Forestry",330,48520,37860,290,0,0.0
